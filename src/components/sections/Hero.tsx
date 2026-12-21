@@ -1,6 +1,9 @@
 import Image from "next/image";
 
 import { basePath, site } from "@/data/site";
+import { CountUp } from "@/components/ui/CountUp";
+import { Reveal } from "@/components/ui/Reveal";
+import { RoleRotator } from "@/components/ui/RoleRotator";
 import {
   ArrowRightIcon,
   CodeChefIcon,
@@ -14,28 +17,54 @@ import {
   TrophyIcon,
 } from "@/components/ui/Icons";
 
+const roles = [
+  "Full-Stack Systems Developer",
+  "Competitive Programmer",
+  "x86-64 Kernel Hobbyist",
+  "Next.js & Flutter Engineer",
+];
+
 const highlightMetrics = [
   {
-    value: "2,000+",
+    end: 2000,
+    suffix: "+",
+    separator: true,
     label: "Problems Solved",
     detail: "Codeforces, LeetCode, CodeChef, CSES",
   },
   {
-    value: "1416",
+    end: 1416,
+    suffix: "",
+    separator: false,
     label: "Codeforces Specialist",
     detail: "100+ Rated Contests",
   },
   {
-    value: "2x",
+    end: 2,
+    suffix: "x",
+    separator: false,
     label: "ACM ICPC Regionalist",
     detail: "Dhaka Regional 2024 & 2025",
   },
   {
-    value: "540+",
+    end: 540,
+    suffix: "+",
+    separator: false,
     label: "Production Commits",
     detail: "Core Web & Flutter Repositories",
   },
 ];
+
+const socialIcons: Record<
+  string,
+  { icon: React.ComponentType<{ className?: string }>; color: string }
+> = {
+  GitHub: { icon: GithubIcon, color: "" },
+  LinkedIn: { icon: LinkedinIcon, color: "text-sky-400" },
+  Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
+  LeetCode: { icon: LeetCodeIcon, color: "text-accent-amber" },
+  CodeChef: { icon: CodeChefIcon, color: "text-amber-500" },
+};
 
 export default function Hero() {
   return (
@@ -76,13 +105,13 @@ export default function Hero() {
                 Hello world, I&apos;m
               </p>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-primary leading-[1.1]">
-                Rajesh Biswas
+                {site.name}
               </h1>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ink-secondary leading-snug">
-                Competitive Programmer &amp;{" "}
-                <span className="bg-gradient-to-r from-accent-primary via-emerald-400 to-accent-secondary bg-clip-text text-transparent">
-                  Full-Stack Systems Developer
-                </span>
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ink-secondary leading-snug min-h-[1.5em]">
+                <RoleRotator
+                  roles={roles}
+                  className="bg-gradient-to-r from-accent-primary via-emerald-400 to-accent-secondary bg-clip-text text-transparent"
+                />
               </h2>
             </div>
 
@@ -106,7 +135,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="/rajesh-biswas-cv.pdf"
+                href={`${basePath}/rajesh-biswas-cv.pdf`}
                 className="btn btn-outline"
                 download="rajesh-biswas-cv.pdf"
                 aria-label="Download Rajesh Biswas CV PDF"
@@ -126,56 +155,23 @@ export default function Hero() {
               <span className="text-xs uppercase tracking-wider text-ink-tertiary font-semibold mr-1">
                 Verified Handles:
               </span>
-              <a
-                href="https://github.com/rajesh-1920"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary/70 px-3 py-1.5 text-xs text-ink-secondary transition hover:border-accent-primary/50 hover:text-ink-primary"
-                aria-label="GitHub profile"
-              >
-                <GithubIcon className="h-3.5 w-3.5" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href="https://codeforces.com/profile/rajesh_1920"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary/70 px-3 py-1.5 text-xs text-ink-secondary transition hover:border-accent-primary/50 hover:text-ink-primary"
-                aria-label="Codeforces profile"
-              >
-                <CodeforcesIcon className="h-3.5 w-3.5 text-accent-secondary" />
-                <span>Codeforces</span>
-              </a>
-              <a
-                href="https://leetcode.com/u/rajesh_1920/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary/70 px-3 py-1.5 text-xs text-ink-secondary transition hover:border-accent-primary/50 hover:text-ink-primary"
-                aria-label="LeetCode profile"
-              >
-                <LeetCodeIcon className="h-3.5 w-3.5 text-accent-amber" />
-                <span>LeetCode</span>
-              </a>
-              <a
-                href="https://www.codechef.com/users/rajesh_1920"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary/70 px-3 py-1.5 text-xs text-ink-secondary transition hover:border-accent-primary/50 hover:text-ink-primary"
-                aria-label="CodeChef profile"
-              >
-                <CodeChefIcon className="h-3.5 w-3.5 text-amber-500" />
-                <span>CodeChef</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/rajesh-biswas-8b9780312"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary/70 px-3 py-1.5 text-xs text-ink-secondary transition hover:border-accent-primary/50 hover:text-ink-primary"
-                aria-label="LinkedIn profile"
-              >
-                <LinkedinIcon className="h-3.5 w-3.5 text-sky-400" />
-                <span>LinkedIn</span>
-              </a>
+              {site.social.map((item) => {
+                const meta = socialIcons[item.label];
+                const Icon = meta?.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-secondary/70 px-3 py-1.5 text-xs text-ink-secondary transition hover:border-accent-primary/50 hover:text-ink-primary hover:-translate-y-0.5"
+                    aria-label={`${item.label} profile`}
+                  >
+                    {Icon && <Icon className={`h-3.5 w-3.5 ${meta.color}`} />}
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -208,7 +204,7 @@ export default function Hero() {
                 </div>
 
                 {/* Floating Achievement Badge 1 */}
-                <div className="absolute -top-3 -right-3 rounded-2xl border border-border-strong bg-bg-primary/95 px-3.5 py-2 shadow-xl backdrop-blur-md flex items-center gap-2">
+                <div className="absolute -top-3 -right-3 rounded-2xl border border-border-strong bg-bg-primary/95 px-3.5 py-2 shadow-xl backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
                   <TrophyIcon className="h-4 w-4 text-accent-amber" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
@@ -219,7 +215,7 @@ export default function Hero() {
                 </div>
 
                 {/* Floating Achievement Badge 2 */}
-                <div className="absolute -bottom-3 -left-3 rounded-2xl border border-border-strong bg-bg-primary/95 px-3.5 py-2 shadow-xl backdrop-blur-md flex items-center gap-2">
+                <div className="absolute -bottom-3 -left-3 rounded-2xl border border-border-strong bg-bg-primary/95 px-3.5 py-2 shadow-xl backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
                   <SparklesIcon className="h-4 w-4 text-accent-primary" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
@@ -238,19 +234,22 @@ export default function Hero() {
         {/* Hero Proof Metrics Bar */}
         <div className="mt-14 lg:mt-20">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {highlightMetrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="card-glass p-5 text-center group hover:border-accent-primary/40"
-              >
-                <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-accent-primary tracking-tight">
-                  {metric.value}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-ink-primary">
-                  {metric.label}
-                </p>
-                <p className="text-xs text-ink-tertiary mt-0.5">{metric.detail}</p>
-              </div>
+            {highlightMetrics.map((metric, idx) => (
+              <Reveal key={metric.label} delay={idx * 80}>
+                <div className="card-glass h-full p-5 text-center group hover:border-accent-primary/40 hover:-translate-y-0.5">
+                  <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-accent-primary tracking-tight">
+                    <CountUp
+                      end={metric.end}
+                      suffix={metric.suffix}
+                      separator={metric.separator}
+                    />
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-ink-primary">
+                    {metric.label}
+                  </p>
+                  <p className="text-xs text-ink-tertiary mt-0.5">{metric.detail}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

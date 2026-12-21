@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 
+import { basePath } from "@/data/site";
 import { cv } from "@/data/cv";
+import { CountUp } from "@/components/ui/CountUp";
 import {
   AwardIcon,
   CodeChefIcon,
@@ -12,10 +14,18 @@ import {
   GraduationCapIcon,
   LeetCodeIcon,
   LinkedinIcon,
+  PrinterIcon,
   SparklesIcon,
 } from "@/components/ui/Icons";
 
 type Tab = "overview" | "education" | "certifications" | "honors";
+
+const tabs: { id: Tab; label: string }[] = [
+  { id: "overview", label: "Executive Summary" },
+  { id: "education", label: "Education & Academics" },
+  { id: "honors", label: "Awards & CP Honors" },
+  { id: "certifications", label: "Certifications & Training" },
+];
 
 export default function Cv() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
@@ -70,23 +80,34 @@ export default function Cv() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
-              <a
-                href="/rajesh-biswas-cv.pdf"
-                download="rajesh-biswas-cv.pdf"
-                className="btn btn-primary justify-center shadow-lg"
-                aria-label="Download Rajesh Biswas CV PDF"
-              >
-                <DownloadIcon className="h-4 w-4" />
-                <span>Download CV (PDF)</span>
-              </a>
+            <div className="flex flex-col gap-2 shrink-0">
+              <div className="flex flex-col sm:flex-row md:flex-col gap-2">
+                <a
+                  href={`${basePath}/rajesh-biswas-cv.pdf`}
+                  download="rajesh-biswas-cv.pdf"
+                  className="btn btn-primary justify-center shadow-lg"
+                  aria-label="Download Rajesh Biswas CV PDF"
+                >
+                  <DownloadIcon className="h-4 w-4" />
+                  <span>Download CV (PDF)</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="btn btn-outline justify-center text-xs print:hidden"
+                  aria-label="Print page"
+                >
+                  <PrinterIcon className="h-3.5 w-3.5" />
+                  <span>Print View</span>
+                </button>
+              </div>
 
               <div className="flex items-center justify-center gap-2 pt-1">
                 <a
                   href={`https://${cv.github}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40"
+                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
                   aria-label="GitHub"
                 >
                   <GithubIcon className="h-4 w-4" />
@@ -95,7 +116,7 @@ export default function Cv() {
                   href={`https://${cv.linkedin}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40"
+                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
                   aria-label="LinkedIn"
                 >
                   <LinkedinIcon className="h-4 w-4" />
@@ -104,7 +125,7 @@ export default function Cv() {
                   href={`https://${cv.codeforces}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40"
+                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
                   aria-label="Codeforces"
                 >
                   <CodeforcesIcon className="h-4 w-4 text-accent-secondary" />
@@ -113,7 +134,7 @@ export default function Cv() {
                   href={`https://${cv.leetcode}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40"
+                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
                   aria-label="LeetCode"
                 >
                   <LeetCodeIcon className="h-4 w-4 text-accent-amber" />
@@ -122,7 +143,7 @@ export default function Cv() {
                   href={`https://${cv.codechef}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40"
+                  className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
                   aria-label="CodeChef"
                 >
                   <CodeChefIcon className="h-4 w-4 text-amber-500" />
@@ -133,19 +154,19 @@ export default function Cv() {
         </div>
 
         {/* Tab Navigation */}
-        <div className="mt-10 flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
-          {[
-            { id: "overview", label: "Executive Summary" },
-            { id: "education", label: "Education & Academics" },
-            { id: "honors", label: "Awards & CP Honors" },
-            { id: "certifications", label: "Certifications & Training" },
-          ].map((tab) => (
+        <div
+          role="tablist"
+          aria-label="Curriculum Vitae sections"
+          className="mt-10 flex flex-wrap justify-center gap-2 max-w-4xl mx-auto"
+        >
+          {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
               className="filter-btn text-xs font-semibold"
-              aria-pressed={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id as Tab)}
+              onClick={() => setActiveTab(tab.id)}
             >
               {tab.label}
             </button>
@@ -153,9 +174,9 @@ export default function Cv() {
         </div>
 
         {/* Tab Content Display */}
-        <div className="mt-8 max-w-4xl mx-auto">
+        <div className="mt-8 max-w-4xl mx-auto" role="tabpanel">
           {activeTab === "overview" && (
-            <div className="card-glass p-6 sm:p-8 space-y-4">
+            <div className="card-glass animate-fade-in p-6 sm:p-8 space-y-4">
               <h3 className="font-display text-lg font-bold text-ink-primary flex items-center gap-2">
                 <SparklesIcon className="h-4 w-4 text-accent-primary" />
                 <span>Professional Summary</span>
@@ -169,7 +190,11 @@ export default function Cv() {
                     Solved Problems
                   </p>
                   <p className="text-xl font-extrabold text-accent-primary mt-1">
-                    {competitiveProgramming.totalProblems}+
+                    <CountUp
+                      end={competitiveProgramming.totalProblems}
+                      suffix="+"
+                      separator
+                    />
                   </p>
                 </div>
                 <div className="rounded-xl bg-bg-tertiary p-3">
@@ -177,7 +202,7 @@ export default function Cv() {
                     Onsite Contests
                   </p>
                   <p className="text-xl font-extrabold text-accent-secondary mt-1">
-                    {competitiveProgramming.onsiteContests}+
+                    <CountUp end={competitiveProgramming.onsiteContests} suffix="+" />
                   </p>
                 </div>
                 <div className="rounded-xl bg-bg-tertiary p-3">
@@ -193,8 +218,8 @@ export default function Cv() {
           )}
 
           {activeTab === "education" && (
-            <div className="card-glass p-6 sm:p-8 space-y-4">
-              <div className="flex items-start justify-between gap-4">
+            <div className="card-glass animate-fade-in p-6 sm:p-8 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-primary/10 text-accent-primary mt-1">
                     <GraduationCapIcon className="h-5 w-5" />
@@ -213,7 +238,7 @@ export default function Cv() {
                   </div>
                 </div>
 
-                <span className="rounded-full border border-border-strong bg-bg-tertiary px-3 py-1 text-xs font-mono font-medium text-ink-tertiary">
+                <span className="self-start rounded-full border border-border-strong bg-bg-tertiary px-3 py-1 text-xs font-mono font-medium text-ink-tertiary">
                   Expected {education.expectedGraduation}
                 </span>
               </div>
@@ -248,7 +273,7 @@ export default function Cv() {
           )}
 
           {activeTab === "honors" && (
-            <div className="card-glass p-6 sm:p-8 space-y-4">
+            <div className="card-glass animate-fade-in p-6 sm:p-8 space-y-4">
               <h3 className="font-display text-lg font-bold text-ink-primary flex items-center gap-2">
                 <AwardIcon className="h-5 w-5 text-accent-amber" />
                 <span>Competitive Programming Honors</span>
@@ -270,7 +295,7 @@ export default function Cv() {
           )}
 
           {activeTab === "certifications" && (
-            <div className="card-glass p-6 sm:p-8 space-y-4">
+            <div className="card-glass animate-fade-in p-6 sm:p-8 space-y-4">
               <h3 className="font-display text-lg font-bold text-ink-primary flex items-center gap-2">
                 <AwardIcon className="h-5 w-5 text-accent-primary" />
                 <span>Specialized Camps &amp; Training</span>

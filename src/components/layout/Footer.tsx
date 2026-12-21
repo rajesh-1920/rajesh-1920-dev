@@ -9,6 +9,17 @@ import {
   LinkedinIcon,
 } from "@/components/ui/Icons";
 
+const socialIcons: Record<
+  string,
+  { icon: React.ComponentType<{ className?: string }>; color: string }
+> = {
+  GitHub: { icon: GithubIcon, color: "" },
+  LinkedIn: { icon: LinkedinIcon, color: "text-sky-400" },
+  Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
+  LeetCode: { icon: LeetCodeIcon, color: "text-amber-400" },
+  CodeChef: { icon: CodeChefIcon, color: "text-amber-500" },
+};
+
 const quickLinks = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
@@ -53,51 +64,22 @@ export function Footer() {
 
             {/* Social Icons */}
             <div className="flex items-center gap-2 pt-2">
-              <a
-                href="https://github.com/rajesh-1920"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/50 transition-colors"
-                aria-label="GitHub"
-              >
-                <GithubIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/rajesh-biswas-8b9780312"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/50 transition-colors"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon className="h-4 w-4 text-sky-400" />
-              </a>
-              <a
-                href="https://codeforces.com/profile/rajesh_1920"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/50 transition-colors"
-                aria-label="Codeforces"
-              >
-                <CodeforcesIcon className="h-4 w-4 text-accent-secondary" />
-              </a>
-              <a
-                href="https://leetcode.com/u/rajesh_1920/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/50 transition-colors"
-                aria-label="LeetCode"
-              >
-                <LeetCodeIcon className="h-4 w-4 text-amber-400" />
-              </a>
-              <a
-                href="https://www.codechef.com/users/rajesh_1920"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/50 transition-colors"
-                aria-label="CodeChef"
-              >
-                <CodeChefIcon className="h-4 w-4 text-amber-500" />
-              </a>
+              {site.social.map((item) => {
+                const meta = socialIcons[item.label];
+                const Icon = meta?.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/50 hover:-translate-y-0.5 transition-all"
+                    aria-label={item.label}
+                  >
+                    {Icon && <Icon className={`h-4 w-4 ${meta.color}`} />}
+                  </a>
+                );
+              })}
             </div>
           </div>
 

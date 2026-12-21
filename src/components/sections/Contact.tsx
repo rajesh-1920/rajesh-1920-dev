@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-import { site } from "@/data/site";
+import { basePath, site } from "@/data/site";
+import { LocalTime } from "@/components/ui/LocalTime";
 import {
   CheckIcon,
   CodeChefIcon,
@@ -17,9 +18,21 @@ import {
   SparklesIcon,
 } from "@/components/ui/Icons";
 
+const socialIcons: Record<
+  string,
+  { icon: React.ComponentType<{ className?: string }>; color: string }
+> = {
+  GitHub: { icon: GithubIcon, color: "" },
+  LinkedIn: { icon: LinkedinIcon, color: "text-sky-400" },
+  Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
+  LeetCode: { icon: LeetCodeIcon, color: "text-amber-400" },
+  CodeChef: { icon: CodeChefIcon, color: "text-amber-500" },
+};
+
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [messageLength, setMessageLength] = useState(0);
   const [status, setStatus] = useState<{
     type: "success" | "error";
     text: string;
@@ -29,6 +42,13 @@ export default function Contact() {
     navigator.clipboard.writeText(site.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
+  };
+
+  const buildMailto = (name: string, email: string, subject: string, message: string) => {
+    const body = `From: ${name} <${email}>\nSubject: ${subject}\n\n${message}\n`;
+    return `mailto:${site.email}?subject=${encodeURIComponent(
+      `[Portfolio] ${subject}`,
+    )}&body=${encodeURIComponent(body)}`;
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -49,6 +69,14 @@ export default function Contact() {
       return;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus({
+        type: "error",
+        text: "Please enter a valid email address.",
+      });
+      return;
+    }
+
     if (message.length < 10) {
       setStatus({
         type: "error",
@@ -60,23 +88,44 @@ export default function Contact() {
     setSubmitting(true);
     setStatus(null);
 
+    const fallbackMailto = buildMailto(name, email, subject, message);
+
     try {
+      // GitHub Pages static exports have no /api/contact route; skip fetch there.
+      if (basePath !== "") {
+        window.location.href = fallbackMailto;
+        setStatus({
+          type: "success",
+          text: `Thanks, ${name}! Opening your email client to send the message to ${site.email}.`,
+        });
+        form.reset();
+        setMessageLength(0);
+        return;
+      }
+
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, subject, message }),
       });
 
-      const json = await res.json();
-
       if (!res.ok) {
+        const json = await res.json().catch(() => null);
+        if (res.status === 400 && json?.error) {
+          setStatus({ type: "error", text: json.error });
+          return;
+        }
+        window.location.href = fallbackMailto;
         setStatus({
-          type: "error",
-          text: json.error ?? "Failed to send message.",
+          type: "success",
+          text: `Thanks, ${name}! Opening your email client to send the message to ${site.email}.`,
         });
+        form.reset();
+        setMessageLength(0);
         return;
       }
 
+      const json = await res.json();
       if (json.mailto) {
         window.location.href = json.mailto;
       }
@@ -86,10 +135,12 @@ export default function Contact() {
         text: `Thank you, ${name}! Your message was received. I will reply to ${email} promptly.`,
       });
       form.reset();
+      setMessageLength(0);
     } catch {
+      window.location.href = fallbackMailto;
       setStatus({
-        type: "error",
-        text: "Network error occurred. Please reach out to me directly at " + site.email,
+        type: "success",
+        text: `Thanks, ${name}! Opening your email client so you can send the message directly to ${site.email}.`,
       });
     } finally {
       setSubmitting(false);
@@ -115,11 +166,14 @@ export default function Contact() {
           {/* Left Column: Direct Info & Quick Copy */}
           <div className="lg:col-span-5 space-y-6">
             <div className="card-glass p-6 sm:p-8 space-y-6">
-              <div>
-                <h3 className="font-display text-xl font-bold text-ink-primary">
-                  Let&apos;s talk engineering
-                </h3>
-                <p className="mt-2 text-sm text-ink-secondary leading-relaxed">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-xl font-bold text-ink-primary">
+                    Let&apos;s talk engineering
+                  </h3>
+                  <LocalTime />
+                </div>
+                <p className="text-sm text-ink-secondary leading-relaxed">
                   I typically respond within 24 hours. Feel free to send an email, copy my
                   address directly, or reach out on LinkedIn or GitHub.
                 </p>
@@ -203,51 +257,22 @@ export default function Contact() {
                   Connect on Platforms:
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <a
-                    href="https://github.com/rajesh-1920"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-tertiary px-3 py-1.5 text-xs text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
-                  >
-                    <GithubIcon className="h-3.5 w-3.5" />
-                    <span>GitHub</span>
-                  </a>
-                  <a
-                    href="https://codeforces.com/profile/rajesh_1920"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-tertiary px-3 py-1.5 text-xs text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
-                  >
-                    <CodeforcesIcon className="h-3.5 w-3.5 text-accent-secondary" />
-                    <span>Codeforces</span>
-                  </a>
-                  <a
-                    href="https://leetcode.com/u/rajesh_1920/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-tertiary px-3 py-1.5 text-xs text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
-                  >
-                    <LeetCodeIcon className="h-3.5 w-3.5 text-amber-400" />
-                    <span>LeetCode</span>
-                  </a>
-                  <a
-                    href="https://www.codechef.com/users/rajesh_1920"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-tertiary px-3 py-1.5 text-xs text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
-                  >
-                    <CodeChefIcon className="h-3.5 w-3.5 text-amber-500" />
-                    <span>CodeChef</span>
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/rajesh-biswas-8b9780312"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-tertiary px-3 py-1.5 text-xs text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
-                  >
-                    <LinkedinIcon className="h-3.5 w-3.5 text-sky-400" />
-                    <span>LinkedIn</span>
-                  </a>
+                  {site.social.map((item) => {
+                    const meta = socialIcons[item.label];
+                    const Icon = meta?.icon;
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-tertiary px-3 py-1.5 text-xs text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
+                      >
+                        {Icon && <Icon className={`h-3.5 w-3.5 ${meta.color}`} />}
+                        <span>{item.label}</span>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -260,7 +285,7 @@ export default function Contact() {
                 {/* Form Alert Status */}
                 {status && (
                   <div
-                    className={`mb-6 rounded-xl border p-4 text-sm ${
+                    className={`mb-6 animate-fade-in rounded-xl border p-4 text-sm ${
                       status.type === "success"
                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
                         : "border-red-500/30 bg-red-500/10 text-red-400"
@@ -316,14 +341,24 @@ export default function Contact() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="message" className="form-label">
-                    Message <span className="text-accent-primary">*</span>
-                  </label>
+                  <div className="flex items-center justify-between mb-2">
+                    <label htmlFor="message" className="form-label !mb-0">
+                      Message <span className="text-accent-primary">*</span>
+                    </label>
+                    <span
+                      className={`font-mono text-[11px] ${
+                        messageLength >= 10 ? "text-emerald-400" : "text-ink-tertiary"
+                      }`}
+                    >
+                      {messageLength} chars{messageLength < 10 ? " (min 10)" : ""}
+                    </span>
+                  </div>
                   <textarea
                     id="message"
                     name="message"
                     rows={5}
                     required
+                    onChange={(e) => setMessageLength(e.target.value.trim().length)}
                     placeholder="Hello Rajesh, I'd like to discuss an opportunity regarding..."
                     className="form-input form-textarea"
                   />

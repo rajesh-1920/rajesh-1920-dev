@@ -34,8 +34,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Web & Cloud",
     skills: [
-      "Next.js 16",
-      "Next.js 15",
+      "Next.js (15 / 16)",
       "React 19",
       "TypeScript 5",
       "Node.js",
@@ -54,7 +53,6 @@ export const skillCategories: SkillCategory[] = [
       "MongoDB",
       "Firestore",
       "Flutter",
-      "Dart",
       "Local Notifications",
     ],
   },

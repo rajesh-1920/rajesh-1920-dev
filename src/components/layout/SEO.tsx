@@ -37,11 +37,7 @@ export function JSONLD() {
     "@type": "WebSite",
     name: site.name,
     url: site.url,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${site.url}/search?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
+    description: site.description,
   };
 
   return (

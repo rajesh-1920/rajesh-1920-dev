@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/Reveal";
 import {
   AwardIcon,
   CodeIcon,
@@ -65,7 +66,7 @@ export default function About() {
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Narrative & Key Facts */}
-          <div className="lg:col-span-5 space-y-6">
+          <Reveal className="lg:col-span-5 space-y-6">
             <div className="card-glass p-6 sm:p-8 space-y-5">
               <h3 className="font-display text-xl font-bold text-ink-primary">
                 Passionate about Hard Problems &amp; Clean Systems
@@ -117,36 +118,37 @@ export default function About() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Bento Highlights */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {bentoHighlights.map((item) => {
+            {bentoHighlights.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className={`card-glass group p-6 flex flex-col justify-between ${item.border}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bg-tertiary border border-border-subtle group-hover:scale-105 transition-transform">
-                        <Icon className={`h-5 w-5 ${item.accent}`} />
+                <Reveal key={item.title} delay={idx * 75} className="h-full">
+                  <div
+                    className={`card-glass group h-full p-6 flex flex-col justify-between hover:-translate-y-0.5 ${item.border}`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bg-tertiary border border-border-subtle group-hover:scale-105 transition-transform">
+                          <Icon className={`h-5 w-5 ${item.accent}`} />
+                        </div>
+                        <span className="rounded-full border border-border-subtle bg-bg-tertiary px-2.5 py-0.5 text-[11px] font-semibold text-ink-secondary">
+                          {item.tag}
+                        </span>
                       </div>
-                      <span className="rounded-full border border-border-subtle bg-bg-tertiary px-2.5 py-0.5 text-[11px] font-semibold text-ink-secondary">
-                        {item.tag}
-                      </span>
+
+                      <h4 className="font-display text-base font-bold text-ink-primary group-hover:text-accent-primary transition-colors">
+                        {item.title}
+                      </h4>
+
+                      <p className="mt-2 text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                        {item.description}
+                      </p>
                     </div>
-
-                    <h4 className="font-display text-base font-bold text-ink-primary group-hover:text-accent-primary transition-colors">
-                      {item.title}
-                    </h4>
-
-                    <p className="mt-2 text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                      {item.description}
-                    </p>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>

@@ -101,7 +101,8 @@ section[id] {
   .filter-btn {
     @apply rounded-xl border border-border-subtle px-4 py-2 text-sm font-medium text-ink-secondary transition-all hover:border-accent-primary/40 hover:text-ink-primary;
   }
-  .filter-btn[aria-pressed="true"] {
+  .filter-btn[aria-pressed="true"],
+  .filter-btn[aria-selected="true"] {
     @apply border-accent-primary/60 bg-accent-primary/10 text-accent-primary font-semibold;
   }
   .form-group {
@@ -135,4 +136,58 @@ section[id] {
     rgba(16, 185, 129, 0.04) 50%,
     transparent 80%
   );
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 20px), 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Subtle keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
 }

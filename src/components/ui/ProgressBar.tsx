@@ -19,10 +19,13 @@ export function ProgressBar() {
 
   return (
     <div
-      className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-accent-primary via-emerald-400 to-accent-secondary z-50 transition-all duration-150"
+      className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-accent-primary via-emerald-400 to-accent-secondary z-[60] transition-[width] duration-150"
       style={{ width: `${progress}%` }}
       role="progressbar"
       aria-label="Scroll progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progress)}
     />
   );
 }
