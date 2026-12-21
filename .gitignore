@@ -8,6 +8,7 @@ pnpm-lock.yaml
 # Next.js build output
 .next/
 out/
+next-env.d.ts
 *.tsbuildinfo
 
 # Env / secrets — only NEXT_PUBLIC_SITE_URL is expected (see README)
@@ -26,6 +27,4 @@ coverage/
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
+.vscode/

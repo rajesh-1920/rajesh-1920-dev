@@ -75,26 +75,6 @@ export function CodeChefIcon({ className = "h-5 w-5", ...props }: IconProps) {
   );
 }
 
-export function ExternalLinkIcon({ className = "h-4 w-4", ...props }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <polyline points="15 3 21 3 21 9" />
-      <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
-  );
-}
-
 export function DownloadIcon({ className = "h-4 w-4", ...props }: IconProps) {
   return (
     <svg
@@ -399,20 +379,6 @@ export function ArrowUpRightIcon({ className = "h-4 w-4", ...props }: IconProps)
     >
       <line x1="7" y1="17" x2="17" y2="7" />
       <polyline points="7 7 17 7 17 17" />
-    </svg>
-  );
-}
-
-export function StarIcon({ className = "h-4 w-4", ...props }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.032.098.032.197.032.296v1.823a1 1 0 01-1.579 1.05l-2.8-2.034a1 1 0 00-1.171 0l-2.8 2.034a1 1 0 01-1.579-1.05V8.664c0-.099 0-.197.032-.296l1.07-3.292a1 1 0 00-.364-1.118L4.325 8.121c-.783-.57-.381-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
     </svg>
   );
 }

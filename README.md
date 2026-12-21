@@ -9,7 +9,7 @@ Personal portfolio site built with **Next.js (App Router)**, **TypeScript**, and
 
 | Area      | Tool                                                          |
 | --------- | ------------------------------------------------------------- |
-| Framework | Next.js 15 (App Router, static prerender)                     |
+| Framework | Next.js 16 (App Router, static prerender)                     |
 | Language  | TypeScript 5 (strict)                                         |
 | Styling   | Tailwind CSS 3 + design tokens in `src/app/globals.css`       |
 | Quality   | ESLint 9 (flat config), Prettier, `tsc --noEmit`              |
@@ -56,23 +56,19 @@ Open <http://localhost:3000>.
 │   │   ├── robots.ts            # /robots.txt (generated)
 │   │   ├── sitemap.ts           # /sitemap.xml (generated)
 │   │   ├── not-found.tsx        # Custom 404 page
-│   │   ├── blog/                # Blog section
-│   │   │   └── page.tsx         # Blog listing
 │   │   └── api/contact/         # Contact form API (Vercel Serverless Function)
 │   ├── components/
-│   │   ├── layout/              # Navbar, Footer, ThemeToggle, SEO, JSONLD
+│   │   ├── layout/              # Navbar, Footer, ThemeToggle, JSONLD
 │   │   ├── providers/           # ThemeProvider (theme context)
-│   │   ├── sections/            # Hero, About, Skills, Projects, CpStats, Testimonials, Cv, Contact
-│   │   └── ui/                  # ProgressBar, BackToTop
+│   │   ├── sections/            # Hero, About, Experience, CpStats, Skills, Projects, Cv, Contact
+│   │   └── ui/                  # ProgressBar, BackToTop, Icons
 │   └── data/                    # Single source of truth for all content
 │       ├── site.ts              # Site metadata, contact, social links
-│       ├── cv.ts                # Profile, education, leadership, certifications
-│       ├── projects.ts          # Projects used by both Projects and CV sections
+│       ├── cv.ts                # Profile, education, experience, leadership, certifications
+│       ├── projects.ts          # Projects showcase
 │       ├── skills.ts            # Skill categories
-│       ├── cpStats.ts           # Competitive-programming platform stats
-│       ├── testimonials.ts      # Social proof / testimonials
-│       └── blog.ts              # Blog posts
-├── public/                      # Static assets served at / (images, favicon, manifest)
+│       └── cpStats.ts           # Competitive-programming platform stats
+├── public/                      # Static assets served at / (images, CV PDF, favicon, manifest)
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml               # CI: format, lint, typecheck, build
@@ -108,15 +104,8 @@ NEXT_PUBLIC_SITE_URL=https://example.com
 
 - `src/app/layout.tsx` — title, description, Open Graph, Twitter card, canonical URL, icons, manifest, JSON-LD (Person + WebSite).
 - `src/app/robots.ts` and `src/app/sitemap.ts` — generated at build time by Next.js.
-- `src/components/layout/SEO.tsx` — reusable JSON-LD and Open Graph helpers.
+- `src/components/layout/SEO.tsx` — JSON-LD (`Person` + `WebSite`) helper.
 - `public/favicon.svg`, `public/site.webmanifest` — brand assets.
-
-## New sections
-
-- **Testimonials** — social proof from peers and collaborators (`#testimonials`).
-- **Blog** — thought leadership posts at `/blog`.
-- **404 page** — custom error page at any unknown route.
-- **Contact API** — `/api/contact` serverless function with optional SMTP delivery.
 
 ## Deployment
 
