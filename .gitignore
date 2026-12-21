@@ -10,6 +10,7 @@ yarn.lock
 out/
 next-env.d.ts
 *.tsbuildinfo
+apps/web/public/rajesh-biswas-cv.pdf
 
 # Env / secrets (see apps/web/.env.example and README)
 .env

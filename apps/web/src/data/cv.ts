@@ -23,7 +23,6 @@ export interface CvProfile {
     codeforces: string;
     codechef: string;
     leetcode: string;
-    icpcRegionalist: boolean;
     onsiteContests: number;
     totalProblems: number;
     awards: string[];
@@ -67,7 +66,6 @@ export const cv: CvProfile = {
       "3★ (peak rating 1615): 280+ problems in rated division contests (handle: rajesh_1920)",
     leetcode:
       "330+ problems solved, including 56 Hard algorithmic challenges (handle: rajesh_1920)",
-    icpcRegionalist: true,
     onsiteContests: 15,
     totalProblems: 2000,
     awards: [

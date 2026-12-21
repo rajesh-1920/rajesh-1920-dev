@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { generateCvMarkdown, generateCvPdf } from "../src/lib/cvPdf";
+import { generateCvPdf } from "../src/lib/cvPdf";
 
 async function main() {
   const webRoot = path.resolve(import.meta.dirname, "..");
@@ -12,12 +12,7 @@ async function main() {
   const pdfPath = path.join(publicDir, "rajesh-biswas-cv.pdf");
   await writeFile(pdfPath, pdfBytes);
 
-  const mdContent = generateCvMarkdown();
-  const mdPath = path.join(publicDir, "rajesh-biswas-cv.md");
-  await writeFile(mdPath, mdContent, "utf8");
-
   console.log(`Generated ${pdfPath} (${(pdfBytes.byteLength / 1024).toFixed(1)} KB)`);
-  console.log(`Generated ${mdPath} (${mdContent.length} chars)`);
 }
 
 main().catch((err) => {

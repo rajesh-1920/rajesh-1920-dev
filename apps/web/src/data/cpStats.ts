@@ -5,7 +5,6 @@ export interface CpStat {
   problems: string;
   badge: string;
   handle: string;
-  tone?: "specialist" | "advanced" | "intermediate";
   link?: string;
   highlight?: string;
 }
@@ -18,7 +17,6 @@ export const cpStats: CpStat[] = [
     problems: "1,500+",
     badge: "Specialist",
     handle: "rajesh_1920",
-    tone: "specialist",
     link: "https://codeforces.com/profile/rajesh_1920",
     highlight: "1,500+ problems across 100+ rated rounds",
   },
@@ -29,7 +27,6 @@ export const cpStats: CpStat[] = [
     problems: "330+",
     badge: "56 Hard Solved",
     handle: "rajesh_1920",
-    tone: "advanced",
     link: "https://leetcode.com/u/rajesh_1920/",
     highlight: "56 Hard DP, Graphs, and Tree challenges",
   },
@@ -40,7 +37,6 @@ export const cpStats: CpStat[] = [
     problems: "280+",
     badge: "3★ Star",
     handle: "rajesh_1920",
-    tone: "advanced",
     link: "https://www.codechef.com/users/rajesh_1920",
     highlight: "Peak rating 1615 in division contests",
   },
@@ -51,7 +47,6 @@ export const cpStats: CpStat[] = [
     problems: "418+",
     badge: "CSES Core & AtCoder",
     handle: "rajesh_1920",
-    tone: "intermediate",
     highlight: "98 CSES problems + 320 AtCoder problems",
   },
 ];
