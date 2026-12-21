@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
+    "build:cv": "pnpm --filter web build:cv",
     "start": "pnpm --filter web start",
     "lint": "pnpm --filter web lint",
     "lint:fix": "pnpm --filter web lint:fix",

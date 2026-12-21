@@ -119,14 +119,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       },
       {
         id: "action-cv",
-        label: "Download CV (PDF)",
+        label: "Download Latest CV (PDF)",
         group: "Quick Actions",
         hint: "PDF",
         icon: DownloadIcon,
         action: () => {
           onClose();
+          const url = basePath !== "" ? `${basePath}/rajesh-biswas-cv.pdf` : "/api/cv";
           const a = document.createElement("a");
-          a.href = `${basePath}/rajesh-biswas-cv.pdf`;
+          a.href = url;
           a.download = "rajesh-biswas-cv.pdf";
           a.click();
         },

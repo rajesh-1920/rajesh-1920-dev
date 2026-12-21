@@ -2,13 +2,13 @@ import Image from "next/image";
 
 import { basePath, site } from "@/data/site";
 import { CountUp } from "@/components/ui/CountUp";
+import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { RoleRotator } from "@/components/ui/RoleRotator";
 import {
   ArrowRightIcon,
   CodeChefIcon,
   CodeforcesIcon,
-  DownloadIcon,
   GithubIcon,
   LeetCodeIcon,
   LinkedinIcon,
@@ -134,15 +134,12 @@ export default function Hero() {
                 <ArrowRightIcon className="h-4 w-4" />
               </a>
 
-              <a
-                href={`${basePath}/rajesh-biswas-cv.pdf`}
+              <DownloadCvButton
+                label="Download CV"
                 className="btn btn-outline"
-                download="rajesh-biswas-cv.pdf"
-                aria-label="Download Rajesh Biswas CV PDF"
-              >
-                <DownloadIcon className="h-4 w-4 text-accent-primary" />
-                <span>Download CV</span>
-              </a>
+                iconClassName="h-4 w-4 text-accent-primary"
+                ariaLabel="Build and download Rajesh Biswas CV PDF"
+              />
 
               <a href="#contact" className="btn btn-ghost border border-border-subtle">
                 <MailIcon className="h-4 w-4" />

@@ -1,15 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
-import { basePath } from "@/data/site";
 import { cv } from "@/data/cv";
 import { CountUp } from "@/components/ui/CountUp";
+import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import {
   AwardIcon,
   CodeChefIcon,
   CodeforcesIcon,
-  DownloadIcon,
   GithubIcon,
   GraduationCapIcon,
   LeetCodeIcon,
@@ -82,24 +82,19 @@ export default function Cv() {
 
             <div className="flex flex-col gap-2 shrink-0">
               <div className="flex flex-col sm:flex-row md:flex-col gap-2">
-                <a
-                  href={`${basePath}/rajesh-biswas-cv.pdf`}
-                  download="rajesh-biswas-cv.pdf"
+                <DownloadCvButton
+                  label="Download CV (PDF)"
                   className="btn btn-primary justify-center shadow-lg"
-                  aria-label="Download Rajesh Biswas CV PDF"
-                >
-                  <DownloadIcon className="h-4 w-4" />
-                  <span>Download CV (PDF)</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
+                  iconClassName="h-4 w-4"
+                  ariaLabel="Build and download latest Rajesh Biswas CV PDF"
+                />
+                <Link
+                  href="/cv"
                   className="btn btn-outline justify-center text-xs print:hidden"
-                  aria-label="Print page"
                 >
                   <PrinterIcon className="h-3.5 w-3.5" />
-                  <span>Print View</span>
-                </button>
+                  <span>Printable View</span>
+                </Link>
               </div>
 
               <div className="flex items-center justify-center gap-2 pt-1">

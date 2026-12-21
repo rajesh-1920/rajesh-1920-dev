@@ -3,16 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-import { basePath } from "@/data/site";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { CommandPalette } from "@/components/ui/CommandPalette";
-import {
-  BriefcaseIcon,
-  CloseIcon,
-  DownloadIcon,
-  MenuIcon,
-  SearchIcon,
-} from "@/components/ui/Icons";
+import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
+import { BriefcaseIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/Icons";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -160,15 +154,12 @@ export function Navbar() {
               </kbd>
             </button>
 
-            <a
-              href={`${basePath}/rajesh-biswas-cv.pdf`}
-              download="rajesh-biswas-cv.pdf"
+            <DownloadCvButton
+              label="CV"
               className="btn btn-outline !px-3.5 !py-2 text-xs font-medium"
-              aria-label="Download Rajesh Biswas CV"
-            >
-              <DownloadIcon className="h-3.5 w-3.5 text-accent-primary" />
-              <span>CV</span>
-            </a>
+              iconClassName="h-3.5 w-3.5 text-accent-primary"
+              ariaLabel="Build and download Rajesh Biswas CV"
+            />
 
             <a
               href="#contact"
@@ -247,15 +238,12 @@ export function Navbar() {
               </nav>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-2">
-                <a
-                  href={`${basePath}/rajesh-biswas-cv.pdf`}
-                  download="rajesh-biswas-cv.pdf"
-                  onClick={closeMenu}
+                <DownloadCvButton
+                  label="Download CV (PDF)"
                   className="btn btn-outline w-full justify-center"
-                >
-                  <DownloadIcon className="h-4 w-4 text-accent-primary" />
-                  Download CV (PDF)
-                </a>
+                  iconClassName="h-4 w-4 text-accent-primary"
+                  onAfterClick={closeMenu}
+                />
                 <a
                   href="#contact"
                   onClick={closeMenu}
