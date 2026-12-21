@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { generateCvPdf } from "@/lib/cvPdf";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+// Static-export compatible (GitHub Pages); rebuilds on every deploy and runs live in dev.
+export const dynamic = "force-static";
 
 export async function GET() {
   try {

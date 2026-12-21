@@ -36,7 +36,8 @@ Open <http://localhost:3000>.
 | Command                   | Purpose                                          |
 | ------------------------- | ------------------------------------------------ |
 | `pnpm --filter web dev`   | Development server (alias: `pnpm dev`)           |
-| `pnpm --filter web build` | Production build (alias: `pnpm build`)           |
+| `pnpm --filter web build` | Production build + CV PDF (alias: `pnpm build`)  |
+| `pnpm build:cv`           | Generate `apps/web/public/rajesh-biswas-cv.pdf`  |
 | `pnpm --filter web start` | Serve the production build (alias: `pnpm start`) |
 | `pnpm lint`               | ESLint over `apps/web`                           |
 | `pnpm lint:fix`           | ESLint with autofix                              |
@@ -60,19 +61,25 @@ Open <http://localhost:3000>.
 │       │   │   ├── robots.ts            # /robots.txt (generated)
 │       │   │   ├── sitemap.ts           # /sitemap.xml (generated)
 │       │   │   ├── not-found.tsx        # Custom 404 page
+│       │   │   ├── cv/                  # Printable 2-page A4 CV view (/cv)
+│       │   │   ├── api/cv/              # Dynamic PDF generator endpoint (/api/cv)
 │       │   │   └── api/contact/         # Contact form API (Vercel Serverless Function)
 │       │   ├── components/
 │       │   │   ├── layout/              # Navbar, Footer, ThemeToggle, JSONLD
 │       │   │   ├── providers/           # ThemeProvider (theme context)
 │       │   │   ├── sections/            # Hero, About, Experience, CpStats, Skills, Projects, Cv, Contact
-│       │   │   └── ui/                  # CommandPalette, CountUp, LocalTime, Reveal, RoleRotator, ProgressBar, BackToTop, Icons
-│       │   └── data/                    # Single source of truth for all content
-│       │       ├── site.ts              # Site metadata, contact, social links
-│       │       ├── cv.ts                # Profile, education, experience, leadership, certifications
-│       │       ├── projects.ts          # Projects showcase
-│       │       ├── skills.ts            # Skill categories
-│       │       └── cpStats.ts           # Competitive-programming platform stats
-│       ├── public/                      # Static assets served at / (images, CV PDF, favicon, manifest)
+│       │   │   └── ui/                  # CommandPalette, CountUp, DownloadCvButton, LocalTime, PrintButton, Reveal, RoleRotator, ProgressBar, BackToTop, Icons
+│       │   ├── data/                    # Single source of truth for all content
+│       │   │   ├── site.ts              # Site metadata, contact, social links
+│       │   │   ├── cv.ts                # Profile, education, experience, leadership, certifications
+│       │   │   ├── projects.ts          # Projects showcase
+│       │   │   ├── skills.ts            # Skill categories
+│       │   │   └── cpStats.ts           # Competitive-programming platform stats
+│       │   └── lib/
+│       │       └── cvPdf.ts             # Pure-TS 2-page A4 ATS PDF generator (pdf-lib)
+│       ├── scripts/
+│       │   └── build-cv.ts              # Regenerates rajesh-biswas-cv.pdf on build (gitignored)
+│       ├── public/                      # Static assets served at / (images, favicon, manifest)
 │       ├── .env.example                 # Environment variable template
 │       └── next.config.js               # Security + cache headers, image optimisation
 ├── .github/
