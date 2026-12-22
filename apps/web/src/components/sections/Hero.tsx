@@ -40,11 +40,11 @@ const highlightMetrics = [
     detail: "100+ Rated Contests",
   },
   {
-    end: 2,
+    end: 3,
     suffix: "x",
     separator: false,
-    label: "ACM ICPC Regionalist",
-    detail: "Dhaka Regional 2024 & 2025",
+    label: "ICPC Regionalist",
+    detail: "Dhaka Regional 2024–2026 (best 114th)",
   },
   {
     end: 540,
@@ -60,10 +60,10 @@ const socialIcons: Record<
   { icon: React.ComponentType<{ className?: string }>; color: string }
 > = {
   GitHub: { icon: GithubIcon, color: "" },
-  LinkedIn: { icon: LinkedinIcon, color: "text-sky-400" },
+  LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
   Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
-  LeetCode: { icon: LeetCodeIcon, color: "text-accent-amber" },
-  CodeChef: { icon: CodeChefIcon, color: "text-amber-500" },
+  LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
+  CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },
 };
 
 export default function Hero() {
@@ -87,13 +87,15 @@ export default function Hero() {
           {/* Left / Main text column */}
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
             {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-bg-secondary/80 px-4 py-1.5 text-xs font-medium text-ink-primary backdrop-blur-md shadow-sm">
-              <span className="flex h-2 w-2 rounded-full bg-accent-primary animate-ping" />
-              <span className="flex h-2 w-2 rounded-full bg-accent-primary -ml-3" />
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-bg-secondary/85 px-4 py-1.5 text-xs font-medium text-ink-primary backdrop-blur-md shadow-sm">
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-primary opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-primary" />
+              </span>
               <span className="text-ink-secondary">
                 Seeking Software Engineering Roles
               </span>
-              <span className="text-border-strong hidden sm:inline">•</span>
+              <span className="text-ink-muted hidden sm:inline">•</span>
               <span className="text-accent-primary font-semibold hidden sm:inline">
                 Open to Opportunities
               </span>
@@ -104,20 +106,20 @@ export default function Hero() {
               <p className="font-mono text-sm tracking-wider uppercase text-accent-primary font-bold">
                 Hello world, I&apos;m
               </p>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-primary leading-[1.1]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-primary leading-[1.08]">
                 {site.name}
               </h1>
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ink-secondary leading-snug min-h-[1.5em]">
                 <RoleRotator
                   roles={roles}
-                  className="bg-gradient-to-r from-accent-primary via-emerald-400 to-accent-secondary bg-clip-text text-transparent"
+                  className="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-600 dark:from-accent-primary dark:via-emerald-400 dark:to-accent-secondary bg-clip-text text-transparent"
                 />
               </h2>
             </div>
 
             {/* Bio description */}
             <p className="text-base sm:text-lg text-ink-secondary max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Computer Science &amp; Engineering undergraduate at PSTU, two-time ICPC
+              Computer Science &amp; Engineering undergraduate at PSTU, three-time ICPC
               Regionalist, and Codeforces Specialist with{" "}
               <strong className="text-ink-primary font-semibold">
                 2,000+ problems solved
@@ -201,18 +203,18 @@ export default function Hero() {
                 </div>
 
                 {/* Floating Achievement Badge 1 */}
-                <div className="absolute -top-3 -right-3 rounded-2xl border border-border-strong bg-bg-primary/95 px-3.5 py-2 shadow-xl backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
+                <div className="absolute -top-3 -right-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3.5 py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
                   <TrophyIcon className="h-4 w-4 text-accent-amber" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
-                      ACM ICPC Regionalist
+                      ICPC Regionalist
                     </p>
-                    <p className="text-xs font-bold text-ink-primary">2024 &amp; 2025</p>
+                    <p className="text-xs font-bold text-ink-primary">2024&ndash;2026</p>
                   </div>
                 </div>
 
                 {/* Floating Achievement Badge 2 */}
-                <div className="absolute -bottom-3 -left-3 rounded-2xl border border-border-strong bg-bg-primary/95 px-3.5 py-2 shadow-xl backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
+                <div className="absolute -bottom-3 -left-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3.5 py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
                   <SparklesIcon className="h-4 w-4 text-accent-primary" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
@@ -229,11 +231,14 @@ export default function Hero() {
         </div>
 
         {/* Hero Proof Metrics Bar */}
-        <div className="mt-14 lg:mt-20">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {highlightMetrics.map((metric, idx) => (
-              <Reveal key={metric.label} delay={idx * 80}>
-                <div className="card-glass h-full p-5 text-center group hover:border-accent-primary/40 hover:-translate-y-0.5">
+        <Reveal delay={100} className="mt-14 lg:mt-16">
+          <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/80 backdrop-blur-md shadow-card">
+            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-border-subtle">
+              {highlightMetrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="px-5 py-5 sm:py-6 text-center transition-colors hover:bg-bg-tertiary/40"
+                >
                   <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-accent-primary tracking-tight">
                     <CountUp
                       end={metric.end}
@@ -246,10 +251,10 @@ export default function Hero() {
                   </p>
                   <p className="text-xs text-ink-tertiary mt-0.5">{metric.detail}</p>
                 </div>
-              </Reveal>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

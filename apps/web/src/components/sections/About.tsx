@@ -15,6 +15,7 @@ const bentoHighlights = [
     title: "Algorithmic Problem Solving",
     tag: "2,000+ Solved",
     accent: "text-accent-primary",
+    iconBg: "bg-emerald-500/10 border-emerald-500/20",
     border: "group-hover:border-accent-primary/40",
     description:
       "Deep algorithmic intuition sharpened over 100+ rated contests. Fluent with dynamic programming, graph algorithms, segment trees, number theory, and edge-case dissection under strict time limits.",
@@ -24,6 +25,7 @@ const bentoHighlights = [
     title: "Low-Level & Systems Engineering",
     tag: "x86-64 Kernel",
     accent: "text-accent-secondary",
+    iconBg: "bg-sky-500/10 border-sky-500/20",
     border: "group-hover:border-accent-secondary/40",
     description:
       "Engineered NovaOS — a 64-bit operating system kernel in C and NASM booting via Limine. Comfortable with pointers, memory layout, framebuffers, assembly, and operating system internals.",
@@ -32,8 +34,9 @@ const bentoHighlights = [
     icon: TerminalIcon,
     title: "Full-Stack & Mobile Delivery",
     tag: "540+ Commits",
-    accent: "text-emerald-400",
-    border: "group-hover:border-emerald-400/40",
+    accent: "text-teal-600 dark:text-emerald-400",
+    iconBg: "bg-teal-500/10 border-teal-500/20",
+    border: "group-hover:border-teal-500/40",
     description:
       "Proven production execution with Next.js 16, React 19, Flutter, and Node.js. Built complex RBAC access systems (24 modules), SSLCommerz payment reconciliation, and Chrome extensions.",
   },
@@ -42,6 +45,7 @@ const bentoHighlights = [
     title: "Leadership & Community",
     tag: "PSTU CSE Club AGS",
     accent: "text-accent-tertiary",
+    iconBg: "bg-violet-500/10 border-violet-500/20",
     border: "group-hover:border-accent-tertiary/40",
     description:
       "Serving as Assistant General Secretary of the PSTU CSE Club. Spearheading programming bootcamps, organizing university contest rounds, and mentoring 100+ junior competitive programmers.",
@@ -112,7 +116,7 @@ export default function About() {
                   <div>
                     <span className="font-semibold text-ink-primary">Honors: </span>
                     <span className="text-ink-secondary">
-                      Two-Time ICPC Regionalist (2024 &amp; 2025)
+                      Three-Time ICPC Regionalist (2024&ndash;2026)
                     </span>
                   </div>
                 </div>
@@ -131,7 +135,9 @@ export default function About() {
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bg-tertiary border border-border-subtle group-hover:scale-105 transition-transform">
+                        <div
+                          className={`flex h-10 w-10 items-center justify-center rounded-xl border group-hover:scale-105 transition-transform ${item.iconBg}`}
+                        >
                           <Icon className={`h-5 w-5 ${item.accent}`} />
                         </div>
                         <span className="rounded-full border border-border-subtle bg-bg-tertiary px-2.5 py-0.5 text-[11px] font-semibold text-ink-secondary">
