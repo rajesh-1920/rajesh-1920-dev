@@ -2,16 +2,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { BriefcaseIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/Icons";
 
-const navLinks = [
+interface NavItem {
+  href: string;
+  label: string;
+  isRoute?: boolean;
+}
+
+const navLinks: NavItem[] = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
-  { href: "#cp", label: "CP Stats" },
+  { href: "#cp", label: "CP & Contests" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#cv", label: "CV" },
@@ -19,14 +26,23 @@ const navLinks = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const [scrolled, setScrolled] = useState(false);
 
+  const resolveHref = (href: string, isRoute?: boolean) => {
+    if (isRoute) return href;
+    return isHome ? href : `/${href}`;
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      if (!isHome) return;
 
       const sections = [
         "home",
@@ -53,7 +69,7 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -94,7 +110,7 @@ export function Navbar() {
           {/* Brand */}
           <div className="flex items-center gap-3">
             <Link
-              href="#home"
+              href={isHome ? "#home" : "/"}
               className="group flex items-center gap-2 font-display text-xl font-extrabold tracking-tight"
               aria-label="Rajesh Biswas - home"
               onClick={closeMenu}
@@ -109,8 +125,8 @@ export function Navbar() {
             </Link>
 
             {/* Availability pill (desktop) */}
-            <div className="hidden xl:inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="hidden xl:inline-flex items-center gap-2 rounded-full border border-emerald-600/20 dark:border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
               Available for Roles
             </div>
           </div>
@@ -121,18 +137,22 @@ export function Navbar() {
             className="hidden lg:flex items-center gap-1 rounded-full border border-border-subtle bg-bg-secondary/60 px-3 py-1.5 backdrop-blur-md"
           >
             {navLinks.map((item) => {
-              const isActive = activeSection === item.href.slice(1);
+              const isActive = item.isRoute
+                ? pathname?.startsWith(item.href)
+                : isHome && activeSection === item.href.slice(1);
+              const href = resolveHref(item.href, item.isRoute);
+              const className = `rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+                isActive
+                  ? "bg-accent-primary text-white dark:text-slate-950 font-bold shadow-sm"
+                  : "text-ink-secondary hover:text-ink-primary hover:bg-bg-tertiary"
+              }`;
 
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
-                    isActive
-                      ? "bg-accent-primary text-slate-950 font-bold shadow-sm"
-                      : "text-ink-secondary hover:text-ink-primary hover:bg-bg-tertiary"
-                  }`}
-                >
+              return item.isRoute ? (
+                <Link key={item.href} href={href} className={className}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.href} href={href} className={className}>
                   {item.label}
                 </a>
               );
@@ -162,7 +182,7 @@ export function Navbar() {
             />
 
             <a
-              href="#contact"
+              href={resolveHref("#contact")}
               className="btn btn-primary !px-4 !py-2 text-xs"
               aria-label="Hire Rajesh"
             >
@@ -210,26 +230,39 @@ export function Navbar() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-ink-tertiary">
                   Menu Navigation
                 </span>
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 dark:border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
                   Available for Roles
                 </div>
               </div>
 
               <nav className="grid grid-cols-2 gap-2">
                 {navLinks.map((item) => {
-                  const isActive = activeSection === item.href.slice(1);
+                  const isActive = item.isRoute
+                    ? pathname?.startsWith(item.href)
+                    : isHome && activeSection === item.href.slice(1);
+                  const href = resolveHref(item.href, item.isRoute);
+                  const className = `flex items-center rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "border-accent-primary/50 bg-accent-primary/10 text-accent-primary font-bold"
+                      : "border-border-subtle bg-bg-secondary/60 text-ink-secondary hover:border-accent-primary/40 hover:text-ink-primary"
+                  }`;
 
-                  return (
+                  return item.isRoute ? (
+                    <Link
+                      key={item.href}
+                      href={href}
+                      onClick={closeMenu}
+                      className={className}
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
                     <a
                       key={item.href}
-                      href={item.href}
+                      href={href}
                       onClick={closeMenu}
-                      className={`flex items-center rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
-                        isActive
-                          ? "border-accent-primary/50 bg-accent-primary/10 text-accent-primary font-bold"
-                          : "border-border-subtle bg-bg-secondary/60 text-ink-secondary hover:border-accent-primary/40 hover:text-ink-primary"
-                      }`}
+                      className={className}
                     >
                       {item.label}
                     </a>
@@ -245,7 +278,7 @@ export function Navbar() {
                   onAfterClick={closeMenu}
                 />
                 <a
-                  href="#contact"
+                  href={resolveHref("#contact")}
                   onClick={closeMenu}
                   className="btn btn-primary w-full justify-center"
                 >

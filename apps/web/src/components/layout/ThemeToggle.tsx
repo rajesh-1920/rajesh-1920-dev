@@ -29,7 +29,7 @@ export function ThemeToggle() {
         </svg>
       ) : (
         <svg
-          className="h-4 w-4 text-sky-500 transition-transform duration-300 hover:-rotate-12"
+          className="h-4 w-4 text-sky-600 transition-transform duration-300 hover:-rotate-12"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

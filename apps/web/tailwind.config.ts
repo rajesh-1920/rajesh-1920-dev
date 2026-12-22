@@ -26,16 +26,16 @@ const config: Config = {
           amber: "rgb(var(--accent-amber) / <alpha-value>)",
         },
         border: {
-          subtle: "rgb(var(--border-subtle) / <alpha-value>)",
-          strong: "rgb(var(--border-strong) / <alpha-value>)",
+          subtle: "var(--border-subtle)",
+          strong: "var(--border-strong)",
         },
       },
       boxShadow: {
-        glow: "0 0 35px -5px rgba(16, 185, 129, 0.25)",
-        "glow-cyan": "0 0 35px -5px rgba(14, 165, 233, 0.25)",
-        "glow-violet": "0 0 35px -5px rgba(139, 92, 246, 0.25)",
-        card: "0 10px 30px -10px rgba(0, 0, 0, 0.35)",
-        "card-hover": "0 20px 35px -10px rgba(0, 0, 0, 0.45)",
+        glow: "0 0 35px -5px rgba(16, 185, 129, 0.22)",
+        "glow-cyan": "0 0 35px -5px rgba(14, 165, 233, 0.22)",
+        "glow-violet": "0 0 35px -5px rgba(139, 92, 246, 0.22)",
+        card: "var(--card-shadow)",
+        "card-hover": "var(--card-shadow-hover)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "Inter", "system-ui", "-apple-system", "sans-serif"],

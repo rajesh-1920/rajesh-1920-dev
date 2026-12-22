@@ -14,21 +14,21 @@ const socialIcons: Record<
   { icon: React.ComponentType<{ className?: string }>; color: string }
 > = {
   GitHub: { icon: GithubIcon, color: "" },
-  LinkedIn: { icon: LinkedinIcon, color: "text-sky-400" },
+  LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
   Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
-  LeetCode: { icon: LeetCodeIcon, color: "text-amber-400" },
-  CodeChef: { icon: CodeChefIcon, color: "text-amber-500" },
+  LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
+  CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },
 };
 
 const quickLinks = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#cp", label: "CP Stats" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#cv", label: "CV" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#cp", label: "CP & Contests" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#cv", label: "CV" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Footer() {
@@ -41,7 +41,7 @@ export function Footer() {
           {/* Brand Col */}
           <div className="lg:col-span-5 space-y-4">
             <Link
-              href="#home"
+              href="/"
               className="inline-flex items-center gap-2 font-display text-xl font-extrabold tracking-tight"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-primary/10 border border-accent-primary/20 text-accent-primary font-mono text-sm">
@@ -53,12 +53,12 @@ export function Footer() {
             </Link>
 
             <p className="text-sm text-ink-secondary max-w-sm leading-relaxed">
-              Competitive programmer, two-time ICPC Regionalist, and full-stack systems
+              Competitive programmer, three-time ICPC Regionalist, and full-stack systems
               developer focused on algorithms, kernel engineering, and scalable web apps.
             </p>
 
             <div className="flex items-center gap-2 text-xs text-ink-tertiary">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
               <span>Available for Software Engineering Roles</span>
             </div>
 
@@ -90,13 +90,13 @@ export function Footer() {
             </h3>
             <div className="grid grid-cols-2 gap-2 text-sm">
               {quickLinks.map((l) => (
-                <a
+                <Link
                   key={l.href}
                   href={l.href}
                   className="text-ink-secondary hover:text-accent-primary transition-colors py-1"
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -139,7 +139,7 @@ export function Footer() {
             <span className="text-accent-primary font-medium">Tailwind CSS</span>
           </p>
           <a
-            href="#home"
+            href="#"
             className="rounded-lg border border-border-subtle px-3 py-1.5 hover:border-accent-primary/40 hover:text-ink-primary transition-colors"
             aria-label="Back to top of page"
           >

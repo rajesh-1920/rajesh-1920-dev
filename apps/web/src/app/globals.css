@@ -17,29 +17,35 @@
   --accent-secondary: 14 165 233;
   --accent-tertiary: 139 92 246;
   --accent-amber: 245 158 11;
-  --border-subtle: 255 255 255 / 0.08;
-  --border-strong: 255 255 255 / 0.16;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  --card-shadow-hover: 0 20px 40px -14px rgba(0, 0, 0, 0.55);
+  --font-sans:
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 }
 
 .light {
-  --bg-primary: 248 250 252;
+  --bg-primary: 246 248 251;
   --bg-secondary: 255 255 255;
   --bg-tertiary: 241 245 249;
   --bg-card: 255 255 255;
   --bg-elevated: 226 232 240;
   --text-primary: 15 23 42;
   --text-secondary: 51 65 85;
-  --text-tertiary: 100 116 139;
-  --text-muted: 148 163 184;
+  --text-tertiary: 71 85 105;
+  --text-muted: 100 116 139;
   --accent-primary: 5 150 105;
   --accent-secondary: 2 132 199;
   --accent-tertiary: 124 58 237;
   --accent-amber: 217 119 6;
-  --border-subtle: 15 23 42 / 0.08;
-  --border-strong: 15 23 42 / 0.16;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.1);
+  --card-shadow-hover:
+    0 4px 10px rgba(15, 23, 42, 0.06), 0 16px 32px -14px rgba(15, 23, 42, 0.14);
 }
 
 html {
@@ -52,7 +58,7 @@ body {
 
 /* Keep anchored sections clear of the sticky navbar */
 section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -66,44 +72,57 @@ section[id] {
     @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
   }
   .section-padding {
-    @apply py-20 lg:py-28;
+    @apply py-20 lg:py-24;
   }
   .section-band {
-    @apply bg-bg-secondary/40 border-y border-border-subtle;
+    @apply bg-bg-secondary/50 border-y border-border-subtle;
+  }
+  .light .section-band {
+    background-color: rgba(255, 255, 255, 0.65);
   }
   .section-eyebrow {
     @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-primary;
   }
   .section-title {
-    @apply font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl text-ink-primary;
+    @apply font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] text-ink-primary;
   }
   .section-subtitle {
-    @apply mt-4 text-base sm:text-lg text-ink-secondary max-w-2xl mx-auto text-center leading-relaxed;
+    @apply mt-4 text-sm sm:text-base lg:text-lg text-ink-secondary max-w-2xl mx-auto text-center leading-relaxed;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary;
   }
   .btn-primary {
-    @apply bg-accent-primary text-slate-950 font-bold shadow-md shadow-accent-primary/20 hover:shadow-lg hover:shadow-accent-primary/30 hover:opacity-95;
+    @apply bg-accent-primary text-slate-950 font-bold shadow-sm shadow-accent-primary/20 hover:shadow-md hover:shadow-accent-primary/30 hover:brightness-105;
+  }
+  .light .btn-primary {
+    @apply text-white shadow-sm shadow-emerald-600/20 hover:bg-emerald-700 hover:brightness-100;
   }
   .btn-outline {
-    @apply border border-border-strong bg-bg-secondary/70 backdrop-blur text-ink-primary hover:border-accent-primary/60 hover:bg-bg-tertiary;
+    @apply border border-border-strong bg-bg-secondary/80 backdrop-blur text-ink-primary hover:border-accent-primary/60 hover:bg-bg-tertiary;
   }
   .btn-ghost {
-    @apply text-ink-secondary hover:text-ink-primary hover:bg-bg-tertiary/60;
+    @apply text-ink-secondary hover:text-ink-primary hover:bg-bg-tertiary/70;
   }
   .btn-link {
-    @apply inline-flex items-center gap-1.5 text-sm font-medium text-accent-primary hover:underline hover:text-accent-primary;
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-accent-primary hover:underline;
   }
   .card-glass {
-    @apply rounded-2xl border border-border-subtle bg-bg-secondary/80 backdrop-blur-md transition-all duration-300 hover:border-border-strong hover:shadow-card;
+    @apply rounded-2xl border border-border-subtle bg-bg-secondary/80 backdrop-blur-md transition-all duration-300 hover:border-border-strong;
+    box-shadow: var(--card-shadow);
+  }
+  .card-glass:hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+  .light .card-glass {
+    @apply bg-white;
   }
   .filter-btn {
-    @apply rounded-xl border border-border-subtle px-4 py-2 text-sm font-medium text-ink-secondary transition-all hover:border-accent-primary/40 hover:text-ink-primary;
+    @apply rounded-xl border border-border-subtle bg-bg-secondary/60 px-3.5 py-2 text-sm font-medium text-ink-secondary transition-all hover:border-accent-primary/40 hover:text-ink-primary hover:bg-bg-tertiary/60;
   }
   .filter-btn[aria-pressed="true"],
   .filter-btn[aria-selected="true"] {
-    @apply border-accent-primary/60 bg-accent-primary/10 text-accent-primary font-semibold;
+    @apply border-accent-primary/50 bg-accent-primary/12 text-accent-primary font-semibold shadow-sm;
   }
   .form-group {
     @apply mb-5;
@@ -112,7 +131,10 @@ section[id] {
     @apply mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-secondary;
   }
   .form-input {
-    @apply w-full rounded-xl border border-border-subtle bg-bg-tertiary/60 px-4 py-3 text-sm text-ink-primary outline-none transition placeholder:text-ink-tertiary focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20;
+    @apply w-full rounded-xl border border-border-subtle bg-bg-tertiary/60 px-4 py-3 text-sm text-ink-primary outline-none transition placeholder:text-ink-muted focus:border-accent-primary/70 focus:ring-2 focus:ring-accent-primary/20;
+  }
+  .light .form-input {
+    @apply bg-slate-50 border-slate-200 focus:bg-white;
   }
   .form-textarea {
     @apply resize-y min-h-[120px];
@@ -122,9 +144,18 @@ section[id] {
 /* Custom subtle ambient glow */
 .ambient-glow {
   background: radial-gradient(
-    circle at 50% 0%,
+    ellipse 70% 55% at 50% 0%,
     rgba(16, 185, 129, 0.12) 0%,
     rgba(14, 165, 233, 0.05) 50%,
+    transparent 80%
+  );
+}
+
+.light .ambient-glow {
+  background: radial-gradient(
+    ellipse 75% 55% at 50% 0%,
+    rgba(5, 150, 105, 0.08) 0%,
+    rgba(2, 132, 199, 0.05) 50%,
     transparent 80%
   );
 }
@@ -141,10 +172,10 @@ section[id] {
 /* Scroll reveal animation */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, var(--reveal-y, 20px), 0);
+  transform: translate3d(0, var(--reveal-y, 18px), 0);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 

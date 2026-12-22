@@ -1,16 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 
 import { cpStats, type CpStat } from "@/data/cpStats";
+import {
+  categoryMeta,
+  contestRecords,
+  type ContestCategory,
+  type ContestRecord,
+} from "@/data/contests";
 import { Reveal } from "@/components/ui/Reveal";
 import {
   ArrowUpRightIcon,
   AwardIcon,
+  ClockIcon,
+  CloseIcon,
   CodeChefIcon,
   CodeforcesIcon,
   LeetCodeIcon,
-  SparklesIcon,
+  MapPinIcon,
+  SearchIcon,
   TrophyIcon,
 } from "@/components/ui/Icons";
 
@@ -22,82 +32,89 @@ interface LiveCfData {
   fetchedAt: number;
 }
 
+type CategoryFilter = "All" | ContestCategory;
+type SortOption = "best-rank" | "newest" | "oldest";
+
 const CF_CACHE_KEY = "portfolio-cf-live-rajesh_1920";
 const CACHE_TTL_MS = 10 * 60 * 1000;
+const CATEGORY_ORDER: ContestCategory[] = ["ICPC", "IUPC", "Solo"];
 
-const platformBadges: Record<
+const platformMeta: Record<
   string,
   {
-    theme: string;
-    border: string;
+    badge: string;
+    hoverBorder: string;
+    accentText: string;
     icon?: React.ComponentType<{ className?: string }>;
   }
 > = {
   Codeforces: {
-    theme: "border-cyan-500/30 bg-cyan-500/10 text-cyan-400",
-    border: "hover:border-cyan-500/40",
+    badge:
+      "bg-cyan-500/12 text-cyan-700 dark:text-cyan-400 ring-1 ring-inset ring-cyan-500/25",
+    hoverBorder: "hover:border-cyan-500/40",
+    accentText: "text-cyan-600 dark:text-cyan-400",
     icon: CodeforcesIcon,
   },
   LeetCode: {
-    theme: "border-orange-500/30 bg-orange-500/10 text-orange-400",
-    border: "hover:border-orange-500/40",
+    badge:
+      "bg-orange-500/12 text-orange-700 dark:text-orange-400 ring-1 ring-inset ring-orange-500/25",
+    hoverBorder: "hover:border-orange-500/40",
+    accentText: "text-orange-600 dark:text-orange-400",
     icon: LeetCodeIcon,
   },
   CodeChef: {
-    theme: "border-amber-500/30 bg-amber-500/10 text-amber-400",
-    border: "hover:border-amber-500/40",
+    badge:
+      "bg-amber-500/12 text-amber-700 dark:text-amber-400 ring-1 ring-inset ring-amber-500/25",
+    hoverBorder: "hover:border-amber-500/40",
+    accentText: "text-amber-600 dark:text-amber-400",
     icon: CodeChefIcon,
   },
   "CSES & AtCoder": {
-    theme: "border-violet-500/30 bg-violet-500/10 text-violet-400",
-    border: "hover:border-violet-500/40",
+    badge:
+      "bg-violet-500/12 text-violet-700 dark:text-violet-400 ring-1 ring-inset ring-violet-500/25",
+    hoverBorder: "hover:border-violet-500/40",
+    accentText: "text-violet-600 dark:text-violet-400",
   },
 };
 
-const cpHonors = [
+const categoryDot: Record<ContestCategory, string> = {
+  ICPC: "bg-cyan-400",
+  IUPC: "bg-emerald-400",
+  Solo: "bg-amber-400",
+};
+
+const categoryLabelColor: Record<ContestCategory, string> = {
+  ICPC: "text-cyan-600 dark:text-cyan-400",
+  IUPC: "text-emerald-600 dark:text-emerald-400",
+  Solo: "text-amber-600 dark:text-amber-400",
+};
+
+const additionalTraining = [
   {
-    icon: TrophyIcon,
-    title: "ACM ICPC Regionalist (Asia West / Dhaka Regional)",
-    year: "2024 & 2025",
-    description:
-      "Two-time participant in the ACM-ICPC Asia West / Dhaka Regional Onsite Contest, representing Patuakhali Science and Technology University.",
-  },
-  {
-    icon: SparklesIcon,
-    title: "15+ National Onsite IUPCs",
-    year: "2023 – 2026",
-    description:
-      "Competed onsite in 15+ national Inter-University Programming Contests representing PSTU at BUET, KUET, CUET, and other venues.",
-  },
-  {
-    icon: AwardIcon,
-    title: "1st Runner-Up — Intra-University Programming Contest",
-    year: "2025",
-    description:
-      "Secured 2nd place in the prestigious intra-university programming contest organized by the CSE Club, PSTU.",
-  },
-  {
-    icon: AwardIcon,
-    title: "Rising Junior Programmer & Top Performer",
-    year: "2023 – 2026",
-    description:
-      "Awarded Rising Junior Programmer at PSTU IT Carnival (2023) and consistent top performer in university contests (2024–2026).",
-  },
-  {
-    icon: AwardIcon,
     title: "BAPS National Programming Camp (Intermediate Track)",
+    meta: "Selected & Completed · BUBT",
     year: "2025",
-    description:
-      "Selected for and completed intensive intermediate algorithmic problem-solving camp at BUBT.",
-  },
-  {
-    icon: TrophyIcon,
-    title: "2,000+ Algorithmic Problems Solved",
-    year: "Verified",
-    description:
-      "Comprehensive problem solving across Codeforces, LeetCode, CodeChef, AtCoder, CSES, LightOJ, and VJudge under handle rajesh_1920.",
   },
 ];
+
+function getRankBadgeClass(record: ContestRecord): string {
+  if (record.isParticipationOnly) {
+    return "bg-slate-200/70 text-slate-600 dark:bg-white/[0.06] dark:text-ink-tertiary";
+  }
+  if (record.rankLabel === "Rising Junior Award") {
+    return "bg-violet-500/15 text-violet-700 dark:text-violet-400 ring-1 ring-inset ring-violet-500/30";
+  }
+  if (record.category === "Solo" && record.rankNumber && record.rankNumber <= 3) {
+    return "bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-inset ring-amber-500/30";
+  }
+  if (record.category === "ICPC") {
+    return "bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 ring-1 ring-inset ring-cyan-500/25";
+  }
+  if (record.rankNumber && record.rankNumber <= 50) {
+    return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/25";
+  }
+  return "bg-slate-200/80 text-slate-800 dark:bg-white/[0.07] dark:text-ink-primary";
+}
 
 function titleCase(str: string): string {
   return str
@@ -106,8 +123,18 @@ function titleCase(str: string): string {
     .join(" ");
 }
 
-export default function CpStats() {
+interface CpStatsProps {
+  /** When true, renders as a standalone page header instead of a home section. */
+  standalone?: boolean;
+}
+
+export default function CpStats({ standalone = false }: CpStatsProps) {
   const [liveCf, setLiveCf] = useState<LiveCfData | null>(null);
+  const [category, setCategory] = useState<CategoryFilter>("All");
+  const [year, setYear] = useState<string>("All");
+  const [teamFilter, setTeamFilter] = useState<string>("All");
+  const [query, setQuery] = useState("");
+  const [sortBy, setSortBy] = useState<SortOption>("best-rank");
 
   useEffect(() => {
     let cancelled = false;
@@ -150,7 +177,7 @@ export default function CpStats() {
         }
         if (!cancelled) setLiveCf(data);
       } catch {
-        // Gracefully keep verified static stats when offline / blocked
+        // Keep verified static stats when offline or blocked
       }
     };
 
@@ -160,124 +187,290 @@ export default function CpStats() {
     };
   }, []);
 
-  const hydratedStats: CpStat[] = cpStats.map((stat) => {
-    if (stat.platform !== "Codeforces" || !liveCf?.rating) return stat;
-    const displayRating = String(liveCf.rating);
-    const displayBadge = liveCf.rank ? titleCase(liveCf.rank) : stat.badge;
-    const peakNote =
-      liveCf.maxRating && liveCf.maxRating > liveCf.rating
-        ? `Peak ${liveCf.maxRating} (${titleCase(liveCf.maxRank ?? "")})`
-        : stat.highlight;
-    return {
-      ...stat,
-      rating: displayRating,
-      badge: displayBadge,
-      highlight: peakNote,
-    };
-  });
+  const hydratedStats: CpStat[] = useMemo(
+    () =>
+      cpStats.map((stat) => {
+        if (stat.platform !== "Codeforces" || !liveCf?.rating) return stat;
+        const peakNote =
+          liveCf.maxRating && liveCf.maxRating > liveCf.rating
+            ? `Peak ${liveCf.maxRating} (${titleCase(liveCf.maxRank ?? "")})`
+            : stat.highlight;
+        return {
+          ...stat,
+          rating: String(liveCf.rating),
+          badge: liveCf.rank ? titleCase(liveCf.rank) : stat.badge,
+          highlight: peakNote,
+        };
+      }),
+    [liveCf],
+  );
+
+  const years = useMemo(
+    () => Array.from(new Set(contestRecords.map((c) => c.year))).sort((a, b) => b - a),
+    [],
+  );
+
+  const icpcCount = useMemo(
+    () => contestRecords.filter((c) => c.category === "ICPC").length,
+    [],
+  );
+
+  const iupcCount = useMemo(
+    () => contestRecords.filter((c) => c.category === "IUPC").length,
+    [],
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+
+    const list = contestRecords.filter((item) => {
+      if (category !== "All" && item.category !== category) return false;
+      if (year !== "All" && String(item.year) !== year) return false;
+      if (teamFilter !== "All" && item.team !== teamFilter) return false;
+
+      if (q) {
+        const haystack = [
+          item.title,
+          item.category,
+          item.rankLabel,
+          item.team ?? "",
+          item.organizer ?? "",
+          item.location ?? "",
+          item.distinction ?? "",
+          item.date ?? "",
+          String(item.year),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      return true;
+    });
+
+    return [...list].sort((a, b) => {
+      if (sortBy === "newest") {
+        if (b.year !== a.year) return b.year - a.year;
+        return (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
+      }
+      if (sortBy === "oldest") {
+        if (a.year !== b.year) return a.year - b.year;
+        return (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
+      }
+      if (
+        a.category === b.category &&
+        a.displayOrder !== undefined &&
+        b.displayOrder !== undefined
+      ) {
+        return a.displayOrder - b.displayOrder;
+      }
+      const rankDiff = (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
+      if (rankDiff !== 0) return rankDiff;
+      return b.year - a.year;
+    });
+  }, [category, year, teamFilter, query, sortBy]);
+
+  const groupedCategories = useMemo(() => {
+    if (category !== "All") {
+      return [{ key: category, items: filtered }];
+    }
+    return CATEGORY_ORDER.map((cat) => ({
+      key: cat,
+      items: filtered.filter((item) => item.category === cat),
+    })).filter((group) => group.items.length > 0);
+  }, [category, filtered]);
+
+  const hasActiveFilters =
+    category !== "All" || year !== "All" || teamFilter !== "All" || query.trim() !== "";
+
+  const resetFilters = () => {
+    setCategory("All");
+    setYear("All");
+    setTeamFilter("All");
+    setQuery("");
+  };
 
   return (
-    <section id="cp" className="section-padding section-band">
-      <div className="container-x">
-        <div className="text-center">
+    <section
+      id="cp"
+      className={`relative overflow-hidden ${
+        standalone ? "pt-12 pb-20 sm:pt-16" : "section-padding section-band"
+      }`}
+    >
+      {standalone && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[440px] ambient-glow" />
+      )}
+
+      <div className="container-x relative">
+        {standalone && (
+          <div className="mb-6">
+            <Link
+              href="/#cp"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary hover:text-accent-primary transition-colors"
+            >
+              <span aria-hidden="true">&larr;</span>
+              <span>Back to Portfolio</span>
+            </Link>
+          </div>
+        )}
+
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto">
           <p className="section-eyebrow">
             <TrophyIcon className="h-3.5 w-3.5 text-accent-amber" />
-            <span>Competitive Programming Record</span>
+            <span>Competitive Programming</span>
           </p>
-          <h2 className="section-title mt-2">
-            Competitive Programming &amp; Problem Solving
-          </h2>
-          <p className="section-subtitle">
-            Consistent contest participation across four major competitive platforms with
-            over 2,000 solved problems under handle{" "}
-            <span className="font-mono text-accent-primary font-bold">rajesh_1920</span>.
+          {standalone ? (
+            <h1 className="section-title mt-2">Online Judges &amp; Onsite Contests</h1>
+          ) : (
+            <h2 className="section-title mt-2">Online Judges &amp; Onsite Contests</h2>
+          )}
+          <p className="mt-4 text-sm sm:text-base text-ink-secondary leading-relaxed">
+            Over 2,000 algorithmic problems solved under{" "}
+            <span className="font-mono font-semibold text-accent-primary">
+              rajesh_1920
+            </span>{" "}
+            alongside ICPC Regionals, national IUPCs, and solo contest achievements
+            representing PSTU.
           </p>
         </div>
 
-        {/* 4 Platform Cards */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 1. Compact Highlight Summary Strip */}
+        <Reveal delay={40}>
+          <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-bg-secondary/55 backdrop-blur-md">
+            <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-slate-200 dark:divide-white/[0.08]">
+              <div className="px-5 py-4 sm:py-5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
+                  Problems Solved
+                </p>
+                <p className="mt-1 font-display text-2xl font-extrabold text-ink-primary">
+                  2,000+
+                </p>
+                <p className="mt-0.5 text-xs text-ink-tertiary">
+                  Across major online judges
+                </p>
+              </div>
+
+              <div className="px-5 py-4 sm:py-5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
+                  ICPC Regionals
+                </p>
+                <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                  <span className="font-display text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">
+                    {icpcCount}
+                  </span>
+                  <span className="font-mono text-[11px] text-ink-tertiary">
+                    243rd &rarr; 141st &rarr;{" "}
+                    <strong className="text-ink-primary">114th</strong>
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-ink-tertiary">Asia Dhaka Regional</p>
+              </div>
+
+              <div className="px-5 py-4 sm:py-5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
+                  National IUPCs
+                </p>
+                <p className="mt-1 font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                  {iupcCount}+
+                </p>
+                <p className="mt-0.5 text-xs text-ink-tertiary">
+                  Best: <strong className="text-ink-primary">40th</strong> (KRIUPC)
+                </p>
+              </div>
+
+              <div className="px-5 py-4 sm:py-5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
+                  Best Solo Finish
+                </p>
+                <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-amber-500 dark:text-amber-400 leading-tight">
+                  1st Runner-up
+                </p>
+                <p className="mt-0.5 text-xs text-ink-tertiary">
+                  PSTU Intra-University 2025
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* 2. Online Judge Profiles */}
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {hydratedStats.map((stat, idx) => {
-            const styling = platformBadges[stat.platform] || {
-              theme: "border-accent-primary/30 bg-accent-primary/10 text-accent-primary",
-              border: "hover:border-accent-primary/40",
+            const meta = platformMeta[stat.platform] ?? {
+              badge:
+                "bg-accent-primary/12 text-accent-primary ring-1 ring-inset ring-accent-primary/25",
+              hoverBorder: "hover:border-accent-primary/40",
+              accentText: "text-accent-primary",
             };
-            const Icon = styling.icon;
+            const Icon = meta.icon;
             const isLive = stat.platform === "Codeforces" && Boolean(liveCf?.rating);
 
             return (
-              <Reveal key={stat.platform} delay={idx * 75} className="h-full">
+              <Reveal key={stat.platform} delay={idx * 60} className="h-full">
                 <article
-                  className={`card-glass h-full p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 ${styling.border}`}
+                  className={`group relative h-full rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-bg-secondary/55 backdrop-blur-sm p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 ${meta.hoverBorder}`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-2 mb-4">
-                      <div className="flex items-center gap-2">
-                        {Icon && <Icon className="h-4 w-4" />}
-                        <h3 className="font-display text-base font-bold text-ink-primary">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        {Icon && (
+                          <Icon className={`h-4 w-4 shrink-0 ${meta.accentText}`} />
+                        )}
+                        <h3 className="font-display text-sm font-bold text-ink-primary truncate">
                           {stat.platform}
                         </h3>
                       </div>
+
                       {stat.link ? (
                         <a
                           href={stat.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-accent-primary hover:underline"
+                          className="inline-flex items-center gap-0.5 shrink-0 text-[11px] font-semibold text-ink-tertiary hover:text-accent-primary transition-colors"
                           aria-label={`View ${stat.platform} profile`}
                         >
                           <span>Profile</span>
                           <ArrowUpRightIcon className="h-3 w-3" />
                         </a>
                       ) : (
-                        <span className="text-xs text-ink-tertiary">Verified</span>
+                        <span className="text-[11px] text-ink-tertiary">Verified</span>
                       )}
                     </div>
 
-                    {/* Primary Rating Display */}
-                    <div className="rounded-xl border border-border-subtle bg-bg-tertiary/60 p-4 mb-4 text-center relative">
-                      {isLive && (
-                        <span
-                          className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-400"
-                          title="Fetched live from Codeforces API"
-                        >
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          Live
-                        </span>
-                      )}
-                      <p className="text-xs uppercase tracking-wider font-semibold text-ink-tertiary">
-                        Rating / Performance
-                      </p>
-                      <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-primary mt-1">
-                        {stat.rating}
-                      </p>
-                      <span
-                        className={`inline-block mt-2 rounded-full border px-3 py-0.5 text-xs font-bold tracking-wide ${styling.theme}`}
-                      >
-                        {stat.badge}
-                      </span>
+                    <div className="mt-4 flex items-center justify-between gap-2">
+                      <div>
+                        <p className="font-display text-2xl font-extrabold text-ink-primary leading-none">
+                          {stat.rating}
+                        </p>
+                        <div className="mt-2 flex items-center gap-2">
+                          <span
+                            className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${meta.badge}`}
+                          >
+                            {stat.badge}
+                          </span>
+                          {isLive && (
+                            <span
+                              className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-500 dark:text-emerald-400"
+                              title="Fetched live from Codeforces API"
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                              Live
+                            </span>
+                          )}
+                        </div>
+                      </div>
                     </div>
+                  </div>
 
-                    {/* Stats list */}
-                    <dl className="space-y-2 text-xs">
-                      <div className="flex items-center justify-between py-1 border-b border-border-subtle">
-                        <dt className="text-ink-tertiary">Problems Solved</dt>
-                        <dd className="font-bold text-ink-primary font-mono">
-                          {stat.problems}
-                        </dd>
-                      </div>
-                      <div className="flex items-center justify-between py-1 border-b border-border-subtle">
-                        <dt className="text-ink-tertiary">Contests</dt>
-                        <dd className="font-bold text-ink-primary font-mono">
-                          {stat.contests}
-                        </dd>
-                      </div>
-                      <div className="flex items-center justify-between py-1">
-                        <dt className="text-ink-tertiary">Handle</dt>
-                        <dd className="font-mono text-xs text-accent-primary font-semibold">
-                          @{stat.handle}
-                        </dd>
-                      </div>
-                    </dl>
+                  <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-white/[0.06] flex items-center justify-between text-xs text-ink-tertiary">
+                    <span>
+                      <strong className="font-mono text-ink-primary">
+                        {stat.problems}
+                      </strong>{" "}
+                      solved
+                    </span>
+                    <span className="font-mono">{stat.contests}</span>
                   </div>
                 </article>
               </Reveal>
@@ -285,41 +478,275 @@ export default function CpStats() {
           })}
         </div>
 
-        {/* Contest Honors & Highlights */}
+        {/* 3. Onsite Contests & Achievements (Unified List View) */}
         <div className="mt-14">
-          <h3 className="font-display text-xl font-bold text-ink-primary text-center mb-8">
-            Contest Honors &amp; Competitive Milestones
-          </h3>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-6">
+            <div>
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink-primary tracking-tight">
+                Onsite Contests &amp; Participations
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-ink-secondary">
+                Selected ICPC Regional, national IUPC, and solo achievements
+                (2023&ndash;2026).
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-            {cpHonors.map((honor, idx) => {
-              const Icon = honor.icon;
-              return (
-                <Reveal key={honor.title} delay={idx * 60} className="h-full">
-                  <div className="card-glass h-full p-5 flex flex-col justify-between hover:border-accent-primary/40 hover:-translate-y-0.5 transition-all">
-                    <div>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-primary/10 text-accent-primary">
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <span className="shrink-0 text-xs font-mono font-medium text-accent-secondary">
-                          {honor.year}
-                        </span>
-                      </div>
+            {/* Single-Row Control Bar */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-2.5">
+              {/* Segmented Category Tabs */}
+              <div
+                className="inline-flex w-fit items-center gap-1 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-bg-secondary/60 p-1"
+                role="tablist"
+                aria-label="Filter contests by category"
+              >
+                {(["All", ...CATEGORY_ORDER] as CategoryFilter[]).map((cat) => {
+                  const active = category === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setCategory(cat)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                        active
+                          ? "bg-accent-primary text-slate-950 shadow-sm"
+                          : "text-ink-secondary hover:text-ink-primary"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
 
-                      <h4 className="font-display text-sm font-bold text-ink-primary">
-                        {honor.title}
+              {/* Search */}
+              <div className="relative flex-1 sm:w-52 lg:w-56">
+                <SearchIcon className="pointer-events-none h-3.5 w-3.5 text-ink-tertiary absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search contest or team..."
+                  className="w-full rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/80 dark:bg-bg-secondary/60 pl-9 pr-3 py-2 text-xs text-ink-primary placeholder:text-ink-tertiary outline-none transition focus:border-accent-primary/60 focus:ring-2 focus:ring-accent-primary/15"
+                  aria-label="Search contests"
+                />
+              </div>
+
+              {/* Year & Sort */}
+              <div className="flex items-center gap-2">
+                <select
+                  value={year}
+                  onChange={(e) => setYear(e.target.value)}
+                  className="flex-1 sm:flex-none rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/80 dark:bg-bg-secondary/60 px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
+                  aria-label="Filter by year"
+                >
+                  <option value="All">All Years</option>
+                  {years.map((y) => (
+                    <option key={y} value={String(y)}>
+                      {y}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="flex-1 sm:flex-none rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/80 dark:bg-bg-secondary/60 px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
+                  aria-label="Sort contests"
+                >
+                  <option value="best-rank">Best Rank</option>
+                  <option value="newest">Newest</option>
+                  <option value="oldest">Oldest</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Active Filter Bar */}
+          {hasActiveFilters && (
+            <div className="mb-5 flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-ink-tertiary">Active filter:</span>
+              {teamFilter !== "All" && (
+                <button
+                  type="button"
+                  onClick={() => setTeamFilter("All")}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent-secondary/15 text-accent-secondary px-3 py-1 font-mono font-medium hover:bg-accent-secondary/25 transition-colors"
+                >
+                  <span>{teamFilter}</span>
+                  <CloseIcon className="h-3 w-3" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="font-semibold text-accent-primary hover:underline ml-1"
+              >
+                Clear all
+              </button>
+            </div>
+          )}
+
+          {/* Grouped List View */}
+          {filtered.length === 0 ? (
+            <div className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/70 dark:bg-bg-secondary/40 p-10 text-center">
+              <p className="font-display text-base font-bold text-ink-primary">
+                No matching contests found
+              </p>
+              <p className="mt-1 text-sm text-ink-secondary">
+                Try clearing your search query or adjusting the filters.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="btn btn-primary mt-4 !py-2 text-xs"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {groupedCategories.map((group) => {
+                const meta = categoryMeta[group.key];
+                return (
+                  <div key={group.key}>
+                    <div className="flex items-center gap-2.5 mb-2.5 px-1">
+                      <span
+                        className={`h-2 w-2 rounded-full ${categoryDot[group.key]}`}
+                        aria-hidden="true"
+                      />
+                      <h4 className="font-display text-sm font-bold text-ink-primary tracking-tight">
+                        {meta.fullName}
                       </h4>
+                      <span
+                        className={`ml-auto hidden sm:inline text-xs font-medium ${categoryLabelColor[group.key]}`}
+                      >
+                        {meta.label}
+                      </span>
+                    </div>
 
-                      <p className="mt-2 text-xs text-ink-secondary leading-relaxed">
-                        {honor.description}
-                      </p>
+                    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-bg-secondary/50 backdrop-blur-sm divide-y divide-slate-200/80 dark:divide-white/[0.06]">
+                      {group.items.map((item) => (
+                        <article
+                          key={item.id}
+                          className="group flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5 px-4 py-3.5 sm:px-5 transition-colors hover:bg-slate-100/70 dark:hover:bg-white/[0.03]"
+                        >
+                          {/* Rank Badge */}
+                          <div className="flex items-center justify-between sm:justify-start sm:w-44 shrink-0">
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold tracking-tight whitespace-nowrap ${getRankBadgeClass(item)}`}
+                            >
+                              {item.category === "Solo" &&
+                              item.rankNumber &&
+                              item.rankNumber <= 3 ? (
+                                <AwardIcon className="h-3.5 w-3.5 shrink-0" />
+                              ) : (
+                                <TrophyIcon className="h-3.5 w-3.5 shrink-0 opacity-80" />
+                              )}
+                              <span>{item.rankLabel}</span>
+                            </span>
+
+                            <span className="sm:hidden font-mono text-xs text-ink-tertiary">
+                              {item.year}
+                            </span>
+                          </div>
+
+                          {/* Title & Subtle Meta */}
+                          <div className="flex-1 min-w-0">
+                            <h5 className="text-sm font-semibold text-ink-primary leading-snug group-hover:text-accent-primary transition-colors">
+                              {item.title}
+                            </h5>
+
+                            {(item.organizer || item.location || item.date) && (
+                              <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-ink-tertiary">
+                                {item.organizer && <span>{item.organizer}</span>}
+                                {item.location && (
+                                  <span className="inline-flex items-center gap-1">
+                                    <MapPinIcon className="h-3 w-3" />
+                                    {item.location}
+                                  </span>
+                                )}
+                                {item.date && (
+                                  <span className="inline-flex items-center gap-1">
+                                    <ClockIcon className="h-3 w-3" />
+                                    {item.date}
+                                  </span>
+                                )}
+                              </p>
+                            )}
+                          </div>
+
+                          {/* Team / Solo + Year */}
+                          <div className="flex items-center gap-3 shrink-0">
+                            {item.team ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setTeamFilter(
+                                    teamFilter === item.team ? "All" : item.team!,
+                                  )
+                                }
+                                className="rounded-md bg-slate-100 dark:bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] text-ink-secondary hover:text-accent-secondary hover:bg-accent-secondary/10 transition-colors"
+                                title={`Filter by ${item.team}`}
+                              >
+                                {item.team}
+                              </button>
+                            ) : item.category === "Solo" ? (
+                              <span className="rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                                Individual
+                              </span>
+                            ) : null}
+
+                            <span className="hidden sm:inline-block w-11 text-right font-mono text-xs font-medium text-ink-tertiary">
+                              {item.year}
+                            </span>
+                          </div>
+                        </article>
+                      ))}
                     </div>
                   </div>
-                </Reveal>
-              );
-            })}
-          </div>
+                );
+              })}
+
+              {/* Training & Camp Recognition */}
+              {category === "All" && !hasActiveFilters && (
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2.5 px-1">
+                    <span
+                      className="h-2 w-2 rounded-full bg-violet-400"
+                      aria-hidden="true"
+                    />
+                    <h4 className="font-display text-sm font-bold text-ink-primary tracking-tight">
+                      Training &amp; National Camps
+                    </h4>
+                  </div>
+                  <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-bg-secondary/50 backdrop-blur-sm divide-y divide-slate-200/80 dark:divide-white/[0.06]">
+                    {additionalTraining.map((item) => (
+                      <div
+                        key={item.title}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5 sm:px-5"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-400">
+                            <AwardIcon className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-ink-primary truncate">
+                              {item.title}
+                            </p>
+                            <p className="text-xs text-ink-tertiary">{item.meta}</p>
+                          </div>
+                        </div>
+                        <span className="font-mono text-xs font-medium text-ink-tertiary sm:text-right pl-11 sm:pl-0">
+                          {item.year}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 import { basePath, site } from "@/data/site";
 import { projects } from "@/data/projects";
@@ -35,6 +36,8 @@ interface CommandPaletteProps {
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const { theme, toggle } = useTheme();
+  const pathname = usePathname();
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -43,8 +46,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const items = useMemo<CommandItem[]>(() => {
     const go = (hash: string) => {
       onClose();
-      const el = document.querySelector(hash);
-      el?.scrollIntoView({ behavior: "smooth" });
+      if (pathname === "/") {
+        const el = document.querySelector(hash);
+        el?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        router.push(`/${hash}`);
+      }
     };
 
     const openExternal = (url: string) => {
@@ -79,7 +86,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       },
       {
         id: "nav-cp",
-        label: "Competitive Programming Stats",
+        label: "Competitive Programming & Contests",
         group: "Navigation",
         hint: "#cp",
         icon: TrophyIcon,
@@ -177,7 +184,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     ];
 
     return base;
-  }, [copiedEmail, onClose, theme, toggle]);
+  }, [copiedEmail, onClose, pathname, router, theme, toggle]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -244,7 +251,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-slate-950/70 px-4 pt-[12vh] backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-slate-900/45 dark:bg-slate-950/70 px-4 pt-[12vh] backdrop-blur-sm animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
