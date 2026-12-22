@@ -34,9 +34,9 @@ const CACHE_TTL_MS = 10 * 60 * 1000;
 const filters: Filter[] = ["all", "systems", "web", "mobile"];
 
 const categoryColors: Record<ProjectCategory, string> = {
-  systems: "border-cyan-500/30 bg-cyan-500/10 text-cyan-400",
-  web: "border-accent-primary/30 bg-accent-primary/10 text-accent-primary",
-  mobile: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+  systems: "border-cyan-500/25 bg-cyan-500/10 text-cyan-700 dark:text-cyan-400",
+  web: "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+  mobile: "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400",
 };
 
 function getRepoName(githubUrl: string): string {
@@ -376,7 +376,7 @@ export default function Projects() {
       {/* Project Detail Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 dark:bg-slate-950/75 p-4 backdrop-blur-sm animate-fade-in"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"

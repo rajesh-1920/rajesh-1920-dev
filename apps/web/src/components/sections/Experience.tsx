@@ -27,31 +27,31 @@ export default function Experience() {
 
         <div className="mt-14 max-w-4xl mx-auto space-y-8">
           {/* Work Experience Items */}
-          <div className="relative space-y-8 sm:pl-6 sm:before:absolute sm:before:left-2 sm:before:top-4 sm:before:bottom-4 sm:before:w-px sm:before:bg-border-strong">
+          <div className="relative space-y-6 sm:pl-7 sm:before:absolute sm:before:left-[7px] sm:before:top-5 sm:before:bottom-5 sm:before:w-px sm:before:bg-gradient-to-b sm:before:from-accent-primary/60 sm:before:via-border-strong sm:before:to-transparent">
             {professionalExperience.map((job, idx) => (
               <Reveal key={`${job.role}-${job.company}`} delay={idx * 90}>
-                <article className="card-glass relative p-6 sm:p-8 hover:border-accent-primary/40 group">
+                <article className="card-glass relative p-6 sm:p-7 hover:border-accent-primary/40 group">
                   <span
-                    className="hidden sm:flex absolute -left-[22px] top-8 h-3 w-3 rounded-full border-2 border-accent-primary bg-bg-primary group-hover:bg-accent-primary transition-colors"
+                    className="hidden sm:flex absolute -left-[26px] top-8 h-3 w-3 rounded-full border-2 border-accent-primary bg-bg-primary group-hover:bg-accent-primary transition-colors shadow-sm"
                     aria-hidden="true"
                   />
                   {/* Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 border-b border-border-subtle pb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 border-b border-border-subtle pb-4">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-primary/10 text-accent-primary">
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-primary/10 border border-accent-primary/20 text-accent-primary">
                           <BriefcaseIcon className="h-4 w-4" />
                         </span>
                         <h3 className="font-display text-lg sm:text-xl font-bold text-ink-primary group-hover:text-accent-primary transition-colors">
                           {job.role}
                         </h3>
                       </div>
-                      <p className="mt-1 text-sm font-semibold text-accent-secondary">
+                      <p className="mt-1.5 text-sm font-semibold text-accent-secondary sm:pl-[42px]">
                         {job.company}
                       </p>
                     </div>
-                    <div className="sm:text-right">
-                      <span className="inline-block rounded-full border border-border-strong bg-bg-tertiary px-3 py-1 text-xs font-mono font-medium text-ink-tertiary">
+                    <div className="sm:text-right shrink-0">
+                      <span className="inline-block rounded-full border border-border-subtle bg-bg-tertiary px-3 py-1 text-xs font-mono font-medium text-ink-tertiary">
                         {job.period}
                       </span>
                     </div>

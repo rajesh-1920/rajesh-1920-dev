@@ -156,7 +156,7 @@ export default function Skills() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-primary/10 text-accent-primary">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-primary/10 border border-accent-primary/20 text-accent-primary">
                           <Icon className="h-4 w-4" />
                         </div>
                         <h3 className="font-display text-base font-bold text-ink-primary">
