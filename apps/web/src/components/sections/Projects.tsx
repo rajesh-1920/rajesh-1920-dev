@@ -8,15 +8,19 @@ import {
   type Project,
   type ProjectCategory,
 } from "@/data/projects";
+import { Reveal } from "@/components/ui/Reveal";
 import {
   ArrowUpRightIcon,
   CheckIcon,
   CloseIcon,
+  CpuIcon,
   GitForkIcon,
   GithubIcon,
   SearchIcon,
   SparklesIcon,
   StarIcon,
+  TerminalIcon,
+  TrophyIcon,
 } from "@/components/ui/Icons";
 
 type Filter = "all" | ProjectCategory;
@@ -31,12 +35,68 @@ interface RepoMeta {
 const GH_CACHE_KEY = "portfolio-gh-repos-rajesh-1920";
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
-const filters: Filter[] = ["all", "systems", "web", "mobile"];
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "systems", label: "Systems" },
+  { id: "web", label: "Web" },
+  { id: "mobile", label: "Mobile" },
+];
 
-const categoryColors: Record<ProjectCategory, string> = {
-  systems: "border-cyan-500/25 bg-cyan-500/10 text-cyan-700 dark:text-cyan-400",
-  web: "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  mobile: "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+const categoryBadge: Record<ProjectCategory, string> = {
+  systems:
+    "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 ring-1 ring-inset ring-cyan-500/25",
+  web: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/25",
+  mobile:
+    "bg-amber-500/10 text-amber-700 dark:text-amber-400 ring-1 ring-inset ring-amber-500/25",
+};
+
+const projectVisualMeta: Record<
+  string,
+  {
+    headerBg: string;
+    accentLine: string;
+    codeTag: string;
+    previewLines: string[];
+    icon: React.ComponentType<{ className?: string }>;
+    iconColor: string;
+  }
+> = {
+  contestmate: {
+    headerBg:
+      "bg-gradient-to-br from-amber-50 via-orange-50/60 to-white dark:from-amber-950/35 dark:via-slate-900 dark:to-bg-secondary",
+    accentLine: "from-amber-500/70 via-orange-400/50 to-transparent",
+    codeTag: "flutter · mobile utility",
+    previewLines: ["CF · LC · CC · AC", "alerts -> local push · 100+ peers"],
+    icon: TrophyIcon,
+    iconColor: "text-amber-600 dark:text-amber-400",
+  },
+  novaos: {
+    headerBg:
+      "bg-gradient-to-br from-cyan-50 via-sky-50/60 to-white dark:from-cyan-950/35 dark:via-slate-900 dark:to-bg-secondary",
+    accentLine: "from-cyan-500/70 via-sky-400/50 to-transparent",
+    codeTag: "x86-64 · bare-metal kernel",
+    previewLines: ["limine -> long mode (64-bit)", "serial · framebuffer · ps/2 shell"],
+    icon: CpuIcon,
+    iconColor: "text-cyan-600 dark:text-cyan-400",
+  },
+  paperhub: {
+    headerBg:
+      "bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white dark:from-emerald-950/35 dark:via-slate-900 dark:to-bg-secondary",
+    accentLine: "from-emerald-500/70 via-teal-400/50 to-transparent",
+    codeTag: "node · rbac platform",
+    previewLines: ["roles: user | officer | admin", "docker compose · github actions ci"],
+    icon: TerminalIcon,
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+  },
+  "maze-run": {
+    headerBg:
+      "bg-gradient-to-br from-violet-50 via-sky-50/60 to-white dark:from-violet-950/35 dark:via-slate-900 dark:to-bg-secondary",
+    accentLine: "from-violet-500/70 via-cyan-400/50 to-transparent",
+    codeTag: "c++ · pathfinding engine",
+    previewLines: ["graph solver: BFS / DFS", "2D collision · dynamic traversal"],
+    icon: CpuIcon,
+    iconColor: "text-violet-600 dark:text-violet-400",
+  },
 };
 
 function getRepoName(githubUrl: string): string {
@@ -143,17 +203,6 @@ export default function Projects() {
     };
   }, [selectedProject]);
 
-  const counts = useMemo(() => {
-    const c: Record<Filter, number> = {
-      all: projects.length,
-      systems: 0,
-      web: 0,
-      mobile: 0,
-    };
-    for (const p of projects) c[p.category]++;
-    return c;
-  }, []);
-
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((p) => {
@@ -168,70 +217,91 @@ export default function Projects() {
     });
   }, [active, query]);
 
+  const hasFilters = active !== "all" || query.trim() !== "";
+
   const selectedMeta = selectedProject
     ? repoStats[getRepoName(selectedProject.github)]
+    : undefined;
+
+  const selectedVisual = selectedProject
+    ? projectVisualMeta[selectedProject.id]
     : undefined;
 
   return (
     <section id="projects" className="section-padding section-band">
       <div className="container-x">
-        <div className="text-center">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
-            <span>Engineering Showcase</span>
+            <span>Selected Engineering Work</span>
           </p>
           <h2 className="section-title mt-2">Featured Projects</h2>
-          <p className="section-subtitle">
-            Exploring systems programming, full-stack web platforms, and mobile utilities.
-            Each project is backed by public source code on GitHub.
+          <p className="mt-4 text-sm sm:text-base text-ink-secondary leading-relaxed">
+            Systems programming, full-stack web platforms, and cross-platform mobile
+            utilities — each backed by open source code on GitHub.
           </p>
         </div>
 
-        {/* Search & Filters */}
-        <div className="mt-10 max-w-3xl mx-auto space-y-4">
-          <div className="relative max-w-md mx-auto">
-            <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-tertiary" />
+        {/* Single-Row Control Bar */}
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            className="inline-flex w-fit items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
+            role="tablist"
+            aria-label="Filter projects by category"
+          >
+            {filters.map((filter) => {
+              const isActive = active === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActive(filter.id)}
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                    isActive
+                      ? "bg-accent-primary text-white dark:text-slate-950 shadow-sm"
+                      : "text-ink-secondary hover:text-ink-primary"
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-ink-tertiary" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search projects by name or tech (e.g., Flutter, C, Docker)..."
+              placeholder="Search name or tech..."
               aria-label="Search projects"
-              className="form-input !pl-10 !pr-9 !py-2.5 text-xs sm:text-sm"
+              className="form-input !pl-9 !pr-8 !py-2 text-xs sm:text-sm"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-tertiary hover:text-ink-primary"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-ink-tertiary hover:text-ink-primary transition-colors"
                 aria-label="Clear project search"
               >
                 <CloseIcon className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
-
-          <div className="flex flex-wrap justify-center gap-2">
-            {filters.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                className="filter-btn text-xs font-semibold"
-                aria-pressed={active === filter}
-                onClick={() => setActive(filter)}
-              >
-                {filter === "all" ? "All Projects" : projectCategoryLabels[filter]}{" "}
-                <span className="ml-1 opacity-70 font-mono">({counts[filter]})</span>
-              </button>
-            ))}
-          </div>
         </div>
 
-        {/* Project Cards Grid */}
+        {/* Projects Grid */}
         {visible.length === 0 ? (
-          <div className="mt-12 max-w-md mx-auto card-glass p-8 text-center space-y-3">
-            <p className="text-sm text-ink-secondary">
-              No projects matched &ldquo;{query}&rdquo;.
+          <div className="mt-8 rounded-2xl border border-border-subtle bg-bg-secondary/70 p-10 text-center">
+            <p className="font-display text-base font-bold text-ink-primary">
+              No projects matched &ldquo;{query}&rdquo;
+            </p>
+            <p className="mt-1 text-sm text-ink-secondary">
+              Try another keyword or reset the active category filter.
             </p>
             <button
               type="button"
@@ -239,141 +309,204 @@ export default function Projects() {
                 setActive("all");
                 setQuery("");
               }}
-              className="btn btn-outline !py-1.5 !px-3.5 text-xs"
+              className="btn btn-primary mt-4 !py-2 text-xs"
             >
-              Show all projects
+              Show All Projects
             </button>
           </div>
         ) : (
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {visible.map((project) => {
-              const badgeStyle = categoryColors[project.category];
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {visible.map((project, idx) => {
               const meta = repoStats[getRepoName(project.github)];
+              const visual = projectVisualMeta[project.id] ?? projectVisualMeta.novaos;
+              const VisualIcon = visual.icon;
+              const indexLabel = String(idx + 1).padStart(2, "0");
 
               return (
-                <article
-                  key={project.id}
-                  className="card-glass animate-fade-in flex flex-col justify-between p-6 hover:border-accent-primary/40 hover:-translate-y-0.5 group transition-all duration-300"
-                >
-                  <div>
-                    {/* Top tags */}
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${badgeStyle}`}
-                      >
-                        {projectCategoryLabels[project.category]}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        {meta && (
-                          <span
-                            className="inline-flex items-center gap-2 text-[11px] font-mono text-ink-tertiary"
-                            title="Live GitHub repository metrics"
-                          >
-                            <span className="inline-flex items-center gap-0.5">
-                              <StarIcon className="h-3 w-3 text-accent-amber" />
-                              {meta.stars}
-                            </span>
-                            <span className="inline-flex items-center gap-0.5">
-                              <GitForkIcon className="h-3 w-3" />
-                              {meta.forks}
-                            </span>
-                          </span>
-                        )}
-                        {project.featured && (
-                          <span className="flex items-center gap-1 text-[11px] font-semibold text-accent-amber">
-                            <SparklesIcon className="h-3.5 w-3.5" />
-                            <span>Featured</span>
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Title */}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="text-left font-display text-lg font-bold text-ink-primary group-hover:text-accent-primary transition-colors"
+                <Reveal key={project.id} delay={idx * 70} className="h-full">
+                  <article className="card-glass group relative h-full overflow-hidden flex flex-col hover:-translate-y-1 hover:border-accent-primary/40">
+                    {/* Top Architectural Preview Banner */}
+                    <div
+                      className={`relative px-6 pt-5 pb-4 border-b border-border-subtle ${visual.headerBg}`}
                     >
-                      {project.title}
-                    </button>
+                      <div
+                        className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${visual.accentLine}`}
+                      />
 
-                    {/* Description */}
-                    <p className="mt-2.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                      {project.description}
-                    </p>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-bg-secondary/90 shadow-sm">
+                            <VisualIcon className={`h-4 w-4 ${visual.iconColor}`} />
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-ink-tertiary">
+                            {visual.codeTag}
+                          </span>
+                        </div>
 
-                    {/* Highlights */}
-                    {project.highlights && project.highlights.length > 0 && (
-                      <div className="mt-4 pt-3 border-t border-border-subtle space-y-1.5">
-                        {project.highlights.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-center gap-2 text-xs text-ink-secondary"
-                          >
-                            <CheckIcon className="h-3 w-3 text-accent-primary shrink-0" />
-                            <span>{item}</span>
-                          </div>
-                        ))}
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs font-bold text-ink-muted">
+                            {indexLabel}
+                          </span>
+                        </div>
                       </div>
-                    )}
 
-                    {/* Tech stack */}
-                    <div className="mt-5 flex flex-wrap gap-1.5">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-md border border-border-subtle bg-bg-tertiary px-2 py-0.5 text-[11px] font-mono text-ink-tertiary"
+                      {/* Subtle Blueprint Lines */}
+                      <div className="mt-4 rounded-xl border border-border-subtle bg-bg-secondary/75 dark:bg-slate-950/50 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-ink-secondary backdrop-blur-sm">
+                        <div className="flex items-center gap-1.5 text-ink-tertiary">
+                          <span className="text-accent-primary select-none">&gt;</span>
+                          <span className="truncate text-ink-primary font-medium">
+                            {visual.previewLines[0]}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 text-ink-tertiary mt-0.5">
+                          <span className="opacity-50 select-none">·</span>
+                          <span className="truncate">{visual.previewLines[1]}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Card Body */}
+                    <div className="flex-1 p-6 flex flex-col justify-between">
+                      <div>
+                        {/* Category + Live GitHub Stats */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${categoryBadge[project.category]}`}
+                          >
+                            {projectCategoryLabels[project.category]}
+                          </span>
+
+                          <div className="flex items-center gap-3 text-[11px] font-mono text-ink-tertiary">
+                            {meta && (
+                              <>
+                                <span
+                                  className="inline-flex items-center gap-1"
+                                  title="GitHub Stars"
+                                >
+                                  <StarIcon className="h-3.5 w-3.5 text-accent-amber" />
+                                  {meta.stars}
+                                </span>
+                                <span
+                                  className="inline-flex items-center gap-1"
+                                  title="GitHub Forks"
+                                >
+                                  <GitForkIcon className="h-3.5 w-3.5" />
+                                  {meta.forks}
+                                </span>
+                              </>
+                            )}
+                            {project.featured && (
+                              <span className="inline-flex items-center gap-1 font-sans font-semibold text-amber-600 dark:text-amber-400">
+                                <SparklesIcon className="h-3 w-3" />
+                                Featured
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Title */}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="text-left font-display text-lg sm:text-xl font-bold text-ink-primary leading-snug group-hover:text-accent-primary transition-colors"
                         >
-                          {t}
-                        </span>
-                      ))}
+                          {project.title}
+                        </button>
+
+                        {/* Description */}
+                        <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed line-clamp-3">
+                          {project.description}
+                        </p>
+
+                        {/* Compact Key Highlights */}
+                        <ul className="mt-4 space-y-1.5">
+                          {project.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2 text-xs text-ink-secondary leading-relaxed"
+                            >
+                              <CheckIcon className="h-3.5 w-3.5 text-accent-primary shrink-0 mt-0.5" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Footer: Tech Stack + Actions */}
+                      <div className="mt-6 pt-4 border-t border-border-subtle space-y-4">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tech.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-md border border-border-subtle bg-bg-tertiary/70 px-2 py-0.5 text-[11px] font-mono text-ink-tertiary"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn-outline !px-3.5 !py-1.5 text-xs"
+                              aria-label={`View ${project.title} repository on GitHub`}
+                            >
+                              <GithubIcon className="h-3.5 w-3.5" />
+                              <span>Source</span>
+                            </a>
+
+                            <button
+                              type="button"
+                              onClick={() => setSelectedProject(project)}
+                              className="btn btn-ghost !px-3 !py-1.5 text-xs"
+                            >
+                              Case Study &rarr;
+                            </button>
+                          </div>
+
+                          {project.demo && (
+                            <a
+                              href={project.demo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn-primary !px-3.5 !py-1.5 text-xs"
+                              aria-label={`Open live demo for ${project.title}`}
+                            >
+                              <span>Live Demo</span>
+                              <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                  </div>
-
-                  {/* Card Actions */}
-                  <div className="mt-6 pt-4 border-t border-border-subtle flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-outline !px-3 !py-1.5 text-xs font-medium"
-                        aria-label={`View ${project.title} repository on GitHub`}
-                      >
-                        <GithubIcon className="h-3.5 w-3.5" />
-                        <span>Source Code</span>
-                      </a>
-
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProject(project)}
-                        className="btn btn-ghost !px-3 !py-1.5 text-xs font-medium border border-border-subtle"
-                      >
-                        Details
-                      </button>
-                    </div>
-
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary !px-3 !py-1.5 text-xs"
-                        aria-label={`Open live demonstration for ${project.title}`}
-                      >
-                        <span>Live Demo</span>
-                        <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </article>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
         )}
+
+        {/* GitHub Archive Link */}
+        {!hasFilters && (
+          <div className="mt-10 text-center">
+            <a
+              href="https://github.com/rajesh-1920?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-bg-secondary/80 px-5 py-2.5 text-xs font-semibold text-ink-primary hover:border-accent-primary/50 hover:text-accent-primary transition-all shadow-sm"
+            >
+              <GithubIcon className="h-4 w-4" />
+              <span>Browse All Repositories on GitHub</span>
+              <ArrowUpRightIcon className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        )}
       </div>
 
-      {/* Project Detail Modal */}
+      {/* Case Study Modal */}
       {selectedProject && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 dark:bg-slate-950/75 p-4 backdrop-blur-sm animate-fade-in"
@@ -383,119 +516,151 @@ export default function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border border-border-strong bg-bg-secondary p-6 sm:p-8 shadow-2xl space-y-5"
+            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border border-border-strong bg-bg-secondary shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-2">
-                <span
-                  className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${categoryColors[selectedProject.category]}`}
-                >
-                  {projectCategoryLabels[selectedProject.category]}
-                </span>
-                <h3
-                  id="project-modal-title"
-                  className="font-display text-xl sm:text-2xl font-bold text-ink-primary"
-                >
-                  {selectedProject.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-bg-tertiary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40"
-                aria-label="Close project details"
-              >
-                <CloseIcon className="h-4 w-4" />
-              </button>
-            </div>
+            {/* Modal Accent Header */}
+            <div
+              className={`relative px-6 sm:px-8 pt-6 pb-5 border-b border-border-subtle ${
+                selectedVisual?.headerBg ?? "bg-bg-tertiary/40"
+              }`}
+            >
+              {selectedVisual && (
+                <div
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${selectedVisual.accentLine}`}
+                />
+              )}
 
-            {selectedMeta && (
-              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border-subtle bg-bg-tertiary/60 px-4 py-2.5 text-xs font-mono text-ink-secondary">
-                <span className="inline-flex items-center gap-1">
-                  <StarIcon className="h-3.5 w-3.5 text-accent-amber" />
-                  {selectedMeta.stars} stars
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <GitForkIcon className="h-3.5 w-3.5 text-accent-secondary" />
-                  {selectedMeta.forks} forks
-                </span>
-                {selectedMeta.language && (
-                  <span className="text-accent-primary">{selectedMeta.language}</span>
-                )}
-                {selectedMeta.pushedAt && (
-                  <span className="text-ink-tertiary ml-auto">
-                    Updated {formatUpdated(selectedMeta.pushedAt)}
-                  </span>
-                )}
-              </div>
-            )}
-
-            <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-              {selectedProject.description}
-            </p>
-
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-ink-tertiary mb-3">
-                Key Engineering Highlights
-              </h4>
-              <ul className="space-y-2">
-                {selectedProject.highlights.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 text-sm text-ink-primary"
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${categoryBadge[selectedProject.category]}`}
+                    >
+                      {projectCategoryLabels[selectedProject.category]}
+                    </span>
+                    {selectedVisual && (
+                      <span className="font-mono text-[11px] text-ink-tertiary">
+                        {selectedVisual.codeTag}
+                      </span>
+                    )}
+                  </div>
+                  <h3
+                    id="project-modal-title"
+                    className="font-display text-xl sm:text-2xl font-bold text-ink-primary leading-snug"
                   >
-                    <CheckIcon className="h-4 w-4 text-accent-primary shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-ink-tertiary mb-2.5">
-                Tech Stack
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-lg border border-border-subtle bg-bg-tertiary px-3 py-1 text-xs font-mono text-ink-secondary"
-                  >
-                    {t}
-                  </span>
-                ))}
+                    {selectedProject.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
+                  aria-label="Close project details"
+                >
+                  <CloseIcon className="h-4 w-4" />
+                </button>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-border-subtle flex flex-wrap items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="btn btn-ghost text-xs"
-              >
-                Close
-              </button>
-              <a
-                href={selectedProject.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline text-xs"
-              >
-                <GithubIcon className="h-4 w-4" />
-                <span>View on GitHub</span>
-              </a>
-              {selectedProject.demo && (
+            {/* Modal Body */}
+            <div className="p-6 sm:p-8 space-y-6">
+              {selectedMeta && (
+                <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border-subtle bg-bg-tertiary/60 px-4 py-2.5 text-xs font-mono text-ink-secondary">
+                  <span className="inline-flex items-center gap-1.5">
+                    <StarIcon className="h-3.5 w-3.5 text-accent-amber" />
+                    {selectedMeta.stars} stars
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <GitForkIcon className="h-3.5 w-3.5 text-accent-secondary" />
+                    {selectedMeta.forks} forks
+                  </span>
+                  {selectedMeta.language && (
+                    <span className="text-accent-primary font-semibold">
+                      {selectedMeta.language}
+                    </span>
+                  )}
+                  {selectedMeta.pushedAt && (
+                    <span className="text-ink-tertiary sm:ml-auto">
+                      Updated {formatUpdated(selectedMeta.pushedAt)}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              <div>
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink-tertiary mb-2">
+                  Overview
+                </h4>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  {selectedProject.description}
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink-tertiary mb-3">
+                  Key Engineering Highlights
+                </h4>
+                <ul className="space-y-2.5">
+                  {selectedProject.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-ink-primary"
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-accent-primary/10 text-accent-primary">
+                        <CheckIcon className="h-3 w-3" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink-tertiary mb-2.5">
+                  Technologies Used
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-lg border border-border-subtle bg-bg-tertiary px-3 py-1 text-xs font-mono text-ink-secondary"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-border-subtle flex flex-wrap items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  className="btn btn-ghost text-xs"
+                >
+                  Close
+                </button>
                 <a
-                  href={selectedProject.demo}
+                  href={selectedProject.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-primary text-xs"
+                  className="btn btn-outline text-xs"
                 >
-                  <span>Live Demo</span>
-                  <ArrowUpRightIcon className="h-4 w-4" />
+                  <GithubIcon className="h-4 w-4" />
+                  <span>View on GitHub</span>
                 </a>
-              )}
+                {selectedProject.demo && (
+                  <a
+                    href={selectedProject.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary text-xs"
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRightIcon className="h-4 w-4" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
