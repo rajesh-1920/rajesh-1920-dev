@@ -8,14 +8,19 @@ import { CountUp } from "@/components/ui/CountUp";
 import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import {
   AwardIcon,
+  CheckIcon,
   CodeChefIcon,
   CodeforcesIcon,
   GithubIcon,
   GraduationCapIcon,
   LeetCodeIcon,
   LinkedinIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
   PrinterIcon,
   SparklesIcon,
+  StarIcon,
 } from "@/components/ui/Icons";
 
 type Tab = "overview" | "education" | "certifications" | "honors";
@@ -58,24 +63,32 @@ export default function Cv() {
         </div>
 
         {/* Download Hero Banner */}
-        <div className="mt-12 max-w-4xl mx-auto rounded-3xl border border-border-strong bg-gradient-to-r from-bg-secondary via-bg-tertiary to-bg-secondary p-6 sm:p-8 shadow-xl">
+        <div className="mt-12 max-w-4xl mx-auto rounded-3xl border border-border-strong bg-gradient-to-br from-emerald-50/80 via-white to-sky-50/70 dark:from-bg-secondary dark:via-bg-tertiary dark:to-bg-secondary p-6 sm:p-8 shadow-card">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="space-y-2">
-              <span className="inline-block rounded-full border border-accent-primary/30 bg-accent-primary/10 px-3 py-1 text-xs font-semibold text-accent-primary">
+              <span className="inline-block rounded-full border border-accent-primary/25 bg-accent-primary/10 px-3 py-1 text-xs font-semibold text-accent-primary">
                 ATS-Optimized &amp; Verified
               </span>
               <h3 className="font-display text-2xl font-bold text-ink-primary">{name}</h3>
               <p className="text-sm text-ink-secondary">{tagline}</p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-tertiary pt-1">
-                <span>📍 {location}</span>
-                <a href={`mailto:${email}`} className="hover:text-accent-primary">
-                  ✉️ {email}
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-tertiary pt-1">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPinIcon className="h-3.5 w-3.5 text-accent-primary" />
+                  {location}
+                </span>
+                <a
+                  href={`mailto:${email}`}
+                  className="inline-flex items-center gap-1.5 hover:text-accent-primary transition-colors"
+                >
+                  <MailIcon className="h-3.5 w-3.5 text-accent-secondary" />
+                  {email}
                 </a>
                 <a
                   href={`tel:${phone.replace(/\s/g, "")}`}
-                  className="hover:text-accent-primary"
+                  className="inline-flex items-center gap-1.5 hover:text-accent-primary transition-colors"
                 >
-                  📞 {phone}
+                  <PhoneIcon className="h-3.5 w-3.5 text-accent-tertiary" />
+                  {phone}
                 </a>
               </div>
             </div>
@@ -141,7 +154,7 @@ export default function Cv() {
                   className="rounded-lg border border-border-subtle bg-bg-secondary p-2 text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"
                   aria-label="CodeChef"
                 >
-                  <CodeChefIcon className="h-4 w-4 text-amber-500" />
+                  <CodeChefIcon className="h-4 w-4 text-amber-700 dark:text-amber-500" />
                 </a>
               </div>
             </div>
@@ -279,8 +292,8 @@ export default function Cv() {
                     key={idx}
                     className="flex items-start gap-3 rounded-xl border border-border-subtle bg-bg-tertiary/50 p-4"
                   >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-amber/20 text-accent-amber text-xs font-bold">
-                      ★
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                      <StarIcon className="h-3.5 w-3.5" />
                     </span>
                     <span className="text-sm font-medium text-ink-primary">{award}</span>
                   </li>
@@ -302,7 +315,7 @@ export default function Cv() {
                     className="flex items-center gap-3 rounded-xl border border-border-subtle bg-bg-tertiary/50 p-4"
                   >
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-primary/10 text-accent-primary">
-                      ✓
+                      <CheckIcon className="h-4 w-4" />
                     </div>
                     <p className="text-sm font-semibold text-ink-primary">{cert}</p>
                   </div>

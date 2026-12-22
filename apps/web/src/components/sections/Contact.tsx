@@ -23,10 +23,10 @@ const socialIcons: Record<
   { icon: React.ComponentType<{ className?: string }>; color: string }
 > = {
   GitHub: { icon: GithubIcon, color: "" },
-  LinkedIn: { icon: LinkedinIcon, color: "text-sky-400" },
+  LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
   Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
-  LeetCode: { icon: LeetCodeIcon, color: "text-amber-400" },
-  CodeChef: { icon: CodeChefIcon, color: "text-amber-500" },
+  LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
+  CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },
 };
 
 export default function Contact() {
@@ -207,8 +207,10 @@ export default function Contact() {
                   >
                     {copied ? (
                       <>
-                        <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
-                        <span className="text-emerald-400">Copied!</span>
+                        <CheckIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          Copied!
+                        </span>
                       </>
                     ) : (
                       <>
@@ -287,8 +289,8 @@ export default function Contact() {
                   <div
                     className={`mb-6 animate-fade-in rounded-xl border p-4 text-sm ${
                       status.type === "success"
-                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                        : "border-red-500/30 bg-red-500/10 text-red-400"
+                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                        : "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400"
                     }`}
                     role="alert"
                   >
@@ -347,7 +349,9 @@ export default function Contact() {
                     </label>
                     <span
                       className={`font-mono text-[11px] ${
-                        messageLength >= 10 ? "text-emerald-400" : "text-ink-tertiary"
+                        messageLength >= 10
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : "text-ink-tertiary"
                       }`}
                     >
                       {messageLength} chars{messageLength < 10 ? " (min 10)" : ""}
@@ -372,7 +376,7 @@ export default function Contact() {
                   {submitting ? (
                     <span className="flex items-center gap-2">
                       <svg
-                        className="h-4 w-4 animate-spin text-slate-950"
+                        className="h-4 w-4 animate-spin text-white dark:text-slate-950"
                         viewBox="0 0 24 24"
                         fill="none"
                       >

@@ -50,28 +50,28 @@ const platformMeta: Record<
 > = {
   Codeforces: {
     badge:
-      "bg-cyan-500/12 text-cyan-700 dark:text-cyan-400 ring-1 ring-inset ring-cyan-500/25",
+      "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 ring-1 ring-inset ring-cyan-500/25",
     hoverBorder: "hover:border-cyan-500/40",
     accentText: "text-cyan-600 dark:text-cyan-400",
     icon: CodeforcesIcon,
   },
   LeetCode: {
     badge:
-      "bg-orange-500/12 text-orange-700 dark:text-orange-400 ring-1 ring-inset ring-orange-500/25",
+      "bg-orange-500/10 text-orange-700 dark:text-orange-400 ring-1 ring-inset ring-orange-500/25",
     hoverBorder: "hover:border-orange-500/40",
     accentText: "text-orange-600 dark:text-orange-400",
     icon: LeetCodeIcon,
   },
   CodeChef: {
     badge:
-      "bg-amber-500/12 text-amber-700 dark:text-amber-400 ring-1 ring-inset ring-amber-500/25",
+      "bg-amber-500/10 text-amber-700 dark:text-amber-400 ring-1 ring-inset ring-amber-500/25",
     hoverBorder: "hover:border-amber-500/40",
     accentText: "text-amber-600 dark:text-amber-400",
     icon: CodeChefIcon,
   },
   "CSES & AtCoder": {
     badge:
-      "bg-violet-500/12 text-violet-700 dark:text-violet-400 ring-1 ring-inset ring-violet-500/25",
+      "bg-violet-500/10 text-violet-700 dark:text-violet-400 ring-1 ring-inset ring-violet-500/25",
     hoverBorder: "hover:border-violet-500/40",
     accentText: "text-violet-600 dark:text-violet-400",
   },
@@ -337,9 +337,9 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
 
         {/* 1. Compact Highlight Summary Strip */}
         <Reveal delay={40}>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-bg-secondary/55 backdrop-blur-md">
-            <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-slate-200 dark:divide-white/[0.08]">
-              <div className="px-5 py-4 sm:py-5">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/80 backdrop-blur-md shadow-card">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="px-5 py-4 sm:py-5 border-b sm:border-r lg:border-b-0 border-border-subtle">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
                   Problems Solved
                 </p>
@@ -351,7 +351,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                 </p>
               </div>
 
-              <div className="px-5 py-4 sm:py-5">
+              <div className="px-5 py-4 sm:py-5 border-b lg:border-b-0 lg:border-r border-border-subtle">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
                   ICPC Regionals
                 </p>
@@ -367,7 +367,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                 <p className="mt-0.5 text-xs text-ink-tertiary">Asia Dhaka Regional</p>
               </div>
 
-              <div className="px-5 py-4 sm:py-5">
+              <div className="px-5 py-4 sm:py-5 border-b sm:border-b-0 sm:border-r border-border-subtle">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
                   National IUPCs
                 </p>
@@ -383,7 +383,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
                   Best Solo Finish
                 </p>
-                <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-amber-500 dark:text-amber-400 leading-tight">
+                <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 leading-tight">
                   1st Runner-up
                 </p>
                 <p className="mt-0.5 text-xs text-ink-tertiary">
@@ -399,7 +399,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
           {hydratedStats.map((stat, idx) => {
             const meta = platformMeta[stat.platform] ?? {
               badge:
-                "bg-accent-primary/12 text-accent-primary ring-1 ring-inset ring-accent-primary/25",
+                "bg-accent-primary/10 text-accent-primary ring-1 ring-inset ring-accent-primary/25",
               hoverBorder: "hover:border-accent-primary/40",
               accentText: "text-accent-primary",
             };
@@ -727,7 +727,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                         className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5 sm:px-5"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-400">
+                          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400">
                             <AwardIcon className="h-4 w-4" />
                           </span>
                           <div className="min-w-0">

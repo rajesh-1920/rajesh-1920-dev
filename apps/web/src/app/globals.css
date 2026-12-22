@@ -122,7 +122,7 @@ section[id] {
   }
   .filter-btn[aria-pressed="true"],
   .filter-btn[aria-selected="true"] {
-    @apply border-accent-primary/50 bg-accent-primary/12 text-accent-primary font-semibold shadow-sm;
+    @apply border-accent-primary/50 bg-accent-primary/10 text-accent-primary font-semibold shadow-sm;
   }
   .form-group {
     @apply mb-5;
