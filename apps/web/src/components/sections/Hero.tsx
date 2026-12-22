@@ -197,7 +197,7 @@ export default function Hero() {
                   <div className="absolute inset-0 bg-gradient-to-t from-bg-primary/80 via-transparent to-transparent opacity-60" />
 
                   {/* Handle chip */}
-                  <div className="absolute bottom-3 left-3 rounded-xl border border-white/10 bg-slate-950/80 px-3 py-1 text-xs font-mono text-emerald-400 backdrop-blur-md">
+                  <div className="absolute bottom-3 right-3 rounded-xl border border-white/10 bg-slate-950/80 px-3 py-1 text-xs font-mono text-emerald-400 backdrop-blur-md">
                     @rajesh_1920
                   </div>
                 </div>
