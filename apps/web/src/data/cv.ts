@@ -138,8 +138,9 @@ export const cv: CvProfile = {
   ],
 
   certifications: [
+    "BUBT BAPS National Programming Camp (Intermediate) — 2025",
     "Cython – Programming, DSA with C++ and Python — bongoDev (2024)",
-    "BAPS National Programming Camp (Intermediate Track) — BUBT (2025)",
-    "Flutter App Development Training — EDGE Program, PSTU (2024)",
+    "Flutter App Development Training (EDGE Program) — PSTU Campus (2024)",
+    "Junior Boost-UP Programme — Computer Fundamentals & Office Applications, Creative Captain Academy (2022)",
   ],
 };

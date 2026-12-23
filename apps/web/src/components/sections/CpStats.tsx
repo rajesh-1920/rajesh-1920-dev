@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
+import { activityRecords } from "@/data/activities";
 import { cpStats, type CpStat } from "@/data/cpStats";
 import {
   categoryMeta,
@@ -89,13 +90,11 @@ const categoryLabelColor: Record<ContestCategory, string> = {
   Solo: "text-amber-600 dark:text-amber-400",
 };
 
-const additionalTraining = [
-  {
-    title: "BAPS National Programming Camp (Intermediate Track)",
-    meta: "Selected & Completed · BUBT",
-    year: "2025",
-  },
-];
+const programmingTraining = activityRecords.filter(
+  (item) =>
+    item.category === "Training" &&
+    (item.id === "baps-camp-2025" || item.id === "cython-bongodev-2024"),
+);
 
 function getRankBadgeClass(record: ContestRecord): string {
   if (record.isParticipationOnly) {
@@ -739,9 +738,9 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                     </Link>
                   </div>
                   <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/85 backdrop-blur-sm shadow-card divide-y divide-border-subtle">
-                    {additionalTraining.map((item) => (
+                    {programmingTraining.map((item) => (
                       <div
-                        key={item.title}
+                        key={item.id}
                         className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5 sm:px-5"
                       >
                         <div className="flex items-center gap-3 min-w-0">
@@ -752,12 +751,18 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                             <p className="text-sm font-semibold text-ink-primary truncate">
                               {item.title}
                             </p>
-                            <p className="text-xs text-ink-tertiary">{item.meta}</p>
+                            {(item.organizer || item.venue) && (
+                              <p className="text-xs text-ink-tertiary">
+                                {[item.organizer, item.venue].filter(Boolean).join(" · ")}
+                              </p>
+                            )}
                           </div>
                         </div>
-                        <span className="font-mono text-xs font-medium text-ink-tertiary sm:text-right pl-11 sm:pl-0">
-                          {item.year}
-                        </span>
+                        {item.dateLabel && (
+                          <span className="font-mono text-xs font-medium text-ink-tertiary sm:text-right pl-11 sm:pl-0">
+                            {item.dateLabel}
+                          </span>
+                        )}
                       </div>
                     ))}
                   </div>

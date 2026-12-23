@@ -52,6 +52,14 @@ export const activityRecords: ActivityRecord[] = [
     venue: "PSTU Campus",
   },
   {
+    id: "cython-bongodev-2024",
+    title: "Cython – Programming, DSA with C++ and Python",
+    category: "Training",
+    year: 2024,
+    dateLabel: "2024",
+    organizer: "bongoDev",
+  },
+  {
     id: "junior-boost-up-2022",
     title:
       "Junior Boost-UP Programme — Computer Fundamentals and Office Applications Training",
