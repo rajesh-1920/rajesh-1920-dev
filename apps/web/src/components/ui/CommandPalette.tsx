@@ -109,6 +109,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         action: () => go("#projects"),
       },
       {
+        id: "nav-activities",
+        label: "Workshops, Courses & Activities",
+        group: "Navigation",
+        hint: "/activities",
+        icon: SparklesIcon,
+        action: () => {
+          onClose();
+          router.push("/activities");
+        },
+      },
+      {
         id: "nav-cv",
         label: "Interactive CV",
         group: "Navigation",

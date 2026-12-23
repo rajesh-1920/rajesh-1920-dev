@@ -21,6 +21,7 @@ const navLinks: NavItem[] = [
   { href: "#cp", label: "CP & Contests" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "/activities", label: "Activities", isRoute: true },
   { href: "#cv", label: "CV" },
   { href: "#contact", label: "Contact" },
 ];

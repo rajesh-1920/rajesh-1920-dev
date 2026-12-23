@@ -321,6 +321,15 @@ export default function Cv() {
                   </div>
                 ))}
               </div>
+              <div className="pt-2">
+                <Link
+                  href="/activities"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-primary hover:underline"
+                >
+                  <span>View all workshops, courses, summits &amp; camps</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
             </div>
           )}
         </div>
