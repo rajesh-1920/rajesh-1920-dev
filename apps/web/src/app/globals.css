@@ -222,3 +222,24 @@ section[id] {
 .animate-blink {
   animation: blink 1s step-end infinite;
 }
+
+/* Printable A4 pagination */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+}

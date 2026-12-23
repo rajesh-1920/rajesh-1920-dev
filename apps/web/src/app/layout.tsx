@@ -59,7 +59,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col bg-bg-primary text-ink-primary font-sans antialiased selection:bg-accent-primary/20 selection:text-ink-primary">
+      <body className="flex min-h-screen flex-col print:block print:min-h-0 bg-bg-primary text-ink-primary font-sans antialiased selection:bg-accent-primary/20 selection:text-ink-primary">
         <ThemeProvider>
           <a
             href="#main-content"
@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="print:hidden">
             <Navbar />
           </div>
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 print:block">
             {children}
           </main>
           <div className="print:hidden">
