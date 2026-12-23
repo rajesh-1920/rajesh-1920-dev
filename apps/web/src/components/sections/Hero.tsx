@@ -203,7 +203,7 @@ export default function Hero() {
                 </div>
 
                 {/* Floating Achievement Badge 1 */}
-                <div className="absolute -top-3 -right-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3.5 py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
+                <div className="absolute -top-3 right-1 sm:-right-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3.5 py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
                   <TrophyIcon className="h-4 w-4 text-accent-amber" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
@@ -214,7 +214,7 @@ export default function Hero() {
                 </div>
 
                 {/* Floating Achievement Badge 2 */}
-                <div className="absolute -bottom-3 -left-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3.5 py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
+                <div className="absolute -bottom-3 left-1 sm:-left-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3.5 py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
                   <SparklesIcon className="h-4 w-4 text-accent-primary" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
@@ -232,26 +232,35 @@ export default function Hero() {
 
         {/* Hero Proof Metrics Bar */}
         <Reveal delay={100} className="mt-14 lg:mt-16">
-          <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/80 backdrop-blur-md shadow-card">
-            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-border-subtle">
-              {highlightMetrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="px-5 py-5 sm:py-6 text-center transition-colors hover:bg-bg-tertiary/40"
-                >
-                  <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-accent-primary tracking-tight">
-                    <CountUp
-                      end={metric.end}
-                      suffix={metric.suffix}
-                      separator={metric.separator}
-                    />
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-ink-primary">
-                    {metric.label}
-                  </p>
-                  <p className="text-xs text-ink-tertiary mt-0.5">{metric.detail}</p>
-                </div>
-              ))}
+          <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/85 backdrop-blur-md shadow-card">
+            <div className="grid grid-cols-2 lg:grid-cols-4">
+              {highlightMetrics.map((metric, idx) => {
+                const borderClasses = [
+                  "border-r border-b lg:border-b-0 border-border-subtle",
+                  "border-b lg:border-b-0 lg:border-r border-border-subtle",
+                  "border-r border-border-subtle",
+                  "",
+                ][idx];
+
+                return (
+                  <div
+                    key={metric.label}
+                    className={`px-4 sm:px-5 py-5 sm:py-6 text-center transition-colors hover:bg-bg-tertiary/40 ${borderClasses ?? ""}`}
+                  >
+                    <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-accent-primary tracking-tight">
+                      <CountUp
+                        end={metric.end}
+                        suffix={metric.suffix}
+                        separator={metric.separator}
+                      />
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-ink-primary">
+                      {metric.label}
+                    </p>
+                    <p className="text-xs text-ink-tertiary mt-0.5">{metric.detail}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </Reveal>

@@ -408,7 +408,7 @@ export default function Projects() {
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="text-left font-display text-lg sm:text-xl font-bold text-ink-primary leading-snug group-hover:text-accent-primary transition-colors"
+                          className="text-left font-display text-lg sm:text-xl font-bold text-ink-primary leading-snug group-hover:text-accent-primary hover:underline underline-offset-4 decoration-accent-primary/40 transition-colors"
                         >
                           {project.title}
                         </button>

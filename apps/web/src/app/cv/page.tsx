@@ -57,7 +57,7 @@ export default function CvPage() {
             <span>A4 Portrait &middot; 210 &times; 297 mm</span>
           </div>
 
-          <article className="cv-page-break flex flex-col justify-between print:block bg-white px-7 py-7 sm:px-11 sm:py-9 shadow-xl rounded-lg md:min-h-[297mm] print:min-h-0 print:shadow-none print:rounded-none print:p-0 text-[9.5pt] leading-[1.38] text-[#111827]">
+          <article className="cv-page-break flex flex-col justify-between print:block bg-white border border-slate-200 dark:border-transparent px-7 py-7 sm:px-11 sm:py-9 shadow-xl rounded-lg md:min-h-[297mm] print:min-h-0 print:border-0 print:shadow-none print:rounded-none print:p-0 text-[9.5pt] leading-[1.38] text-[#111827]">
             <div>
               {/* Header */}
               <header className="border-b-[2.5px] border-[#0f5c6e] pb-3 mb-4">
@@ -187,7 +187,7 @@ export default function CvPage() {
             <span>A4 Portrait &middot; 210 &times; 297 mm</span>
           </div>
 
-          <article className="flex flex-col justify-between print:block bg-white px-7 py-7 sm:px-11 sm:py-9 shadow-xl rounded-lg md:min-h-[297mm] print:min-h-0 print:shadow-none print:rounded-none print:p-0 text-[9.5pt] leading-[1.38] text-[#111827]">
+          <article className="flex flex-col justify-between print:block bg-white border border-slate-200 dark:border-transparent px-7 py-7 sm:px-11 sm:py-9 shadow-xl rounded-lg md:min-h-[297mm] print:min-h-0 print:border-0 print:shadow-none print:rounded-none print:p-0 text-[9.5pt] leading-[1.38] text-[#111827]">
             <div>
               {/* Continuation Header */}
               <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#0f5c6e]/50 pb-2 mb-4 text-[8.5pt] text-[#4b5563]">

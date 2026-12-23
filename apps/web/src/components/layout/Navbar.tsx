@@ -140,7 +140,12 @@ export function Navbar() {
             {navLinks.map((item) => {
               const isActive = item.isRoute
                 ? pathname?.startsWith(item.href)
-                : isHome && activeSection === item.href.slice(1);
+                : item.href === "#cp"
+                  ? (isHome && activeSection === "cp") ||
+                    pathname?.startsWith("/contests")
+                  : item.href === "#cv"
+                    ? (isHome && activeSection === "cv") || pathname?.startsWith("/cv")
+                    : isHome && activeSection === item.href.slice(1);
               const href = resolveHref(item.href, item.isRoute);
               const className = `whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-semibold transition-all ${
                 isActive
@@ -241,7 +246,13 @@ export function Navbar() {
                 {navLinks.map((item) => {
                   const isActive = item.isRoute
                     ? pathname?.startsWith(item.href)
-                    : isHome && activeSection === item.href.slice(1);
+                    : item.href === "#cp"
+                      ? (isHome && activeSection === "cp") ||
+                        pathname?.startsWith("/contests")
+                      : item.href === "#cv"
+                        ? (isHome && activeSection === "cv") ||
+                          pathname?.startsWith("/cv")
+                        : isHome && activeSection === item.href.slice(1);
                   const href = resolveHref(item.href, item.isRoute);
                   const className = `flex items-center rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
                     isActive

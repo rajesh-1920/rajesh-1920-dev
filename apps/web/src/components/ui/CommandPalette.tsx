@@ -128,6 +128,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         action: () => go("#cv"),
       },
       {
+        id: "nav-cv-print",
+        label: "Printable 2-Page CV",
+        group: "Navigation",
+        hint: "/cv",
+        icon: DownloadIcon,
+        action: () => {
+          onClose();
+          router.push("/cv");
+        },
+      },
+      {
         id: "nav-contact",
         label: "Contact / Hire Me",
         group: "Navigation",

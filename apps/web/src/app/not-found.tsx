@@ -38,6 +38,24 @@ export default function NotFound() {
             Report Issue
           </a>
         </div>
+
+        <div className="mt-6 pt-5 border-t border-border-subtle flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-ink-tertiary">
+          <Link href="/#cp" className="hover:text-accent-primary transition-colors">
+            CP &amp; Contests
+          </Link>
+          <Link href="/#projects" className="hover:text-accent-primary transition-colors">
+            Projects
+          </Link>
+          <Link
+            href="/activities"
+            className="hover:text-accent-primary transition-colors"
+          >
+            Activities
+          </Link>
+          <Link href="/cv" className="hover:text-accent-primary transition-colors">
+            Printable CV
+          </Link>
+        </div>
       </div>
     </section>
   );

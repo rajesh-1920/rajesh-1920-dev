@@ -162,23 +162,32 @@ export default function Cv() {
         </div>
 
         {/* Tab Navigation */}
-        <div
-          role="tablist"
-          aria-label="Curriculum Vitae sections"
-          className="mt-10 flex flex-wrap justify-center gap-2 max-w-4xl mx-auto"
-        >
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === tab.id}
-              className="filter-btn text-xs font-semibold"
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="mt-10 flex justify-center">
+          <div
+            role="tablist"
+            aria-label="Curriculum Vitae sections"
+            className="inline-flex flex-wrap justify-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1 max-w-full"
+          >
+            {tabs.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
+                    active
+                      ? "bg-accent-primary text-white dark:text-slate-950 shadow-sm"
+                      : "text-ink-secondary hover:text-ink-primary"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Tab Content Display */}
@@ -193,8 +202,8 @@ export default function Cv() {
                 {summary}
               </p>
               <div className="pt-4 border-t border-border-subtle grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                <div className="rounded-xl bg-bg-tertiary p-3">
-                  <p className="text-xs text-ink-tertiary font-semibold uppercase">
+                <div className="rounded-xl border border-border-subtle bg-bg-tertiary/70 p-4">
+                  <p className="text-xs text-ink-tertiary font-semibold uppercase tracking-wider">
                     Solved Problems
                   </p>
                   <p className="text-xl font-extrabold text-accent-primary mt-1">
@@ -205,16 +214,16 @@ export default function Cv() {
                     />
                   </p>
                 </div>
-                <div className="rounded-xl bg-bg-tertiary p-3">
-                  <p className="text-xs text-ink-tertiary font-semibold uppercase">
+                <div className="rounded-xl border border-border-subtle bg-bg-tertiary/70 p-4">
+                  <p className="text-xs text-ink-tertiary font-semibold uppercase tracking-wider">
                     Onsite Contests
                   </p>
                   <p className="text-xl font-extrabold text-accent-secondary mt-1">
                     <CountUp end={competitiveProgramming.onsiteContests} suffix="+" />
                   </p>
                 </div>
-                <div className="rounded-xl bg-bg-tertiary p-3">
-                  <p className="text-xs text-ink-tertiary font-semibold uppercase">
+                <div className="rounded-xl border border-border-subtle bg-bg-tertiary/70 p-4">
+                  <p className="text-xs text-ink-tertiary font-semibold uppercase tracking-wider">
                     Current Semester
                   </p>
                   <p className="text-xl font-extrabold text-accent-tertiary mt-1">
@@ -299,6 +308,15 @@ export default function Cv() {
                   </li>
                 ))}
               </ul>
+              <div className="pt-2">
+                <a
+                  href="#cp"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-primary hover:underline"
+                >
+                  <span>View full competitive programming &amp; contest record</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
           )}
 

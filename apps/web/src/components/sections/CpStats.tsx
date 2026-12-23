@@ -721,14 +721,22 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
               {/* Training & Camp Recognition */}
               {category === "All" && !hasActiveFilters && (
                 <div>
-                  <div className="flex items-center gap-2.5 mb-2.5 px-1">
-                    <span
-                      className="h-2 w-2 rounded-full bg-violet-400"
-                      aria-hidden="true"
-                    />
-                    <h4 className="font-display text-sm font-bold text-ink-primary tracking-tight">
-                      Training &amp; National Camps
-                    </h4>
+                  <div className="flex items-center justify-between gap-2 mb-2.5 px-1">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="h-2 w-2 rounded-full bg-violet-400"
+                        aria-hidden="true"
+                      />
+                      <h4 className="font-display text-sm font-bold text-ink-primary tracking-tight">
+                        Training &amp; National Camps
+                      </h4>
+                    </div>
+                    <Link
+                      href="/activities"
+                      className="text-xs font-semibold text-accent-primary hover:underline whitespace-nowrap"
+                    >
+                      All workshops &amp; courses &rarr;
+                    </Link>
                   </div>
                   <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/85 backdrop-blur-sm shadow-card divide-y divide-border-subtle">
                     {additionalTraining.map((item) => (

@@ -14,6 +14,8 @@ const bentoHighlights = [
     icon: CodeIcon,
     title: "Algorithmic Problem Solving",
     tag: "2,000+ Solved",
+    tagStyle:
+      "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/25",
     accent: "text-accent-primary",
     iconBg: "bg-emerald-500/10 border-emerald-500/20",
     border: "group-hover:border-accent-primary/40",
@@ -24,6 +26,8 @@ const bentoHighlights = [
     icon: CpuIcon,
     title: "Low-Level & Systems Engineering",
     tag: "x86-64 Kernel",
+    tagStyle:
+      "bg-sky-500/10 text-sky-700 dark:text-sky-400 ring-1 ring-inset ring-sky-500/25",
     accent: "text-accent-secondary",
     iconBg: "bg-sky-500/10 border-sky-500/20",
     border: "group-hover:border-accent-secondary/40",
@@ -34,6 +38,8 @@ const bentoHighlights = [
     icon: TerminalIcon,
     title: "Full-Stack & Mobile Delivery",
     tag: "540+ Commits",
+    tagStyle:
+      "bg-teal-500/10 text-teal-700 dark:text-teal-300 ring-1 ring-inset ring-teal-500/25",
     accent: "text-teal-600 dark:text-emerald-400",
     iconBg: "bg-teal-500/10 border-teal-500/20",
     border: "group-hover:border-teal-500/40",
@@ -44,6 +50,8 @@ const bentoHighlights = [
     icon: AwardIcon,
     title: "Leadership & Community",
     tag: "PSTU CSE Club AGS",
+    tagStyle:
+      "bg-violet-500/10 text-violet-700 dark:text-violet-400 ring-1 ring-inset ring-violet-500/25",
     accent: "text-accent-tertiary",
     iconBg: "bg-violet-500/10 border-violet-500/20",
     border: "group-hover:border-accent-tertiary/40",
@@ -70,7 +78,7 @@ export default function About() {
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Narrative & Key Facts */}
-          <Reveal className="lg:col-span-5 space-y-6">
+          <Reveal className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <div className="card-glass p-6 sm:p-8 space-y-5">
               <h3 className="font-display text-xl font-bold text-ink-primary">
                 Passionate about Hard Problems &amp; Clean Systems
@@ -89,11 +97,13 @@ export default function About() {
                 64-bit long mode.
               </p>
 
-              {/* Quick facts pill list */}
-              <div className="pt-2 border-t border-border-subtle space-y-3">
+              {/* Quick facts icon-badge rows */}
+              <div className="pt-4 border-t border-border-subtle space-y-3">
                 <div className="flex items-center gap-3 text-sm">
-                  <GraduationCapIcon className="h-4 w-4 text-accent-primary shrink-0" />
-                  <div>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-accent-primary">
+                    <GraduationCapIcon className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
                     <span className="font-semibold text-ink-primary">B.Sc. in CSE: </span>
                     <span className="text-ink-secondary">
                       PSTU (7th Sem, CGPA 3.41 / 4.00)
@@ -102,18 +112,22 @@ export default function About() {
                 </div>
 
                 <div className="flex items-center gap-3 text-sm">
-                  <MapPinIcon className="h-4 w-4 text-accent-secondary shrink-0" />
-                  <div>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 border border-sky-500/20 text-accent-secondary">
+                    <MapPinIcon className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
                     <span className="font-semibold text-ink-primary">Location: </span>
                     <span className="text-ink-secondary">
-                      Khulna, Bangladesh (Open to Remote / Relocation)
+                      Khulna, Bangladesh (Remote / Relocation)
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-sm">
-                  <AwardIcon className="h-4 w-4 text-accent-tertiary shrink-0" />
-                  <div>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 border border-violet-500/20 text-accent-tertiary">
+                    <AwardIcon className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
                     <span className="font-semibold text-ink-primary">Honors: </span>
                     <span className="text-ink-secondary">
                       Three-Time ICPC Regionalist (2024&ndash;2026)
@@ -140,7 +154,9 @@ export default function About() {
                         >
                           <Icon className={`h-5 w-5 ${item.accent}`} />
                         </div>
-                        <span className="rounded-full border border-border-subtle bg-bg-tertiary px-2.5 py-0.5 text-[11px] font-semibold text-ink-secondary">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${item.tagStyle}`}
+                        >
                           {item.tag}
                         </span>
                       </div>

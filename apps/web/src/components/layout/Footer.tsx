@@ -36,7 +36,11 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border-subtle bg-bg-primary">
+    <footer className="relative border-t border-border-subtle bg-bg-primary">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-primary/35 to-transparent"
+        aria-hidden="true"
+      />
       <div className="container-x py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand Col */}
@@ -89,7 +93,7 @@ export function Footer() {
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-ink-primary mb-4">
               Navigation
             </h3>
-            <div className="grid grid-cols-2 gap-2 text-sm">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-sm">
               {quickLinks.map((l) => (
                 <Link
                   key={l.href}

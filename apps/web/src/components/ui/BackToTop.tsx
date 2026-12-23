@@ -22,7 +22,7 @@ export function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-2xl border border-border-strong bg-bg-secondary/90 text-accent-primary shadow-xl backdrop-blur-xl hover:border-accent-primary/60 hover:bg-bg-tertiary hover:scale-105 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-accent-primary"
+      className="animate-fade-in fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-2xl border border-border-strong bg-bg-secondary/95 text-accent-primary shadow-card-hover backdrop-blur-xl hover:border-accent-primary/60 hover:bg-bg-tertiary hover:scale-105 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-accent-primary/50"
       aria-label="Back to top"
     >
       <svg

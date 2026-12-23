@@ -5,6 +5,7 @@ import { useState } from "react";
 import { basePath, site } from "@/data/site";
 import { LocalTime } from "@/components/ui/LocalTime";
 import {
+  ArrowRightIcon,
   CheckIcon,
   CodeChefIcon,
   CodeforcesIcon,
@@ -162,10 +163,10 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Column: Direct Info & Quick Copy */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="card-glass p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-5">
+            <div className="card-glass h-full p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-xl font-bold text-ink-primary">
@@ -282,7 +283,7 @@ export default function Contact() {
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7">
-            <div className="card-glass p-6 sm:p-8">
+            <div className="card-glass h-full p-6 sm:p-8">
               <form onSubmit={handleSubmit} noValidate>
                 {/* Form Alert Status */}
                 {status && (
@@ -307,6 +308,7 @@ export default function Contact() {
                       id="name"
                       type="text"
                       name="name"
+                      autoComplete="name"
                       required
                       placeholder="Jane Doe"
                       className="form-input"
@@ -321,6 +323,7 @@ export default function Contact() {
                       id="email"
                       type="email"
                       name="email"
+                      autoComplete="email"
                       required
                       placeholder="jane@example.com"
                       className="form-input"
@@ -397,7 +400,10 @@ export default function Contact() {
                       Sending Message...
                     </span>
                   ) : (
-                    <span>Send Message &rarr;</span>
+                    <>
+                      <span>Send Message</span>
+                      <ArrowRightIcon className="h-4 w-4" />
+                    </>
                   )}
                 </button>
               </form>

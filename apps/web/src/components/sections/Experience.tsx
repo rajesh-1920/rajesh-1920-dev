@@ -27,12 +27,12 @@ export default function Experience() {
 
         <div className="mt-14 max-w-4xl mx-auto space-y-8">
           {/* Work Experience Items */}
-          <div className="relative space-y-6 sm:pl-7 sm:before:absolute sm:before:left-[7px] sm:before:top-5 sm:before:bottom-5 sm:before:w-px sm:before:bg-gradient-to-b sm:before:from-accent-primary/60 sm:before:via-border-strong sm:before:to-transparent">
+          <div className="relative space-y-6 sm:pl-8 sm:before:absolute sm:before:left-[11px] sm:before:top-6 sm:before:bottom-6 sm:before:w-px sm:before:bg-gradient-to-b sm:before:from-accent-primary/60 sm:before:via-border-strong sm:before:to-transparent">
             {professionalExperience.map((job, idx) => (
               <Reveal key={`${job.role}-${job.company}`} delay={idx * 90}>
                 <article className="card-glass relative p-6 sm:p-7 hover:border-accent-primary/40 group">
                   <span
-                    className="hidden sm:flex absolute -left-[26px] top-8 h-3 w-3 rounded-full border-2 border-accent-primary bg-bg-primary group-hover:bg-accent-primary transition-colors shadow-sm"
+                    className="hidden sm:flex absolute -left-[27px] top-8 h-3 w-3 rounded-full border-2 border-accent-primary bg-bg-primary group-hover:bg-accent-primary transition-colors shadow-sm"
                     aria-hidden="true"
                   />
                   {/* Header */}
@@ -100,17 +100,24 @@ export default function Experience() {
                 <Reveal key={`${lead.role}-${lead.organization}`} delay={idx * 90}>
                   <div className="card-glass h-full p-6 flex flex-col justify-between hover:border-accent-tertiary/40 hover:-translate-y-0.5">
                     <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-display text-base font-bold text-ink-primary">
-                          {lead.role}
-                        </h4>
-                        <span className="shrink-0 text-xs font-mono text-ink-tertiary">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-3">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 border border-violet-500/20 text-accent-tertiary mt-0.5">
+                            <GraduationCapIcon className="h-4 w-4" />
+                          </span>
+                          <div>
+                            <h4 className="font-display text-base font-bold text-ink-primary">
+                              {lead.role}
+                            </h4>
+                            <p className="text-xs font-semibold text-accent-tertiary mt-0.5">
+                              {lead.organization}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 rounded-full border border-border-subtle bg-bg-tertiary px-2.5 py-0.5 text-[11px] font-mono text-ink-tertiary">
                           {lead.period}
                         </span>
                       </div>
-                      <p className="text-xs font-semibold text-accent-tertiary mt-0.5">
-                        {lead.organization}
-                      </p>
                       <p className="mt-3 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                         {lead.description}
                       </p>
