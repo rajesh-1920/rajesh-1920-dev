@@ -516,12 +516,12 @@ export default function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border border-border-strong bg-bg-secondary shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl border border-border-strong bg-bg-secondary shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Accent Header */}
             <div
-              className={`relative px-6 sm:px-8 pt-6 pb-5 border-b border-border-subtle ${
+              className={`relative shrink-0 px-6 sm:px-8 pt-6 pb-5 border-b border-border-subtle ${
                 selectedVisual?.headerBg ?? "bg-bg-tertiary/40"
               }`}
             >
@@ -564,7 +564,7 @@ export default function Projects() {
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-6">
+            <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
               {selectedMeta && (
                 <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border-subtle bg-bg-tertiary/60 px-4 py-2.5 text-xs font-mono text-ink-secondary">
                   <span className="inline-flex items-center gap-1.5">

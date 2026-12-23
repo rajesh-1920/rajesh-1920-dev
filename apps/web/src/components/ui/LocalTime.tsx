@@ -46,7 +46,9 @@ export function LocalTime() {
       <span className="text-ink-tertiary">BST</span>
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          status === "online" ? "bg-emerald-400" : "bg-amber-400"
+          status === "online"
+            ? "bg-emerald-500 dark:bg-emerald-400"
+            : "bg-amber-500 dark:bg-amber-400"
         }`}
         title={status === "online" ? "Typically responsive now" : "May reply next day"}
       />

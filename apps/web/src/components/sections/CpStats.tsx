@@ -409,7 +409,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
             return (
               <Reveal key={stat.platform} delay={idx * 60} className="h-full">
                 <article
-                  className={`group relative h-full rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-bg-secondary/55 backdrop-blur-sm p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 ${meta.hoverBorder}`}
+                  className={`group relative h-full rounded-2xl border border-border-subtle bg-bg-secondary/85 backdrop-blur-sm shadow-card p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 ${meta.hoverBorder}`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -463,7 +463,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-white/[0.06] flex items-center justify-between text-xs text-ink-tertiary">
+                  <div className="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-xs text-ink-tertiary">
                     <span>
                       <strong className="font-mono text-ink-primary">
                         {stat.problems}
@@ -495,7 +495,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
             <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-2.5">
               {/* Segmented Category Tabs */}
               <div
-                className="inline-flex w-fit items-center gap-1 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-bg-secondary/60 p-1"
+                className="inline-flex w-fit items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
                 role="tablist"
                 aria-label="Filter contests by category"
               >
@@ -510,7 +510,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                       onClick={() => setCategory(cat)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                         active
-                          ? "bg-accent-primary text-slate-950 shadow-sm"
+                          ? "bg-accent-primary text-white dark:text-slate-950 shadow-sm"
                           : "text-ink-secondary hover:text-ink-primary"
                       }`}
                     >
@@ -528,9 +528,19 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search contest or team..."
-                  className="w-full rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/80 dark:bg-bg-secondary/60 pl-9 pr-3 py-2 text-xs text-ink-primary placeholder:text-ink-tertiary outline-none transition focus:border-accent-primary/60 focus:ring-2 focus:ring-accent-primary/15"
+                  className="form-input !pl-9 !pr-8 !py-2 text-xs"
                   aria-label="Search contests"
                 />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-ink-tertiary hover:text-ink-primary transition-colors"
+                    aria-label="Clear search"
+                  >
+                    <CloseIcon className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </div>
 
               {/* Year & Sort */}
@@ -538,7 +548,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                 <select
                   value={year}
                   onChange={(e) => setYear(e.target.value)}
-                  className="flex-1 sm:flex-none rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/80 dark:bg-bg-secondary/60 px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
+                  className="flex-1 sm:flex-none rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
                   aria-label="Filter by year"
                 >
                   <option value="All">All Years</option>
@@ -552,7 +562,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="flex-1 sm:flex-none rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/80 dark:bg-bg-secondary/60 px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
+                  className="flex-1 sm:flex-none rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
                   aria-label="Sort contests"
                 >
                   <option value="best-rank">Best Rank</option>
@@ -589,7 +599,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
 
           {/* Grouped List View */}
           {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/70 dark:bg-bg-secondary/40 p-10 text-center">
+            <div className="rounded-2xl border border-border-subtle bg-bg-secondary/70 p-10 text-center">
               <p className="font-display text-base font-bold text-ink-primary">
                 No matching contests found
               </p>
@@ -625,11 +635,11 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                       </span>
                     </div>
 
-                    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-bg-secondary/50 backdrop-blur-sm divide-y divide-slate-200/80 dark:divide-white/[0.06]">
+                    <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/85 backdrop-blur-sm shadow-card divide-y divide-border-subtle">
                       {group.items.map((item) => (
                         <article
                           key={item.id}
-                          className="group flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5 px-4 py-3.5 sm:px-5 transition-colors hover:bg-slate-100/70 dark:hover:bg-white/[0.03]"
+                          className="group flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5 px-4 py-3.5 sm:px-5 transition-colors hover:bg-bg-tertiary/35"
                         >
                           {/* Rank Badge */}
                           <div className="flex items-center justify-between sm:justify-start sm:w-44 shrink-0">
@@ -720,7 +730,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                       Training &amp; National Camps
                     </h4>
                   </div>
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-bg-secondary/50 backdrop-blur-sm divide-y divide-slate-200/80 dark:divide-white/[0.06]">
+                  <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/85 backdrop-blur-sm shadow-card divide-y divide-border-subtle">
                     {additionalTraining.map((item) => (
                       <div
                         key={item.title}

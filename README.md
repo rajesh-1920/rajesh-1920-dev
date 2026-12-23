@@ -61,17 +61,21 @@ Open <http://localhost:3000>.
 │       │   │   ├── robots.ts            # /robots.txt (generated)
 │       │   │   ├── sitemap.ts           # /sitemap.xml (generated)
 │       │   │   ├── not-found.tsx        # Custom 404 page
+│       │   │   ├── activities/          # Workshops, courses, summits & scouting (/activities)
+│       │   │   ├── contests/            # Standalone competitive programming view (/contests)
 │       │   │   ├── cv/                  # Printable 2-page A4 CV view (/cv)
 │       │   │   ├── api/cv/              # Dynamic PDF generator endpoint (/api/cv)
 │       │   │   └── api/contact/         # Contact form API (Vercel Serverless Function)
 │       │   ├── components/
 │       │   │   ├── layout/              # Navbar, Footer, ThemeToggle, JSONLD
 │       │   │   ├── providers/           # ThemeProvider (theme context)
-│       │   │   ├── sections/            # Hero, About, Experience, CpStats, Skills, Projects, Cv, Contact
+│       │   │   ├── sections/            # Hero, About, Experience, CpStats, Skills, Projects, ActivitiesShowcase, Cv, Contact
 │       │   │   └── ui/                  # CommandPalette, CountUp, DownloadCvButton, LocalTime, PrintButton, Reveal, RoleRotator, ProgressBar, BackToTop, Icons
 │       │   ├── data/                    # Single source of truth for all content
 │       │   │   ├── site.ts              # Site metadata, contact, social links
 │       │   │   ├── cv.ts                # Profile, education, experience, leadership, certifications
+│       │   │   ├── contests.ts          # ICPC, IUPC & solo contest records
+│       │   │   ├── activities.ts        # Training, courses, workshops, summits & camps
 │       │   │   ├── projects.ts          # Projects showcase
 │       │   │   ├── skills.ts            # Skill categories
 │       │   │   └── cpStats.ts           # Competitive-programming platform stats
@@ -113,7 +117,7 @@ cp apps/web/.env.example apps/web/.env.local
 NEXT_PUBLIC_SITE_URL=https://example.com
 ```
 
-`NEXT_PUBLIC_SITE_URL` defaults to the GitHub Pages mirror when unset. Both values are inlined at build time.
+`NEXT_PUBLIC_SITE_URL` defaults to `https://rajesh-1920-dev.vercel.app` when unset. Both values are inlined at build time.
 
 ## Deployment
 

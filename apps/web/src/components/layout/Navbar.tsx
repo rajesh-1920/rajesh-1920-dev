@@ -135,14 +135,14 @@ export function Navbar() {
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-1 rounded-full border border-border-subtle bg-bg-secondary/60 px-3 py-1.5 backdrop-blur-md"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border border-border-subtle bg-bg-secondary/70 px-2 xl:px-3 py-1.5 backdrop-blur-md"
           >
             {navLinks.map((item) => {
               const isActive = item.isRoute
                 ? pathname?.startsWith(item.href)
                 : isHome && activeSection === item.href.slice(1);
               const href = resolveHref(item.href, item.isRoute);
-              const className = `rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+              const className = `whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-semibold transition-all ${
                 isActive
                   ? "bg-accent-primary text-white dark:text-slate-950 font-bold shadow-sm"
                   : "text-ink-secondary hover:text-ink-primary hover:bg-bg-tertiary"
@@ -184,7 +184,7 @@ export function Navbar() {
 
             <a
               href={resolveHref("#contact")}
-              className="btn btn-primary !px-4 !py-2 text-xs"
+              className="btn btn-primary whitespace-nowrap !px-3.5 xl:!px-4 !py-2 text-xs"
               aria-label="Hire Rajesh"
             >
               <BriefcaseIcon className="h-3.5 w-3.5" />

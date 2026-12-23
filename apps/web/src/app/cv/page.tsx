@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function CvPage() {
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 py-8 px-4 print:bg-white print:p-0">
+    <div className="min-h-screen bg-bg-tertiary/70 dark:bg-bg-primary text-slate-900 py-8 px-4 print:bg-white print:p-0">
       {/* Screen-only action bar */}
       <div className="mx-auto max-w-[840px] mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#0f5c6e] px-4 py-2.5 text-white shadow print:hidden">
         <div className="text-xs sm:text-sm font-medium">
@@ -85,7 +85,9 @@ export default function CvPage() {
           <h2 className="text-[10pt] font-extrabold uppercase tracking-[0.6px] text-[#0f5c6e] border-b border-[#d1d5db] pb-0.5 mb-1.5">
             Summary
           </h2>
-          <p className="text-[9.2pt] text-[#2b3038] text-justify">{cv.summary}</p>
+          <p className="text-[9.2pt] text-[#2b3038] text-left sm:text-justify">
+            {cv.summary}
+          </p>
         </section>
 
         <section className="mt-3">
@@ -110,7 +112,7 @@ export default function CvPage() {
           <h2 className="text-[10pt] font-extrabold uppercase tracking-[0.6px] text-[#0f5c6e] border-b border-[#d1d5db] pb-0.5 mb-1.5">
             Technical Skills
           </h2>
-          <dl className="grid grid-cols-[140px_1fr] gap-y-1 gap-x-3 text-[9.1pt]">
+          <dl className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-y-1 gap-x-3 text-[9.1pt]">
             {skillCategories.map((cat) => (
               <div key={cat.title} className="contents">
                 <dt className="font-bold text-[#111827]">{cat.title}</dt>
