@@ -171,7 +171,7 @@ export function getCompactCpLines(): Array<{ label: string; text: string }> {
     },
     {
       label: "Individual & Camps",
-      text: "1st Runner-up, PSTU Intra-University (2025); Rising Junior Award (2023); BAPS National Camp (2025).",
+      text: "1st Runner-up, PSTU Intra-University 2025; Rising Junior Award 2023; BAPS National Camp 2025.",
     },
   ];
 }

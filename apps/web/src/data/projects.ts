@@ -79,7 +79,7 @@ export const projects: Project[] = [
     description:
       "Engineered a 64-bit operating system kernel entering long mode via Limine, with serial logging, framebuffer console, and interactive shell over PS/2 keyboard and serial. Shipped freestanding libc, device drivers, and higher-half linker script; automated hybrid BIOS/UEFI bootable ISO generation from 1 Makefile.",
     cvSummary:
-      "Long-mode x86-64 OS kernel via Limine with freestanding libc, framebuffer console, PS/2 & serial drivers, and BIOS/UEFI ISO.",
+      "Long-mode x86-64 OS kernel via Limine with freestanding libc, framebuffer console, PS/2/serial drivers, and BIOS/UEFI ISO.",
     category: "systems",
     tech: ["C", "NASM", "Limine", "QEMU", "Make"],
     github: "https://github.com/rajesh-1920/novaos",
