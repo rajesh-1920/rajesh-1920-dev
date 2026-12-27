@@ -11,11 +11,12 @@
     "start": "pnpm --filter web start",
     "lint": "pnpm --filter web lint",
     "lint:fix": "pnpm --filter web lint:fix",
+    "test": "pnpm --filter web test",
     "typegen": "pnpm --filter web typegen",
     "typecheck": "pnpm --filter web typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm typegen && pnpm typecheck"
+    "check": "pnpm format:check && pnpm lint && pnpm typegen && pnpm typecheck && pnpm test"
   },
   "engines": {
     "node": ">=22"
