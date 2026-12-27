@@ -92,7 +92,7 @@ export default function ActivitiesShowcase() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[380px] ambient-glow" />
 
       <section className="relative pt-12 pb-20 sm:pt-16">
-        <div className="container-x max-w-4xl">
+        <div className="container-x max-w-5xl">
           {/* Header */}
           <Reveal>
             <Link
@@ -103,7 +103,7 @@ export default function ActivitiesShowcase() {
               <span>Back to Portfolio</span>
             </Link>
 
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink-primary sm:text-5xl leading-[1.1]">
+            <h1 className="section-title">
               Workshops, Courses &amp;{" "}
               <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-600 dark:from-accent-primary dark:via-emerald-400 dark:to-accent-secondary bg-clip-text text-transparent">
                 Activities
@@ -114,7 +114,7 @@ export default function ActivitiesShowcase() {
           {/* Compact Single-Row Control Bar */}
           <div className="mt-8 mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div
-              className="inline-flex w-fit items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
+              className="inline-flex w-fit max-w-full overflow-x-auto items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
               role="tablist"
               aria-label="Filter activities by category"
             >

@@ -137,26 +137,26 @@ function SummaryStrip({
   return (
     <Reveal delay={40}>
       <div className="mt-8 overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/80 backdrop-blur-md shadow-card">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="px-5 py-4 sm:py-5 border-b sm:border-r lg:border-b-0 border-border-subtle">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
+          <div className="px-4 sm:px-5 py-4 sm:py-5 border-r border-b lg:border-b-0 border-border-subtle">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
               Problems Solved
             </p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-ink-primary">
+            <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-ink-primary">
               2,500+
             </p>
             <p className="mt-0.5 text-xs text-ink-tertiary">Across major online judges</p>
           </div>
 
-          <div className="px-5 py-4 sm:py-5 border-b lg:border-b-0 lg:border-r border-border-subtle">
+          <div className="px-4 sm:px-5 py-4 sm:py-5 border-b lg:border-b-0 lg:border-r border-border-subtle">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
               ICPC Regionals
             </p>
-            <div className="mt-1 flex flex-wrap items-baseline gap-2">
-              <span className="font-display text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">
+            <div className="mt-1 flex flex-wrap items-baseline gap-1.5 sm:gap-2">
+              <span className="font-display text-xl sm:text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">
                 {icpcCount}X
               </span>
-              <span className="font-mono text-[11px] text-ink-tertiary">
+              <span className="font-mono text-[10px] sm:text-[11px] text-ink-tertiary">
                 243rd &rarr; 141st &rarr;{" "}
                 <strong className="text-ink-primary">114th</strong>
               </span>
@@ -164,11 +164,11 @@ function SummaryStrip({
             <p className="mt-0.5 text-xs text-ink-tertiary">Asia Dhaka Regional</p>
           </div>
 
-          <div className="px-5 py-4 sm:py-5 border-b sm:border-b-0 sm:border-r border-border-subtle">
+          <div className="px-4 sm:px-5 py-4 sm:py-5 border-r border-border-subtle">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
               National IUPCs
             </p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
+            <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
               {iupcCount}+
             </p>
             <p className="mt-0.5 text-xs text-ink-tertiary">
@@ -176,11 +176,11 @@ function SummaryStrip({
             </p>
           </div>
 
-          <div className="px-5 py-4 sm:py-5">
+          <div className="px-4 sm:px-5 py-4 sm:py-5">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
               Best Solo Finish
             </p>
-            <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 leading-tight">
+            <p className="mt-1 font-display text-lg sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 leading-tight">
               1st Runner-up
             </p>
             <p className="mt-0.5 text-xs text-ink-tertiary">PSTU Intra-University 2025</p>
@@ -402,7 +402,7 @@ function TrainingList({ limit }: { limit?: number }) {
                 <AwardIcon className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-ink-primary truncate">
+                <p className="text-sm font-semibold text-ink-primary leading-snug">
                   {item.title}
                 </p>
                 {(item.organizer || item.venue) && (
@@ -588,7 +588,11 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
 
   const onsiteContestsSection = (
     <div id="onsite-contests" className={standalone ? "mt-12" : "mt-14"}>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-6">
+      <div
+        className={`flex flex-col gap-4 mb-6 ${
+          standalone ? "items-stretch" : "sm:flex-row sm:items-end sm:justify-between"
+        }`}
+      >
         <div>
           <h3 className="font-display text-xl sm:text-2xl font-bold text-ink-primary tracking-tight">
             Onsite Contests &amp; Participations
@@ -602,9 +606,9 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
 
         {standalone ? (
           /* Full Archive Control Bar */
-          <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-2.5">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap lg:items-center lg:justify-between gap-2.5">
             <div
-              className="inline-flex w-fit items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
+              className="inline-flex w-fit max-w-full overflow-x-auto items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
               role="tablist"
               aria-label="Filter contests by category"
             >
@@ -629,59 +633,61 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
               })}
             </div>
 
-            <div className="relative flex-1 sm:w-52 lg:w-56">
-              <SearchIcon className="pointer-events-none h-3.5 w-3.5 text-ink-tertiary absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search contest or team..."
-                className="form-input !pl-9 !pr-8 !py-2 text-xs"
-                aria-label="Search contests"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-ink-tertiary hover:text-ink-primary transition-colors"
-                  aria-label="Clear search"
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div className="relative flex-1 sm:w-56">
+                <SearchIcon className="pointer-events-none h-3.5 w-3.5 text-ink-tertiary absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search contest or team..."
+                  className="form-input !pl-9 !pr-8 !py-2 text-xs"
+                  aria-label="Search contests"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-ink-tertiary hover:text-ink-primary transition-colors"
+                    aria-label="Clear search"
+                  >
+                    <CloseIcon className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <select
+                  value={year}
+                  onChange={(e) => setYear(e.target.value)}
+                  className="flex-1 sm:flex-none rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
+                  aria-label="Filter by year"
                 >
-                  <CloseIcon className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+                  <option value="All">All Years</option>
+                  {years.map((y) => (
+                    <option key={y} value={String(y)}>
+                      {y}
+                    </option>
+                  ))}
+                </select>
 
-            <div className="flex items-center gap-2">
-              <select
-                value={year}
-                onChange={(e) => setYear(e.target.value)}
-                className="flex-1 sm:flex-none rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
-                aria-label="Filter by year"
-              >
-                <option value="All">All Years</option>
-                {years.map((y) => (
-                  <option key={y} value={String(y)}>
-                    {y}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="flex-1 sm:flex-none rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
-                aria-label="Sort contests"
-              >
-                <option value="best-rank">Best Rank</option>
-                <option value="newest">Newest</option>
-                <option value="oldest">Oldest</option>
-              </select>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="flex-1 sm:flex-none rounded-xl border border-border-subtle bg-bg-secondary px-3 py-2 text-xs font-medium text-ink-primary outline-none transition focus:border-accent-primary/60 cursor-pointer"
+                  aria-label="Sort contests"
+                >
+                  <option value="best-rank">Best Rank</option>
+                  <option value="newest">Newest</option>
+                  <option value="oldest">Oldest</option>
+                </select>
+              </div>
             </div>
           </div>
         ) : (
           <Link
             href="/contests"
-            className="btn btn-primary !px-4 !py-2 text-xs self-start lg:self-auto shrink-0"
+            className="btn btn-primary !px-4 !py-2 text-xs self-start sm:self-auto shrink-0"
           >
             <span>See All Details</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -742,7 +748,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                       className={`h-2 w-2 shrink-0 rounded-full ${categoryDot[group.key]}`}
                       aria-hidden="true"
                     />
-                    <h4 className="font-display text-sm font-bold text-ink-primary tracking-tight truncate">
+                    <h4 className="font-display text-xs sm:text-sm font-bold text-ink-primary tracking-tight leading-snug">
                       {meta.fullName}
                     </h4>
                   </div>
@@ -816,7 +822,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
         )}
 
         {/* Section Header */}
-        <div className="text-left max-w-2xl">
+        <div className="text-left">
           <p className="section-eyebrow">
             <TrophyIcon className="h-3.5 w-3.5 text-accent-amber" />
             <span>Algorithms &amp; Problem Solving</span>

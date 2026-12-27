@@ -131,7 +131,7 @@ export default function Skills() {
     <section id="skills" className="section-padding">
       <div className="container-x">
         {/* Header */}
-        <div className="text-left max-w-2xl">
+        <div className="text-left">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
             <span>Technical Stack</span>
@@ -168,7 +168,7 @@ export default function Skills() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat.title)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition-all ${
                     active
                       ? "bg-accent-primary text-white dark:text-slate-950 shadow-sm"
                       : "text-ink-secondary hover:text-ink-primary"

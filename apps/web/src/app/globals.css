@@ -84,7 +84,7 @@ section[id] {
     @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-primary;
   }
   .section-title {
-    @apply font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] text-ink-primary;
+    @apply font-display text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl lg:text-[2.5rem] lg:leading-[1.14] text-ink-primary;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary;

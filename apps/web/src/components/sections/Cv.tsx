@@ -81,7 +81,7 @@ export default function Cv() {
   return (
     <section id="cv" className="section-padding">
       <div className="container-x">
-        <div className="text-left max-w-2xl">
+        <div className="text-left">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
             <span>Availability &amp; Credentials</span>
@@ -95,7 +95,7 @@ export default function Cv() {
             {/* Left Column: Direct Contact & Channels */}
             <aside
               id="contact"
-              className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-7 scroll-mt-24"
+              className="lg:col-span-5 p-5 sm:p-8 flex flex-col justify-between gap-7 scroll-mt-24"
             >
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -112,8 +112,8 @@ export default function Cv() {
 
                 {/* Primary Email + Quick Copy */}
                 <div className="rounded-2xl border border-border-subtle bg-bg-tertiary/60 p-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 overflow-hidden">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-primary/10 border border-accent-primary/20 text-accent-primary">
                         <MailIcon className="h-5 w-5" />
                       </div>
@@ -123,14 +123,14 @@ export default function Cv() {
                         </p>
                         <a
                           href={`mailto:${email}`}
-                          className="font-mono text-xs sm:text-sm font-bold text-ink-primary hover:text-accent-primary transition-colors truncate block"
+                          className="font-mono text-xs sm:text-sm font-bold text-ink-primary hover:text-accent-primary transition-colors break-all sm:break-normal block"
                         >
                           {email}
                         </a>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0 ml-auto">
                       <button
                         type="button"
                         onClick={copyEmail}
@@ -236,13 +236,13 @@ export default function Cv() {
             {/* Right Column: Interactive Resume */}
             <div className="lg:col-span-7 flex flex-col">
               {/* Top Resume Header + Download / Print Actions */}
-              <div className="p-6 sm:px-8 sm:py-6 border-b border-border-subtle bg-gradient-to-br from-emerald-50/70 via-transparent to-sky-50/50 dark:from-bg-tertiary/40 dark:via-transparent dark:to-transparent">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <div>
+              <div className="p-5 sm:px-8 sm:py-6 border-b border-border-subtle bg-gradient-to-br from-emerald-50/70 via-transparent to-sky-50/50 dark:from-bg-tertiary/40 dark:via-transparent dark:to-transparent">
+                <div className="flex flex-col sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center justify-between gap-4">
+                  <div className="min-w-0">
                     <h3 className="font-display text-lg font-bold text-ink-primary">
                       Curriculum Vitae
                     </h3>
-                    <p className="text-xs text-ink-tertiary mt-0.5">
+                    <p className="text-xs text-ink-tertiary mt-0.5 leading-snug">
                       {education.degree} &middot; PSTU (Expected{" "}
                       {education.expectedGraduation})
                     </p>
@@ -267,11 +267,11 @@ export default function Cv() {
               </div>
 
               {/* Clean Underline Tab Bar */}
-              <div className="border-b border-border-subtle px-6 sm:px-8">
+              <div className="border-b border-border-subtle px-5 sm:px-8">
                 <div
                   role="tablist"
                   aria-label="Curriculum Vitae sections"
-                  className="flex items-center gap-6 overflow-x-auto"
+                  className="flex items-center gap-4 sm:gap-6 overflow-x-auto"
                 >
                   {tabs.map((tab) => {
                     const active = activeTab === tab.id;
@@ -302,7 +302,7 @@ export default function Cv() {
               </div>
 
               {/* Tab Content Panel */}
-              <div className="flex-1 p-6 sm:p-8" role="tabpanel">
+              <div className="flex-1 p-5 sm:p-8" role="tabpanel">
                 {activeTab === "overview" && (
                   <div className="animate-fade-in space-y-6">
                     <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">

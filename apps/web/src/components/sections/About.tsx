@@ -64,7 +64,7 @@ export default function About() {
   return (
     <section id="about" className="section-padding section-band">
       <div className="container-x">
-        <div className="text-left max-w-2xl">
+        <div className="text-left">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
             <span>Background &amp; Philosophy</span>

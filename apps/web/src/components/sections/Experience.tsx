@@ -14,7 +14,7 @@ export default function Experience() {
   return (
     <section id="experience" className="section-padding">
       <div className="container-x">
-        <div className="text-left max-w-2xl">
+        <div className="text-left">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
             <span>Proven Track Record</span>
@@ -34,12 +34,12 @@ export default function Experience() {
                   />
                   {/* Header */}
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 border-b border-border-subtle pb-4">
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2.5">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-primary/10 border border-accent-primary/20 text-accent-primary">
                           <BriefcaseIcon className="h-4 w-4" />
                         </span>
-                        <h3 className="font-display text-lg sm:text-xl font-bold text-ink-primary group-hover:text-accent-primary transition-colors">
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-ink-primary group-hover:text-accent-primary transition-colors leading-snug">
                           {job.role}
                         </h3>
                       </div>
@@ -48,7 +48,7 @@ export default function Experience() {
                       </p>
                     </div>
                     <div className="sm:text-right shrink-0">
-                      <span className="inline-block rounded-full border border-border-subtle bg-bg-tertiary px-3 py-1 text-xs font-mono font-medium text-ink-tertiary">
+                      <span className="inline-block whitespace-nowrap rounded-full border border-border-subtle bg-bg-tertiary px-3 py-1 text-xs font-mono font-medium text-ink-tertiary">
                         {job.period}
                       </span>
                     </div>
@@ -131,25 +131,23 @@ export default function Experience() {
               {leadership.map((lead, idx) => (
                 <Reveal key={`${lead.role}-${lead.organization}`} delay={idx * 90}>
                   <div className="card-glass p-5 sm:p-6 hover:border-accent-tertiary/40 hover:-translate-y-0.5">
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex items-start gap-2.5 min-w-0">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 border border-violet-500/20 text-accent-tertiary mt-0.5">
+                    <div className="flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 border border-violet-500/20 text-accent-tertiary">
                           <GraduationCapIcon className="h-4 w-4" />
                         </span>
-                        <div className="min-w-0">
-                          <h4 className="font-display text-sm sm:text-base font-bold text-ink-primary leading-snug">
-                            {lead.role}
-                          </h4>
-                          <p className="text-xs font-semibold text-accent-tertiary mt-0.5">
-                            {lead.organization}
-                          </p>
-                        </div>
+                        <p className="text-xs font-semibold text-accent-tertiary truncate">
+                          {lead.organization}
+                        </p>
                       </div>
-                      <span className="shrink-0 rounded-full border border-border-subtle bg-bg-tertiary px-2.5 py-0.5 text-[11px] font-mono text-ink-tertiary">
+                      <span className="shrink-0 whitespace-nowrap rounded-full border border-border-subtle bg-bg-tertiary px-2.5 py-0.5 text-[11px] font-mono text-ink-tertiary">
                         {lead.period}
                       </span>
                     </div>
-                    <p className="mt-3 text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                    <h4 className="mt-3 font-display text-sm sm:text-base font-bold text-ink-primary leading-snug">
+                      {lead.role}
+                    </h4>
+                    <p className="mt-2 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                       {lead.description}
                     </p>
                   </div>

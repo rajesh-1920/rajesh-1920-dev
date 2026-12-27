@@ -111,7 +111,7 @@ export default function Hero() {
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-primary leading-[1.08]">
                 {site.name}
               </h1>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ink-secondary leading-snug min-h-[1.5em]">
+              <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold text-ink-secondary leading-tight min-h-[1.45em]">
                 <RoleRotator
                   roles={roles}
                   className="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-600 dark:from-accent-primary dark:via-emerald-400 dark:to-accent-secondary bg-clip-text text-transparent"
@@ -177,7 +177,7 @@ export default function Hero() {
           </div>
 
           {/* Right / Visual column */}
-          <div className="lg:col-span-5 flex justify-center">
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-sm sm:max-w-md">
               {/* Outer decorative gradient aura */}
               <div
@@ -205,7 +205,7 @@ export default function Hero() {
                 </div>
 
                 {/* Floating Achievement Badge 1 */}
-                <div className="absolute -top-3 right-1 sm:-right-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3.5 py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
+                <div className="absolute -top-2 right-2 sm:-top-3 sm:-right-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
                   <TrophyIcon className="h-4 w-4 text-accent-amber" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
@@ -216,7 +216,7 @@ export default function Hero() {
                 </div>
 
                 {/* Floating Achievement Badge 2 */}
-                <div className="absolute -bottom-3 left-1 sm:-left-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3.5 py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
+                <div className="absolute -bottom-2 left-2 sm:-bottom-3 sm:-left-3 rounded-2xl border border-border-strong bg-bg-secondary/95 px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-card-hover backdrop-blur-md flex items-center gap-2 transition-transform hover:scale-105">
                   <SparklesIcon className="h-4 w-4 text-accent-primary" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
@@ -247,7 +247,7 @@ export default function Hero() {
                 return (
                   <div
                     key={metric.label}
-                    className={`px-4 sm:px-5 py-5 sm:py-6 text-center transition-colors hover:bg-bg-tertiary/40 ${borderClasses ?? ""}`}
+                    className={`px-3 sm:px-5 py-4 sm:py-6 text-center transition-colors hover:bg-bg-tertiary/40 ${borderClasses ?? ""}`}
                   >
                     <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-accent-primary tracking-tight">
                       <CountUp

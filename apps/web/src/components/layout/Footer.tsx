@@ -43,9 +43,9 @@ export function Footer() {
         aria-hidden="true"
       />
       <div className="container-x py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand Col */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="sm:col-span-2 lg:col-span-5 space-y-4">
             <Link
               href="/"
               className="inline-flex items-center gap-2 font-display text-xl font-extrabold tracking-tight"
@@ -69,7 +69,7 @@ export function Footer() {
             </div>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-2 pt-2">
+            <div className="flex flex-wrap items-center gap-2 pt-2">
               {site.social.map((item) => {
                 const meta = socialIcons[item.label];
                 const Icon = meta?.icon;

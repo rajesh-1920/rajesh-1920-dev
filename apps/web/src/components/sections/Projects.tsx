@@ -266,7 +266,7 @@ export default function Projects() {
     <section id="projects" className="section-padding section-band">
       <div className="container-x">
         {/* Header */}
-        <div className="text-left max-w-2xl">
+        <div className="text-left">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
             <span>Selected Engineering Work</span>
@@ -277,7 +277,7 @@ export default function Projects() {
         {/* Single-Row Control Bar */}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div
-            className="inline-flex w-fit items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
+            className="inline-flex w-fit max-w-full overflow-x-auto items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
             role="tablist"
             aria-label="Filter projects by category"
           >
@@ -503,7 +503,7 @@ export default function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl border border-border-strong bg-bg-secondary shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl max-h-[88dvh] flex flex-col rounded-3xl border border-border-strong bg-bg-secondary shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Accent Header */}
