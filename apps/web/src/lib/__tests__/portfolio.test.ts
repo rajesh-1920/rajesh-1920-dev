@@ -157,7 +157,7 @@ test("site, cv, skills, and projects stay synchronized", () => {
   const compactCpText = getCompactCpLines()
     .map((l) => l.text)
     .join(" ");
-  assert.doesNotMatch(compactCpText, /56 Hard|280\+|418\+/i);
+  assert.doesNotMatch(compactCpText, /1,?500\+|56 Hard|280\+|418\+/i);
   assert.ok(cv.professionalExperience[0]?.demoUrl?.includes("vercel.app"));
   assert.ok(cv.professionalExperience[0]?.liveUrl?.includes("pstu.ac.bd"));
   assert.ok(cv.certifications.some((c) => c.includes("bongoDev")));

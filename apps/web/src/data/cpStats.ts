@@ -15,11 +15,11 @@ export const cpStats: CpStat[] = [
     platform: "Codeforces",
     rating: "1416",
     contests: "100+",
-    problems: "1,500+",
+    footerLabel: "Rated Contests",
     badge: "Specialist",
     handle: "rajesh_1920",
     link: "https://codeforces.com/profile/rajesh_1920",
-    highlight: "1,500+ problems across 100+ rated rounds",
+    highlight: "Peak rating 1416 across 100+ rated rounds",
   },
   {
     platform: "LeetCode",

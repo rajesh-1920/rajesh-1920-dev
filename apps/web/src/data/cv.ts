@@ -65,8 +65,7 @@ export const cv: CvProfile = {
     "CSE undergraduate at PSTU with 2,500+ algorithmic problems solved (Codeforces Specialist 1416, LeetCode 500+, CodeChef 3★) and three-time ICPC Asia Dhaka Regionalist (best 114th). Top contributor on production Next.js & Flutter platforms and author of NovaOS, a 64-bit x86-64 OS kernel in C.",
 
   competitiveProgramming: {
-    codeforces:
-      "Specialist (peak 1416): 1,500+ problems solved across 100+ rated contests (handle: rajesh_1920)",
+    codeforces: "Specialist (peak 1416) across 100+ rated contests (handle: rajesh_1920)",
     codechef: "3★ (peak rating 1615) in rated division contests (handle: rajesh_1920)",
     leetcode:
       "500+ problems solved across dynamic programming, graphs, and trees (handle: rajesh_1920)",
@@ -121,7 +120,7 @@ export const cv: CvProfile = {
       description: [
         "Led frontend development in a 6-person team for a Next.js and React web application (19 pages, 165 components) and companion Chrome extension.",
         "Built an automated job-listing extractor supporting 9 major hiring platforms and Workday for seamless one-click saving.",
-        "Implemented smart one-click application autofill across modern web forms with input sanitization and isolated DOM rendering against XSS.",
+        "Implemented smart one-click application autofill for web forms with input sanitization and isolated DOM rendering against XSS.",
       ],
     },
   ],
@@ -163,8 +162,8 @@ export function getCompactCpLines(): Array<{ label: string; text: string }> {
 
   return [
     {
-      label: "Online Judges (rajesh_1920)",
-      text: `${totalSolved} total solved — Codeforces ${cf?.badge ?? "Specialist"} (${cf?.rating ?? "1416"}, ${cf?.problems ?? "1,500+"}), LeetCode (${lc?.problems ?? "500+"}), CodeChef ${cc?.badge ?? "3★"} (${cc?.rating ?? "1615"}), CSES & AtCoder.`,
+      label: "Online Judges",
+      text: `${totalSolved} solved — Codeforces ${cf?.badge ?? "Specialist"} (${cf?.rating ?? "1416"}), LeetCode (${lc?.problems ?? "500+"}), CodeChef ${cc?.badge ?? "3★"} (${cc?.rating ?? "1615"}), CSES & AtCoder.`,
     },
     {
       label: "ICPC & National IUPCs",
@@ -172,7 +171,7 @@ export function getCompactCpLines(): Array<{ label: string; text: string }> {
     },
     {
       label: "Individual & Camps",
-      text: "1st Runner-up at PSTU Intra-University Contest (2025); Rising Junior Award (2023); BAPS National Camp at BUBT (2025).",
+      text: "1st Runner-up, PSTU Intra-University (2025); Rising Junior Award (2023); BAPS National Camp, BUBT (2025).",
     },
   ];
 }
