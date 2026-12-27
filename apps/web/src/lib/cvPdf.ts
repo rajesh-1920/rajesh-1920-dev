@@ -228,9 +228,9 @@ export async function generateCvPdf(): Promise<Uint8Array> {
     [
       { label: cv.github, url: `https://${cv.github}` },
       { label: cv.linkedin, url: `https://${cv.linkedin}` },
-      { label: "CF: rajesh_1920", url: `https://${cv.codeforces}` },
-      { label: "LC: rajesh_1920", url: `https://${cv.leetcode}` },
-      { label: "CC: rajesh_1920", url: `https://${cv.codechef}` },
+      { label: `Codeforces: rajesh_1920`, url: `https://${cv.codeforces}` },
+      { label: "LeetCode", url: `https://${cv.leetcode}` },
+      { label: "CodeChef", url: `https://${cv.codechef}` },
     ],
     8.5,
     9.5,
@@ -360,9 +360,9 @@ export async function generateCvPdf(): Promise<Uint8Array> {
   // ===================== COMPETITIVE PROGRAMMING =====================
   drawSectionHeader("Competitive Programming & Problem Solving");
   for (const row of getCompactCpLines()) {
-    drawBullet(`${row.label}: ${row.text}`, ">", 9.0, 10.4, 9);
+    drawBullet(`${row.label}: ${row.text}`, "-", 9.0, 10.6, 9);
   }
-  y -= 1;
+  y -= 1.5;
 
   // ===================== SELECTED PROJECTS =====================
   drawSectionHeader("Selected Projects");

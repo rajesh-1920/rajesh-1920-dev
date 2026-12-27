@@ -93,15 +93,15 @@ export default function CvPage() {
                   </a>
                   <span className="text-[#d1d5db]">|</span>
                   <a href={`https://${cv.codeforces}`} className="hover:underline">
-                    CF: rajesh_1920
+                    Codeforces: rajesh_1920
                   </a>
                   <span className="text-[#d1d5db]">|</span>
                   <a href={`https://${cv.leetcode}`} className="hover:underline">
-                    LC: rajesh_1920
+                    LeetCode
                   </a>
                   <span className="text-[#d1d5db]">|</span>
                   <a href={`https://${cv.codechef}`} className="hover:underline">
-                    CC: rajesh_1920
+                    CodeChef
                   </a>
                 </div>
               </div>
@@ -132,10 +132,15 @@ export default function CvPage() {
             {/* Technical Skills */}
             <section className="mt-3">
               <SectionHeading>Technical Skills</SectionHeading>
-              <dl className="grid grid-cols-1 sm:grid-cols-[126px_1fr] gap-y-1 gap-x-2 text-[12px]">
+              <dl className="space-y-1 text-[12px]">
                 {skillCategories.map((cat) => (
-                  <div key={cat.title} className="contents">
-                    <dt className="font-bold text-[#111827]">{cat.title}</dt>
+                  <div
+                    key={cat.title}
+                    className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2"
+                  >
+                    <dt className="sm:w-[126px] shrink-0 font-bold text-[#111827]">
+                      {cat.title}:
+                    </dt>
                     <dd className="text-[#2b3038]">{cat.skills.join(", ")}</dd>
                   </div>
                 ))}
@@ -278,11 +283,6 @@ export default function CvPage() {
               </p>
             </section>
           </div>
-
-          <footer className="mt-2.5 pt-1 border-t border-[#e5e7eb] flex items-center justify-between text-[10px] text-[#6b7280]">
-            <span>{cv.name} &mdash; Curriculum Vitae</span>
-            <span>Page 1 of 1</span>
-          </footer>
         </article>
       </div>
     </div>

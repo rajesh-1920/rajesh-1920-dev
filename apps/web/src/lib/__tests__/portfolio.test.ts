@@ -178,4 +178,6 @@ test("generateCvPdf produces a valid single-page A4 PDF", async () => {
 
   const doc = await PDFDocument.load(bytes);
   assert.equal(doc.getPageCount(), 1);
+  const annots = doc.getPage(0).node.Annots();
+  assert.ok(annots && annots.size() >= 12);
 });

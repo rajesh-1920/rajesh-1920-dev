@@ -45,7 +45,7 @@ export const projects: Project[] = [
     description:
       "Cross-platform mobile utility tracking live and upcoming contests across Codeforces, LeetCode, CodeChef, and AtCoder for 100+ university peers. Implemented background polling and automated local notifications prior to contest rounds with custom alert windows.",
     cvSummary:
-      "Cross-platform contest tracker for 100+ peers polling Codeforces, LeetCode, CodeChef & AtCoder with automated local alert windows.",
+      "Cross-platform contest tracker for 100+ peers polling Codeforces, LeetCode, CodeChef & AtCoder with local alert notifications.",
     category: "mobile",
     tech: ["Flutter", "Dart", "REST APIs", "Local Notifications"],
     github: "https://github.com/rajesh-1920/contestmate-a-flutter-base-reminder-app",
@@ -75,11 +75,11 @@ export const projects: Project[] = [
   },
   {
     id: "novaos",
-    title: "NovaOS — Hobby x86-64 Operating System Kernel",
+    title: "NovaOS — x86-64 Operating System Kernel",
     description:
       "Engineered a 64-bit operating system kernel entering long mode via Limine, with serial logging, framebuffer console, and interactive shell over PS/2 keyboard and serial. Shipped freestanding libc, device drivers, and higher-half linker script; automated hybrid BIOS/UEFI bootable ISO generation from 1 Makefile.",
     cvSummary:
-      "64-bit long-mode OS kernel via Limine with freestanding libc, framebuffer console, PS/2 & serial drivers, and BIOS/UEFI ISO.",
+      "Long-mode x86-64 OS kernel via Limine with freestanding libc, framebuffer console, PS/2 & serial drivers, and BIOS/UEFI ISO.",
     category: "systems",
     tech: ["C", "NASM", "Limine", "QEMU", "Make"],
     github: "https://github.com/rajesh-1920/novaos",

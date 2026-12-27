@@ -62,7 +62,7 @@ export const cv: CvProfile = {
   codechef: "codechef.com/users/rajesh_1920",
   website: "rajesh-1920-dev.vercel.app",
   summary:
-    "CSE undergraduate at PSTU with 2,500+ algorithmic problems solved (Codeforces Specialist 1416, LeetCode 500+, CodeChef 3★) and three-time ICPC Asia Dhaka Regionalist (best 114th). Top contributor on production Next.js & Flutter platforms and author of NovaOS, a 64-bit x86-64 OS kernel in C.",
+    "CSE undergraduate at PSTU, three-time ICPC Asia Dhaka Regionalist (best 114th), and Codeforces Specialist (1416) with 2,500+ algorithmic problems solved. Top contributor on production Next.js and Flutter applications and author of NovaOS, an x86-64 OS kernel in C.",
 
   competitiveProgramming: {
     codeforces: "Specialist (peak 1416) across 100+ rated contests (handle: rajesh_1920)",
@@ -99,10 +99,10 @@ export const cv: CvProfile = {
       liveUrl: "https://universityschoolandcollege.pstu.ac.bd",
       liveStatusNote: "Official site temporarily offline (cPanel issue); live soon",
       description: [
-        "Built the production Flutter mobile app (35+ screens, 43 routes) and key web admin console modules as a top contributor on a 10-person team.",
-        "Designed role-based access control across 24 school modules, enforced by backend validation and database security rules.",
-        "Developed a reliable SSLCommerz online payment flow with instant webhook verification and automatic transaction reconciliation.",
-        "Integrated ZKTeco biometric attendance hardware and automated student registration sync with government records (BDRIS).",
+        "Built the production Flutter app (35+ screens, 43 routes) and web admin portal modules as a top contributor on a 10-person team.",
+        "Designed role-based access control across 24 school modules enforced via backend validation and Firestore security rules.",
+        "Engineered SSLCommerz fee payment processing with webhook verification and automated transaction reconciliation.",
+        "Integrated ZKTeco biometric attendance hardware and automated student registration sync with BDRIS.",
       ],
     },
     {
@@ -118,9 +118,9 @@ export const cv: CvProfile = {
         "PostgreSQL",
       ],
       description: [
-        "Led frontend development in a 6-person team for a Next.js and React web application (19 pages, 165 components) and companion Chrome extension.",
-        "Built an automated job-listing extractor supporting 9 major hiring platforms and Workday for seamless one-click saving.",
-        "Implemented smart one-click application autofill for web forms with input sanitization and isolated DOM rendering against XSS.",
+        "Led frontend development in a 6-person team for the Next.js/React web app (19 pages, 165 components) and Chrome extension.",
+        "Built an automated job-listing extractor supporting 9 hiring platforms and Workday for one-click job saving.",
+        "Implemented one-click application autofill across web forms with input sanitization and shadow-DOM isolation against XSS.",
       ],
     },
   ],
@@ -131,14 +131,14 @@ export const cv: CvProfile = {
       organization: "CSE Club, PSTU",
       period: "Feb 2026 – Present",
       description:
-        "Lead organization of inter- and intra-university programming contests, problem setting, and platform logistics; mentored 100+ junior students in Data Structures, Algorithms, and C++.",
+        "Organize inter- and intra-university programming contests, problem setting, and logistics; mentored 100+ students in DSA and C++.",
     },
     {
       role: "Member",
       organization: "CSE Club, PSTU",
       period: "2022 – 2026",
       description:
-        "Conducted algorithmic workshops, problem-solving bootcamps, and represented PSTU at national collegiate contests.",
+        "Conducted algorithmic workshops and bootcamps; represented PSTU at national collegiate programming contests.",
     },
   ],
 
@@ -146,7 +146,7 @@ export const cv: CvProfile = {
     "BUBT BAPS National Programming Camp (Intermediate) — 2025",
     "Cython – Programming, DSA with C++ and Python — bongoDev (2024)",
     "Flutter App Development Training (EDGE Program) — PSTU Campus (2024)",
-    "Junior Boost-UP Programme — Computer Fundamentals & Office Applications, Creative Captain Academy (2022)",
+    "Junior Boost-UP: Computer Fundamentals — Creative Captain Academy (2022)",
   ],
 };
 
