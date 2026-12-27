@@ -24,7 +24,7 @@ export const cpStats: CpStat[] = [
     platform: "LeetCode",
     rating: "Top 50%",
     contests: "Regular",
-    problems: "330+",
+    problems: "500+",
     badge: "56 Hard Solved",
     handle: "rajesh_1920",
     link: "https://leetcode.com/u/rajesh_1920/",

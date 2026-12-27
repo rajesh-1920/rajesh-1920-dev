@@ -136,14 +136,14 @@ function SummaryStrip({
 }) {
   return (
     <Reveal delay={40}>
-      <div className="mt-10 overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/80 backdrop-blur-md shadow-card">
+      <div className="mt-8 overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/80 backdrop-blur-md shadow-card">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <div className="px-5 py-4 sm:py-5 border-b sm:border-r lg:border-b-0 border-border-subtle">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-tertiary">
               Problems Solved
             </p>
             <p className="mt-1 font-display text-2xl font-extrabold text-ink-primary">
-              2,000+
+              2,500+
             </p>
             <p className="mt-0.5 text-xs text-ink-tertiary">Across major online judges</p>
           </div>
@@ -154,7 +154,7 @@ function SummaryStrip({
             </p>
             <div className="mt-1 flex flex-wrap items-baseline gap-2">
               <span className="font-display text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">
-                {icpcCount}
+                {icpcCount}X
               </span>
               <span className="font-mono text-[11px] text-ink-tertiary">
                 243rd &rarr; 141st &rarr;{" "}
@@ -681,7 +681,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
         ) : (
           <Link
             href="/contests"
-            className="btn btn-outline !px-4 !py-2 text-xs self-start lg:self-auto shrink-0"
+            className="btn btn-primary !px-4 !py-2 text-xs self-start lg:self-auto shrink-0"
           >
             <span>See All Details</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -783,27 +783,6 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
             );
           })}
 
-          {!standalone && (
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-bg-secondary/75 px-5 py-4 sm:px-6">
-              <div>
-                <p className="font-display text-sm font-bold text-ink-primary">
-                  Want to inspect the full contest archive?
-                </p>
-                <p className="text-xs text-ink-secondary mt-0.5">
-                  Browse every ICPC, national IUPC, and solo entry with category, year,
-                  and team filters.
-                </p>
-              </div>
-              <Link
-                href="/contests"
-                className="btn btn-primary !px-5 !py-2.5 text-xs shrink-0"
-              >
-                <span>See All Contest Details</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          )}
-
           {(!standalone || (category === "All" && !hasActiveFilters)) && (
             <TrainingList limit={standalone ? undefined : MAX_PREVIEW_PER_CATEGORY} />
           )}
@@ -840,21 +819,19 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
         <div className="text-center max-w-2xl mx-auto">
           <p className="section-eyebrow">
             <TrophyIcon className="h-3.5 w-3.5 text-accent-amber" />
-            <span>Competitive Programming</span>
+            <span>Algorithms &amp; Problem Solving</span>
           </p>
           {standalone ? (
-            <h1 className="section-title mt-2">Onsite Contests &amp; Online Judges</h1>
+            <h1 className="section-title mt-2">Competitive Programming Archive</h1>
           ) : (
-            <h2 className="section-title mt-2">Online Judges &amp; Onsite Contests</h2>
+            <h2 className="section-title mt-2">Competitive Programming &amp; Contests</h2>
           )}
-          <p className="mt-4 text-sm sm:text-base text-ink-secondary leading-relaxed">
-            Over 2,000 algorithmic problems solved under{" "}
-            <span className="font-mono font-semibold text-accent-primary">
-              rajesh_1920
-            </span>{" "}
-            alongside ICPC Regionals, national IUPCs, and solo contest achievements
-            representing PSTU.
-          </p>
+          <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-ink-tertiary">
+            <span>Unified judge handle</span>
+            <span className="rounded-full border border-border-subtle bg-bg-secondary/85 px-2.5 py-0.5 font-mono text-xs font-semibold text-accent-primary">
+              @rajesh_1920
+            </span>
+          </div>
         </div>
 
         <SummaryStrip icpcCount={icpcCount} iupcCount={iupcCount} />

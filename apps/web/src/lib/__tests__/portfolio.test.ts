@@ -9,6 +9,7 @@ import {
   groupContestsByCategory,
   MAX_PREVIEW_PER_CATEGORY,
 } from "@/data/contests";
+import { cpStats } from "@/data/cpStats";
 import { cv } from "@/data/cv";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -150,6 +151,9 @@ test("site, cv, skills, and projects stay synchronized", () => {
   );
   assert.match(cv.summary, /Three-time ICPC Asia Dhaka Regionalist/i);
   assert.doesNotMatch(cv.summary, /\d+\+\s*commits/i);
+  assert.equal(cv.competitiveProgramming.totalProblems, 2500);
+  const leetcodeStat = cpStats.find((s) => s.platform === "LeetCode");
+  assert.equal(leetcodeStat?.problems, "500+");
   assert.ok(cv.professionalExperience[0]?.demoUrl?.includes("vercel.app"));
   assert.ok(cv.professionalExperience[0]?.liveUrl?.includes("pstu.ac.bd"));
   assert.ok(cv.certifications.some((c) => c.includes("bongoDev")));

@@ -60,7 +60,7 @@ export const cv: CvProfile = {
   codechef: "codechef.com/users/rajesh_1920",
   website: "rajesh-1920-dev.vercel.app",
   summary:
-    "Competitive programmer and CSE undergraduate with 2,000+ algorithmic problems solved across Codeforces (Specialist, peak 1416), LeetCode (330+ solved, 56 Hard), and CodeChef (3★, peak 1615) — all under handle rajesh_1920. Three-time ICPC Asia Dhaka Regionalist (2024–2026, best 114th) and regular competitor in national IUPCs. Ships production-scale software as a top contributor on 2 production team projects and a bootable x86-64 OS kernel in C. Strong foundation in Data Structures, Algorithms, and Systems Engineering. Seeking a Software Engineering or Algorithmic Problem Solving role.",
+    "Competitive programmer and CSE undergraduate with 2,500+ algorithmic problems solved across Codeforces (Specialist, peak 1416), LeetCode (500+ solved, 56 Hard), and CodeChef (3★, peak 1615) — all under handle rajesh_1920. Three-time ICPC Asia Dhaka Regionalist (2024–2026, best 114th) and regular competitor in national IUPCs. Ships production-scale software as a top contributor on 2 production team projects and a bootable x86-64 OS kernel in C. Strong foundation in Data Structures, Algorithms, and Systems Engineering. Seeking a Software Engineering or Algorithmic Problem Solving role.",
 
   competitiveProgramming: {
     codeforces:
@@ -68,16 +68,16 @@ export const cv: CvProfile = {
     codechef:
       "3★ (peak rating 1615): 280+ problems in rated division contests (handle: rajesh_1920)",
     leetcode:
-      "330+ problems solved, including 56 Hard algorithmic challenges (handle: rajesh_1920)",
+      "500+ problems solved, including 56 Hard algorithmic challenges (handle: rajesh_1920)",
     onsiteContests: 19,
-    totalProblems: 2000,
+    totalProblems: 2500,
     awards: [
       "ICPC Asia Dhaka Regionalist — Three-time participant (2024: 243rd, 2025: 141st, 2026: 114th Place)",
       "Inter-University Programming Contests (IUPCs) — Competed onsite at KRIUPC (40th), BUET (44th), NDUB (51st), SUST (59th), AUST (60th), NSU (65th), DUET, CUET, KUET, and more",
       "1st Runner-up — PSTU Intra-University Programming Contest (2025)",
       "Rising Junior Award — PSTU IT Carnival 2023 Programming Contest",
       "BAPS National Programming Camp — Selected for and completed intensive intermediate algorithmic problem-solving camp at BUBT (2025)",
-      "2,000+ Total Problems Solved across Codeforces, LeetCode, CodeChef, AtCoder, CSES, LightOJ, and VJudge",
+      "2,500+ Total Problems Solved across Codeforces, LeetCode, CodeChef, AtCoder, CSES, LightOJ, and VJudge",
     ],
   },
 

@@ -27,7 +27,7 @@ const roles = [
 
 const highlightMetrics = [
   {
-    end: 2000,
+    end: 2500,
     suffix: "+",
     separator: true,
     label: "Problems Solved",
@@ -124,7 +124,7 @@ export default function Hero() {
               Computer Science &amp; Engineering undergraduate at PSTU, three-time ICPC
               Regionalist, and Codeforces Specialist with{" "}
               <strong className="text-ink-primary font-semibold">
-                2,000+ problems solved
+                2,500+ problems solved
               </strong>
               . I engineer robust software across the entire stack — from an x86-64
               operating system kernel in C to production school management systems as a

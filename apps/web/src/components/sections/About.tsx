@@ -13,7 +13,7 @@ const bentoHighlights = [
   {
     icon: CodeIcon,
     title: "Algorithmic Problem Solving",
-    tag: "2,000+ Solved",
+    tag: "2,500+ Solved",
     tagStyle:
       "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/25",
     accent: "text-accent-primary",
