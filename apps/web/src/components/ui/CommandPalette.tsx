@@ -156,7 +156,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       },
       {
         id: "nav-cv-print",
-        label: "Printable 2-Page CV",
+        label: "Printable Single-Page CV",
         group: "Navigation",
         hint: "/cv",
         icon: DownloadIcon,

@@ -11,16 +11,23 @@ interface RevealProps {
 
 export function Reveal({ children, className = "", delay = 0, y = 20 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(
-    () => typeof IntersectionObserver === "undefined",
-  );
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || visible) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      let active = true;
+      queueMicrotask(() => {
+        if (active) setVisible(true);
+      });
+      return () => {
+        active = false;
+      };
     }
 
     const observer = new IntersectionObserver(
@@ -37,10 +44,14 @@ export function Reveal({ children, className = "", delay = 0, y = 20 }: RevealPr
     return () => observer.disconnect();
   }, [visible]);
 
+  const cls = ["reveal", visible && "reveal-visible", className]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? "reveal-visible" : ""} ${className}`}
+      className={cls}
       style={{
         transitionDelay: `${delay}ms`,
         ["--reveal-y" as string]: `${y}px`,

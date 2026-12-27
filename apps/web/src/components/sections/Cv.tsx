@@ -260,7 +260,7 @@ export default function Cv() {
                       className="btn btn-outline !px-3.5 !py-2 text-xs print:hidden"
                     >
                       <PrinterIcon className="h-3.5 w-3.5 text-accent-primary" />
-                      <span>2-Page View</span>
+                      <span>Single-Page CV</span>
                     </Link>
                   </div>
                 </div>

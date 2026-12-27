@@ -1,3 +1,5 @@
+import { cpStats } from "@/data/cpStats";
+
 export interface ProfessionalExperience {
   role: string;
   company: string;
@@ -60,7 +62,7 @@ export const cv: CvProfile = {
   codechef: "codechef.com/users/rajesh_1920",
   website: "rajesh-1920-dev.vercel.app",
   summary:
-    "Competitive programmer and CSE undergraduate with 2,500+ algorithmic problems solved across Codeforces (Specialist, peak 1416), LeetCode (500+ solved, 56 Hard), and CodeChef (3★, peak 1615) — all under handle rajesh_1920. Three-time ICPC Asia Dhaka Regionalist (2024–2026, best 114th) and regular competitor in national IUPCs. Ships production-scale software as a top contributor on 2 production team projects and a bootable x86-64 OS kernel in C. Strong foundation in Data Structures, Algorithms, and Systems Engineering. Seeking a Software Engineering or Algorithmic Problem Solving role.",
+    "CSE undergraduate at PSTU with 2,500+ algorithmic problems solved (Codeforces Specialist 1416, LeetCode 500+, CodeChef 3★) and three-time ICPC Asia Dhaka Regionalist (best 114th). Top contributor on production Next.js & Flutter platforms and author of NovaOS, a 64-bit x86-64 OS kernel in C.",
 
   competitiveProgramming: {
     codeforces:
@@ -150,3 +152,30 @@ export const cv: CvProfile = {
     "Junior Boost-UP Programme — Computer Fundamentals & Office Applications, Creative Captain Academy (2022)",
   ],
 };
+
+/**
+ * Compressed Competitive Programming summary lines shared across the
+ * single-page HTML CV (`/cv`) and generated PDF (`rajesh-biswas-cv.pdf`).
+ */
+export function getCompactCpLines(): Array<{ label: string; text: string }> {
+  const cf = cpStats.find((s) => s.platform === "Codeforces");
+  const lc = cpStats.find((s) => s.platform === "LeetCode");
+  const cc = cpStats.find((s) => s.platform === "CodeChef");
+  const ca = cpStats.find((s) => s.platform === "CSES & AtCoder");
+  const totalSolved = `${cv.competitiveProgramming.totalProblems.toLocaleString("en-US")}+`;
+
+  return [
+    {
+      label: "Online Judges (rajesh_1920)",
+      text: `Codeforces ${cf?.badge ?? "Specialist"} (${cf?.rating ?? "1416"}, ${cf?.problems ?? "1,500+"}), LeetCode (${lc?.problems ?? "500+"}, 56 Hard), CodeChef ${cc?.badge ?? "3★"} (${cc?.rating ?? "1615"}, ${cc?.problems ?? "280+"}), CSES & AtCoder (${ca?.problems ?? "418+"}) — ${totalSolved} total solved.`,
+    },
+    {
+      label: "ICPC & National IUPCs",
+      text: "3× ICPC Asia Dhaka Regionalist (114th Place 2026, 141st 2025, 243rd 2024); IUPCs: KRIUPC (40th), BUET (44th), NDUB (51st), SUST (59th), AUST (60th), NSU (65th), DUET, CUET, KUET.",
+    },
+    {
+      label: "Individual & Camps",
+      text: "1st Runner-up at PSTU Intra-University Contest (2025); Rising Junior Award (2023); BUBT BAPS National Programming Camp (2025).",
+    },
+  ];
+}

@@ -10,17 +10,16 @@ import {
   type PDFFont,
 } from "pdf-lib";
 
-import { cpStats } from "@/data/cpStats";
-import { cv } from "@/data/cv";
+import { cv, getCompactCpLines } from "@/data/cv";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { skillCategories } from "@/data/skills";
 
 const A4_WIDTH = 595.28;
 const A4_HEIGHT = 841.89;
-const MARGIN_X = 34;
-const MARGIN_TOP = 30;
-const MARGIN_BOTTOM = 28;
+const MARGIN_X = 32;
+const MARGIN_TOP = 26;
+const MARGIN_BOTTOM = 22;
 const CONTENT_WIDTH = A4_WIDTH - MARGIN_X * 2;
 
 const COLOR_INK = rgb(0.067, 0.094, 0.153); // #111827
@@ -141,7 +140,7 @@ export async function generateCvPdf(): Promise<Uint8Array> {
   };
 
   const drawLinkRow = (
-    segments: Array<{ label: string; url?: string }>,
+    segments: Array<{ label: string; url?: string; accent?: boolean }>,
     size: number,
     lineHeight: number,
   ) => {
@@ -153,7 +152,7 @@ export async function generateCvPdf(): Promise<Uint8Array> {
         drawTextLine(sep, x, y, fontRegular, size, COLOR_LINE);
         x += fontRegular.widthOfTextAtSize(sep, size);
       }
-      const color = seg.url ? COLOR_MUTED : COLOR_MUTED;
+      const color = seg.accent ? COLOR_ACCENT : COLOR_MUTED;
       drawTextLine(seg.label, x, y, fontRegular, size, color, seg.url);
       x += fontRegular.widthOfTextAtSize(pdfSafe(seg.label), size);
     }
@@ -161,23 +160,23 @@ export async function generateCvPdf(): Promise<Uint8Array> {
   };
 
   const drawSectionHeader = (title: string) => {
-    ensureSpace(28);
-    y -= 6;
-    drawTextLine(title.toUpperCase(), MARGIN_X, y, fontBold, 10, COLOR_ACCENT);
+    ensureSpace(22);
     y -= 4;
+    drawTextLine(title.toUpperCase(), MARGIN_X, y, fontBold, 9.2, COLOR_ACCENT);
+    y -= 3.5;
     page.drawLine({
       start: { x: MARGIN_X, y },
       end: { x: A4_WIDTH - MARGIN_X, y },
-      thickness: 0.75,
+      thickness: 0.7,
       color: COLOR_LINE,
     });
-    y -= 11;
+    y -= 9.5;
   };
 
   const drawParagraph = (
     text: string,
-    size = 9.0,
-    lineHeight = 12.2,
+    size = 8.4,
+    lineHeight = 10.8,
     color = COLOR_BODY,
     indent = 0,
   ) => {
@@ -192,9 +191,9 @@ export async function generateCvPdf(): Promise<Uint8Array> {
   const drawBullet = (
     text: string,
     marker = "-",
-    size = 8.9,
-    lineHeight = 11.9,
-    indent = 11,
+    size = 8.35,
+    lineHeight = 10.6,
+    indent = 9,
   ) => {
     const lines = wrapText(text, fontRegular, size, CONTENT_WIDTH - indent);
     lines.forEach((line, idx) => {
@@ -205,257 +204,199 @@ export async function generateCvPdf(): Promise<Uint8Array> {
       drawTextLine(line, MARGIN_X + indent, y, fontRegular, size, COLOR_BODY);
       y -= lineHeight;
     });
-    y -= 1.8;
+    y -= 1.2;
   };
 
-  // ===================== PAGE 1: HEADER =====================
-  drawTextLine(cv.name.toUpperCase(), MARGIN_X, y - 16, fontBold, 22, COLOR_INK);
-  y -= 30;
-  drawTextLine(cv.tagline, MARGIN_X, y, fontBold, 9.8, COLOR_ACCENT);
-  y -= 14;
+  // ===================== HEADER =====================
+  drawTextLine(cv.name.toUpperCase(), MARGIN_X, y - 14, fontBold, 19, COLOR_INK);
+  y -= 25;
+  drawTextLine(cv.tagline, MARGIN_X, y, fontBold, 9.0, COLOR_ACCENT);
+  y -= 12.5;
 
   drawLinkRow(
     [
       { label: cv.location },
       { label: cv.phone, url: `tel:${cv.phone.replace(/\s/g, "")}` },
       { label: cv.email, url: `mailto:${cv.email}` },
+      { label: cv.website, url: `https://${cv.website}` },
     ],
-    8.6,
-    12.2,
+    8.1,
+    11,
   );
   drawLinkRow(
     [
       { label: cv.github, url: `https://${cv.github}` },
-      { label: cv.website, url: `https://${cv.website}` },
       { label: cv.linkedin, url: `https://${cv.linkedin}` },
+      { label: "CF: rajesh_1920", url: `https://${cv.codeforces}` },
+      { label: "LC: rajesh_1920", url: `https://${cv.leetcode}` },
+      { label: "CC: rajesh_1920", url: `https://${cv.codechef}` },
     ],
-    8.6,
-    12.2,
-  );
-  drawLinkRow(
-    [
-      { label: "Codeforces: rajesh_1920", url: `https://${cv.codeforces}` },
-      { label: "LeetCode: rajesh_1920", url: `https://${cv.leetcode}` },
-      { label: "CodeChef: rajesh_1920", url: `https://${cv.codechef}` },
-    ],
-    8.6,
-    11.5,
+    8.1,
+    10.5,
   );
 
   page.drawLine({
     start: { x: MARGIN_X, y },
     end: { x: A4_WIDTH - MARGIN_X, y },
-    thickness: 2,
+    thickness: 1.6,
     color: COLOR_ACCENT,
   });
-  y -= 10;
+  y -= 7;
 
   // ===================== SUMMARY =====================
   drawSectionHeader("Summary");
-  drawParagraph(cv.summary, 9.0, 12.4);
-
-  // ===================== COMPETITIVE PROGRAMMING =====================
-  drawSectionHeader("Competitive Programming & Problem Solving");
-  for (const award of cv.competitiveProgramming.awards) {
-    drawBullet(award, ">", 8.85, 11.8);
-  }
-  for (const stat of cpStats) {
-    const detail = stat.highlight ?? `${stat.problems} problems across ${stat.contests}`;
-    drawBullet(
-      `${stat.platform} (${stat.badge}, Rating: ${stat.rating}): ${detail}`,
-      ">",
-      8.85,
-      11.8,
-    );
-  }
-
-  // ===================== TECHNICAL SKILLS =====================
-  drawSectionHeader("Technical Skills");
-  const labelWidth = 128;
-  for (const cat of skillCategories) {
-    const skillText = cat.skills.join(", ");
-    const lines = wrapText(skillText, fontRegular, 8.9, CONTENT_WIDTH - labelWidth);
-    lines.forEach((line, idx) => {
-      ensureSpace(12);
-      if (idx === 0) {
-        drawTextLine(cat.title, MARGIN_X, y, fontBold, 8.9, COLOR_INK);
-      }
-      drawTextLine(line, MARGIN_X + labelWidth, y, fontRegular, 8.9, COLOR_BODY);
-      y -= 12;
-    });
-    y -= 2;
-  }
-
-  // ===================== EXPERIENCE #1 (PAGE 1) =====================
-  drawSectionHeader("Professional Experience");
-  const drawExperienceItem = (job: (typeof cv.professionalExperience)[number]) => {
-    ensureSpace(45);
-    const periodWidth = fontOblique.widthOfTextAtSize(pdfSafe(job.period), 8.6);
-    drawTextLine(job.role, MARGIN_X, y, fontBold, 9.8, COLOR_INK);
-    drawTextLine(
-      job.period,
-      A4_WIDTH - MARGIN_X - periodWidth,
-      y,
-      fontOblique,
-      8.6,
-      COLOR_MUTED,
-    );
-    y -= 12;
-    drawTextLine(
-      `${job.company}  |  ${job.tech.join(", ")}`,
-      MARGIN_X,
-      y,
-      fontOblique,
-      8.4,
-      COLOR_MUTED,
-    );
-    y -= 11.5;
-    if (job.demoUrl || job.liveUrl) {
-      drawLinkRow(
-        [
-          ...(job.demoUrl
-            ? [
-                {
-                  label: `Live Demo: ${job.demoUrl.replace(/^https?:\/\//, "")}`,
-                  url: job.demoUrl,
-                },
-              ]
-            : []),
-          ...(job.liveUrl
-            ? [
-                {
-                  label: `Official: ${job.liveUrl.replace(/^https?:\/\//, "")}`,
-                  url: job.liveUrl,
-                },
-              ]
-            : []),
-        ],
-        8.2,
-        11.5,
-      );
-    }
-    for (const point of job.description) {
-      drawBullet(point, "-", 8.85, 11.9);
-    }
-    y -= 4;
-  };
-
-  if (cv.professionalExperience[0]) {
-    drawExperienceItem(cv.professionalExperience[0]);
-  }
-
-  // ===================== PAGE 2 =====================
-  page = doc.addPage([A4_WIDTH, A4_HEIGHT]);
-  y = A4_HEIGHT - MARGIN_TOP;
-
-  if (cv.professionalExperience.length > 1) {
-    drawSectionHeader("Professional Experience (continued)");
-    for (const job of cv.professionalExperience.slice(1)) {
-      drawExperienceItem(job);
-    }
-  }
-
-  // ===================== SELECTED PROJECTS =====================
-  drawSectionHeader("Selected Projects");
-  for (const project of projects) {
-    ensureSpace(42);
-    const techText = project.tech.join(", ");
-    const techWidth = fontOblique.widthOfTextAtSize(pdfSafe(techText), 8.3);
-    drawTextLine(project.title, MARGIN_X, y, fontBold, 9.6, COLOR_ACCENT, project.github);
-    drawTextLine(
-      techText,
-      A4_WIDTH - MARGIN_X - techWidth,
-      y,
-      fontOblique,
-      8.3,
-      COLOR_MUTED,
-    );
-    y -= 11.5;
-    drawLinkRow(
-      [
-        { label: project.github.replace(/^https?:\/\//, ""), url: project.github },
-        ...(project.demo
-          ? [
-              {
-                label: `Live Demo: ${project.demo.replace(/^https?:\/\//, "")}`,
-                url: project.demo,
-              },
-            ]
-          : []),
-        { label: "MIT licensed" },
-      ],
-      8.1,
-      11.5,
-    );
-    drawParagraph(project.description, 8.75, 11.7, COLOR_BODY, 0);
-    y -= 5;
-  }
+  drawParagraph(cv.summary, 8.45, 10.9);
+  y -= 1.5;
 
   // ===================== EDUCATION =====================
   drawSectionHeader("Education");
-  const gradText = `Expected ${cv.education.expectedGraduation}`;
-  const gradWidth = fontRegular.widthOfTextAtSize(gradText, 8.8);
-  drawTextLine(cv.education.degree, MARGIN_X, y, fontBold, 9.6, COLOR_INK);
+  const gradText = `Expected ${cv.education.expectedGraduation}  |  CGPA: ${cv.education.cgpa}`;
+  const gradWidth = fontBold.widthOfTextAtSize(pdfSafe(gradText), 8.2);
+  drawTextLine(
+    `${cv.education.degree} - ${cv.education.university} (${cv.education.semester})`,
+    MARGIN_X,
+    y,
+    fontBold,
+    8.6,
+    COLOR_INK,
+  );
   drawTextLine(
     gradText,
     A4_WIDTH - MARGIN_X - gradWidth,
     y,
     fontRegular,
-    8.8,
+    8.2,
     COLOR_MUTED,
   );
-  y -= 12.5;
-  const cgpaText = `CGPA: ${cv.education.cgpa}`;
-  const cgpaWidth = fontRegular.widthOfTextAtSize(cgpaText, 8.8);
-  drawTextLine(
-    `${cv.education.university} - ${cv.education.semester}`,
-    MARGIN_X,
-    y,
-    fontRegular,
-    9.0,
-    COLOR_BODY,
-  );
-  drawTextLine(
-    cgpaText,
-    A4_WIDTH - MARGIN_X - cgpaWidth,
-    y,
-    fontRegular,
-    8.8,
-    COLOR_MUTED,
-  );
-  y -= 14;
+  y -= 11;
+
+  // ===================== TECHNICAL SKILLS =====================
+  drawSectionHeader("Technical Skills");
+  const labelWidth = 108;
+  for (const cat of skillCategories) {
+    const skillText = cat.skills.join(", ");
+    const lines = wrapText(skillText, fontRegular, 8.35, CONTENT_WIDTH - labelWidth);
+    lines.forEach((line, idx) => {
+      ensureSpace(10.5);
+      if (idx === 0) {
+        drawTextLine(cat.title, MARGIN_X, y, fontBold, 8.35, COLOR_INK);
+      }
+      drawTextLine(line, MARGIN_X + labelWidth, y, fontRegular, 8.35, COLOR_BODY);
+      y -= 10.6;
+    });
+    y -= 1;
+  }
+
+  // ===================== PROFESSIONAL EXPERIENCE =====================
+  drawSectionHeader("Professional Experience");
+  for (const job of cv.professionalExperience) {
+    ensureSpace(36);
+    const periodWidth = fontOblique.widthOfTextAtSize(pdfSafe(job.period), 8.2);
+    drawTextLine(job.role, MARGIN_X, y, fontBold, 9.0, COLOR_INK);
+    drawTextLine(
+      job.period,
+      A4_WIDTH - MARGIN_X - periodWidth,
+      y,
+      fontOblique,
+      8.2,
+      COLOR_MUTED,
+    );
+    y -= 10.6;
+
+    const metaParts: Array<{ label: string; url?: string; accent?: boolean }> = [
+      { label: `${job.company}  (${job.tech.join(", ")})` },
+    ];
+    if (job.demoUrl) {
+      metaParts.push({
+        label: `Demo: ${job.demoUrl.replace(/^https?:\/\//, "")}`,
+        url: job.demoUrl,
+        accent: true,
+      });
+    }
+    if (job.liveUrl) {
+      metaParts.push({
+        label: `Portal: ${job.liveUrl.replace(/^https?:\/\//, "")}`,
+        url: job.liveUrl,
+        accent: true,
+      });
+    }
+    drawLinkRow(metaParts, 7.9, 10.5);
+
+    for (const point of job.description) {
+      drawBullet(point, "-", 8.3, 10.5, 9);
+    }
+    y -= 2.5;
+  }
+
+  // ===================== COMPETITIVE PROGRAMMING =====================
+  drawSectionHeader("Competitive Programming & Problem Solving");
+  for (const row of getCompactCpLines()) {
+    drawBullet(`${row.label}: ${row.text}`, ">", 8.3, 10.5, 9);
+  }
+  y -= 1.5;
+
+  // ===================== SELECTED PROJECTS =====================
+  drawSectionHeader("Selected Projects");
+  for (const project of projects) {
+    ensureSpace(22);
+    const techText = project.tech.join(", ");
+    const techWidth = fontOblique.widthOfTextAtSize(pdfSafe(techText), 8.0);
+    drawTextLine(project.title, MARGIN_X, y, fontBold, 8.8, COLOR_ACCENT, project.github);
+    if (project.demo) {
+      const titleW = fontBold.widthOfTextAtSize(pdfSafe(project.title), 8.8);
+      const demoTag = " [Live Demo]";
+      drawTextLine(
+        demoTag,
+        MARGIN_X + titleW + 2,
+        y,
+        fontBold,
+        8.0,
+        COLOR_ACCENT,
+        project.demo,
+      );
+    }
+    drawTextLine(
+      techText,
+      A4_WIDTH - MARGIN_X - techWidth,
+      y,
+      fontOblique,
+      8.0,
+      COLOR_MUTED,
+    );
+    y -= 10.5;
+    drawParagraph(project.cvSummary, 8.25, 10.5, COLOR_BODY, 0);
+    y -= 2.5;
+  }
 
   // ===================== LEADERSHIP & COMMUNITY =====================
   drawSectionHeader("Leadership & Community");
   for (const lead of cv.leadership) {
-    ensureSpace(34);
-    const pWidth = fontRegular.widthOfTextAtSize(pdfSafe(lead.period), 8.6);
+    ensureSpace(22);
+    const pWidth = fontOblique.widthOfTextAtSize(pdfSafe(lead.period), 8.1);
     drawTextLine(
       `${lead.role} - ${lead.organization}`,
       MARGIN_X,
       y,
       fontBold,
-      9.4,
+      8.7,
       COLOR_INK,
     );
     drawTextLine(
       lead.period,
       A4_WIDTH - MARGIN_X - pWidth,
       y,
-      fontRegular,
-      8.6,
+      fontOblique,
+      8.1,
       COLOR_MUTED,
     );
-    y -= 12;
-    drawParagraph(lead.description, 8.85, 11.8, COLOR_BODY);
-    y -= 4;
+    y -= 10.4;
+    drawParagraph(lead.description, 8.25, 10.4, COLOR_BODY);
+    y -= 2;
   }
 
   // ===================== CERTIFICATIONS & TRAINING =====================
   drawSectionHeader("Certifications & Training");
-  for (const cert of cv.certifications) {
-    drawBullet(cert, ">", 8.9, 11.9);
-  }
+  drawParagraph(cv.certifications.join("  |  "), 8.2, 10.6, COLOR_BODY, 0);
 
   return doc.save();
 }

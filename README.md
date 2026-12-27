@@ -63,7 +63,7 @@ Open <http://localhost:3000>.
 │       │   │   ├── not-found.tsx        # Custom 404 page
 │       │   │   ├── activities/          # Workshops, courses, summits & scouting (/activities)
 │       │   │   ├── contests/            # Full competitive programming archive & onsite contests (/contests)
-│       │   │   ├── cv/                  # Printable 2-page A4 CV view (/cv)
+│       │   │   ├── cv/                  # Printable single-page A4 CV view (/cv)
 │       │   │   ├── api/cv/              # Dynamic PDF generator endpoint (/api/cv)
 │       │   │   └── api/contact/         # Contact form API (Vercel Serverless Function)
 │       │   ├── components/
@@ -80,7 +80,7 @@ Open <http://localhost:3000>.
 │       │   │   ├── skills.ts            # Skill categories
 │       │   │   └── cpStats.ts           # Competitive-programming platform stats
 │       │   └── lib/
-│       │       └── cvPdf.ts             # Pure-TS 2-page A4 ATS PDF generator (pdf-lib)
+│       │       └── cvPdf.ts             # Pure-TS single-page A4 ATS PDF generator (pdf-lib)
 │       ├── scripts/
 │       │   └── build-cv.ts              # Regenerates rajesh-biswas-cv.pdf on build (gitignored)
 │       ├── public/                      # Static assets served at / (images, favicon, manifest)

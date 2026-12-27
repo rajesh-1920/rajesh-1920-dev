@@ -167,11 +167,11 @@ test("site, cv, skills, and projects stay synchronized", () => {
   assert.equal(projects[0]?.demo, "https://paperhub-teal.vercel.app");
 });
 
-test("generateCvPdf produces a valid 2-page A4 PDF", async () => {
+test("generateCvPdf produces a valid single-page A4 PDF", async () => {
   const bytes = await generateCvPdf();
   const header = new TextDecoder().decode(bytes.slice(0, 7));
   assert.equal(header, "%PDF-1.");
 
   const doc = await PDFDocument.load(bytes);
-  assert.equal(doc.getPageCount(), 2);
+  assert.equal(doc.getPageCount(), 1);
 });

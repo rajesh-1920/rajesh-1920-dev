@@ -212,10 +212,10 @@ section[id] {
   animation: blink 1s step-end infinite;
 }
 
-/* Printable A4 pagination */
+/* Printable A4 layout */
 @page {
   size: A4;
-  margin: 12mm 14mm;
+  margin: 10mm 12mm;
 }
 
 @media print {
