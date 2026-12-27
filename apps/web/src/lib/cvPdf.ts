@@ -309,7 +309,19 @@ export async function generateCvPdf(): Promise<Uint8Array> {
       8.4,
       COLOR_MUTED,
     );
-    y -= 12.5;
+    y -= 11.5;
+    if (job.demoUrl) {
+      drawTextLine(
+        `Live Demo: ${job.demoUrl.replace(/^https?:\/\//, "")}`,
+        MARGIN_X,
+        y,
+        fontRegular,
+        8.2,
+        COLOR_ACCENT,
+        job.demoUrl,
+      );
+      y -= 11.5;
+    }
     for (const point of job.description) {
       drawBullet(point, "-", 8.85, 11.9);
     }

@@ -162,6 +162,18 @@ export default function CvPage() {
                     </div>
                     <p className="text-[8.6pt] text-[#4b5563]">
                       {firstJob.company} &bull; <i>{firstJob.tech.join(", ")}</i>
+                      {firstJob.demoUrl && (
+                        <>
+                          {" "}
+                          &bull;{" "}
+                          <a
+                            href={firstJob.demoUrl}
+                            className="text-[#0f5c6e] font-semibold hover:underline"
+                          >
+                            Live Demo
+                          </a>
+                        </>
+                      )}
                     </p>
                     <ul className="list-disc pl-4 mt-1.5 space-y-0.5 text-[8.9pt] text-[#2b3038]">
                       {firstJob.description.map((desc) => (

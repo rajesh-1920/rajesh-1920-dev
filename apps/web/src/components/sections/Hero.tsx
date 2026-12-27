@@ -47,11 +47,11 @@ const highlightMetrics = [
     detail: "Dhaka Regional 2024–2026 (best 114th)",
   },
   {
-    end: 540,
-    suffix: "+",
+    end: 2,
+    suffix: "",
     separator: false,
-    label: "Production Commits",
-    detail: "Core Web & Flutter Repositories",
+    label: "Production Team Projects",
+    detail: "Top Contributor · Web & Mobile",
   },
 ];
 
@@ -125,8 +125,8 @@ export default function Hero() {
                 2,000+ problems solved
               </strong>
               . I engineer robust software across the entire stack — from an x86-64
-              operating system kernel in C to production school management systems with
-              540+ commits.
+              operating system kernel in C to production school management systems as a
+              top contributor.
             </p>
 
             {/* Action buttons */}

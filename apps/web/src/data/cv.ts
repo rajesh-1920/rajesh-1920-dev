@@ -3,6 +3,9 @@ export interface ProfessionalExperience {
   company: string;
   period: string;
   tech: string[];
+  demoUrl?: string;
+  liveUrl?: string;
+  liveStatusNote?: string;
   description: string[];
 }
 
@@ -57,7 +60,7 @@ export const cv: CvProfile = {
   codechef: "codechef.com/users/rajesh_1920",
   website: "rajesh-1920-dev.vercel.app",
   summary:
-    "Competitive programmer and CSE undergraduate with 2,000+ algorithmic problems solved across Codeforces (Specialist, peak 1416), LeetCode (330+ solved, 56 Hard), and CodeChef (3★, peak 1615) — all under handle rajesh_1920. Three-time ICPC Asia Dhaka Regionalist (2024–2026, best 114th) and regular competitor in national IUPCs. Ships production-scale software on 2 paid team projects (540+ commits) and a bootable x86-64 OS kernel in C. Strong foundation in Data Structures, Algorithms, and Systems Engineering. Seeking a Software Engineering or Algorithmic Problem Solving role.",
+    "Competitive programmer and CSE undergraduate with 2,000+ algorithmic problems solved across Codeforces (Specialist, peak 1416), LeetCode (330+ solved, 56 Hard), and CodeChef (3★, peak 1615) — all under handle rajesh_1920. Three-time ICPC Asia Dhaka Regionalist (2024–2026, best 114th) and regular competitor in national IUPCs. Ships production-scale software as a top contributor on 2 production team projects and a bootable x86-64 OS kernel in C. Strong foundation in Data Structures, Algorithms, and Systems Engineering. Seeking a Software Engineering or Algorithmic Problem Solving role.",
 
   competitiveProgramming: {
     codeforces:
@@ -92,8 +95,11 @@ export const cv: CvProfile = {
       company: "Srijanee Bidyaniketan School Management System",
       period: "Aug 2026 – Present",
       tech: ["Next.js 16", "React 19", "Flutter", "Dart", "Firebase", "Turborepo"],
+      demoUrl: "https://srijanee-bidyaniketan-sepia.vercel.app",
+      liveUrl: "https://universityschoolandcollege.pstu.ac.bd",
+      liveStatusNote: "Official site temporarily offline (cPanel issue); live soon",
       description: [
-        "Top contributor on a 10-person team with 540+ commits across the core web and mobile repositories.",
+        "Top contributor on a 10-person engineering team across the core web and mobile repositories.",
         "Engineered the production Flutter mobile app end-to-end (35+ screens, 43 routes) and large portions of the 44-route web administration console.",
         "Architected database-driven RBAC layer: 24 modules × 4 actions, enforced across 95 server guards and 38 Firestore rule blocks.",
         "Built an idempotent payments engine settling across 3 paths (browser return, signed IPN, reconciler) on SSLCommerz.",

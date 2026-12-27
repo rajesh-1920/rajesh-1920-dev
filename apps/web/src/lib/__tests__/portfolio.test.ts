@@ -118,6 +118,9 @@ test("activityRecords includes Cython course and filters accurately", () => {
 test("site, cv, skills, and projects stay synchronized", () => {
   assert.match(site.description, /three-time ICPC Regionalist/i);
   assert.match(cv.summary, /Three-time ICPC Asia Dhaka Regionalist/i);
+  assert.doesNotMatch(cv.summary, /\d+\+\s*commits/i);
+  assert.ok(cv.professionalExperience[0]?.demoUrl?.includes("vercel.app"));
+  assert.ok(cv.professionalExperience[0]?.liveUrl?.includes("pstu.ac.bd"));
   assert.ok(cv.certifications.some((c) => c.includes("bongoDev")));
   assert.ok(cv.certifications.some((c) => c.includes("BAPS")));
   assert.ok(skillCategories.length >= 5);

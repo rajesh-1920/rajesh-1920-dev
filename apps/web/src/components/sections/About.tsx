@@ -37,7 +37,7 @@ const bentoHighlights = [
   {
     icon: TerminalIcon,
     title: "Full-Stack & Mobile Delivery",
-    tag: "540+ Commits",
+    tag: "Top Contributor",
     tagStyle:
       "bg-teal-500/10 text-teal-700 dark:text-teal-300 ring-1 ring-inset ring-teal-500/25",
     accent: "text-teal-600 dark:text-emerald-400",
