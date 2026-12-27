@@ -30,7 +30,7 @@ const quickLinks = [
   { href: "/#skills", label: "Skills" },
   { href: "/#projects", label: "Projects" },
   { href: "/activities", label: "Activities" },
-  { href: "/#cv", label: "CV & Contact" },
+  { href: "/#cv", label: "Resume & Connect" },
 ];
 
 export function Footer() {

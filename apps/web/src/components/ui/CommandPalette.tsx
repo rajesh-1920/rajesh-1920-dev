@@ -137,7 +137,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       },
       {
         id: "nav-cv",
-        label: "CV & Contact",
+        label: "Resume & Connect",
         group: "Navigation",
         hint: "#cv",
         icon: DownloadIcon,
