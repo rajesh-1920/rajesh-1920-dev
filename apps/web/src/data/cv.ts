@@ -99,7 +99,7 @@ export const cv: CvProfile = {
       liveUrl: "https://universityschoolandcollege.pstu.ac.bd",
       liveStatusNote: "Official site temporarily offline (cPanel issue); live soon",
       description: [
-        "Built the production Flutter app (35+ screens, 43 routes) and web admin portal modules as a top contributor on a 10-person team.",
+        "Built the production Flutter app (35+ screens, 43 routes) and web admin portal as a top contributor on a 10-person team.",
         "Designed role-based access control across 24 school modules enforced via backend validation and Firestore security rules.",
         "Engineered SSLCommerz fee payment processing with webhook verification and automated transaction reconciliation.",
         "Integrated ZKTeco biometric attendance hardware and automated student registration sync with BDRIS.",
@@ -118,7 +118,7 @@ export const cv: CvProfile = {
         "PostgreSQL",
       ],
       description: [
-        "Led frontend development in a 6-person team for the Next.js/React web app (19 pages, 165 components) and Chrome extension.",
+        "Led frontend architecture on a 6-person team for the Next.js/React app (19 pages, 165 components) and Chrome extension.",
         "Built an automated job-listing extractor supporting 9 hiring platforms and Workday for one-click job saving.",
         "Implemented one-click application autofill across web forms with input sanitization and shadow-DOM isolation against XSS.",
       ],
@@ -131,7 +131,7 @@ export const cv: CvProfile = {
       organization: "CSE Club, PSTU",
       period: "Feb 2026 – Present",
       description:
-        "Organize inter- and intra-university programming contests, problem setting, and logistics; mentor 100+ students in DSA and C++.",
+        "Organize inter- and intra-university contests, problem setting, and logistics; mentor 100+ students in DSA and C++.",
     },
     {
       role: "Member",
@@ -171,7 +171,7 @@ export function getCompactCpLines(): Array<{ label: string; text: string }> {
     },
     {
       label: "Individual & Camps",
-      text: "1st Runner-up, PSTU Intra-University (2025); Rising Junior Award (2023); BAPS National Camp, BUBT (2025).",
+      text: "1st Runner-up, PSTU Intra-University (2025); Rising Junior Award (2023); BAPS National Camp (2025).",
     },
   ];
 }

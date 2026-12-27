@@ -25,6 +25,7 @@ export const skillCategories: SkillCategory[] = [
       "Graph Theory",
       "Dynamic Programming",
       "Segment Trees",
+      "Number Theory",
       "DSU",
       "OOP",
       "OS",
