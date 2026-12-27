@@ -169,7 +169,7 @@ export default function Experience() {
           </div>
 
           {/* Community & Leadership Column */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+          <aside className="lg:col-span-4 space-y-4">
             <h3 className="font-display text-lg font-bold text-ink-primary flex items-center gap-2 px-1">
               <UsersIcon className="h-5 w-5 text-accent-tertiary" />
               <span>Community &amp; Leadership</span>
