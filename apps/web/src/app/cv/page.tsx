@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-[9.2pt] font-extrabold uppercase tracking-[0.55px] text-[#0f5c6e] border-b border-[#d1d5db] pb-0.5 mb-1.5">
+    <h2 className="text-[12.5px] font-extrabold uppercase tracking-[0.55px] text-[#0f5c6e] border-b border-[#d1d5db] pb-0.5 mb-1.5">
       {children}
     </h2>
   );
@@ -29,7 +29,7 @@ export default function CvPage() {
       {/* Screen-only action bar */}
       <div className="mx-auto max-w-[210mm] mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#0f5c6e] px-4 py-2.5 text-white shadow-md print:hidden">
         <div className="text-xs sm:text-sm font-medium">
-          Single-page ATS-friendly A4 format &mdash; generated live from portfolio data
+          Single-page ATS-friendly A4 format (12px / 9pt) &mdash; generated live
         </div>
         <div className="flex items-center gap-2">
           <Link
@@ -54,15 +54,17 @@ export default function CvPage() {
           <span>A4 Portrait &middot; 210 &times; 297 mm</span>
         </div>
 
-        <article className="bg-white border border-slate-200 dark:border-transparent px-7 py-6 sm:px-9 sm:py-7 shadow-xl rounded-lg md:min-h-[297mm] print:min-h-0 print:border-0 print:shadow-none print:rounded-none print:p-0 font-sans text-[8.6pt] leading-[1.3] text-[#111827] flex flex-col justify-between print:block">
+        <article className="bg-white border border-slate-200 dark:border-transparent px-6 py-5 sm:px-8 sm:py-6 shadow-xl rounded-lg md:min-h-[297mm] print:min-h-0 print:border-0 print:shadow-none print:rounded-none print:p-0 font-sans text-[12px] leading-[1.32] text-[#111827] flex flex-col justify-between print:block">
           <div>
             {/* Header */}
             <header className="border-b-[2px] border-[#0f5c6e] pb-2 mb-2.5">
-              <h1 className="text-[19pt] font-extrabold uppercase tracking-wide leading-tight">
+              <h1 className="text-[24px] font-extrabold uppercase tracking-wide leading-tight">
                 {cv.name}
               </h1>
-              <p className="text-[#0f5c6e] font-bold text-[9pt] mt-0.5">{cv.tagline}</p>
-              <div className="mt-1 text-[8.2pt] text-[#4b5563] leading-snug space-y-0.5">
+              <p className="text-[#0f5c6e] font-bold text-[12.5px] mt-0.5">
+                {cv.tagline}
+              </p>
+              <div className="mt-1 text-[11px] text-[#4b5563] leading-snug space-y-0.5">
                 <div className="flex flex-wrap items-center gap-x-1.5">
                   <span>{cv.location}</span>
                   <span className="text-[#d1d5db]">|</span>
@@ -108,7 +110,7 @@ export default function CvPage() {
             {/* Summary */}
             <section className="mt-2.5">
               <SectionHeading>Summary</SectionHeading>
-              <p className="text-[8.5pt] text-[#2b3038] text-left sm:text-justify">
+              <p className="text-[12px] text-[#2b3038] text-left sm:text-justify">
                 {cv.summary}
               </p>
             </section>
@@ -117,11 +119,11 @@ export default function CvPage() {
             <section className="mt-2.5">
               <SectionHeading>Education</SectionHeading>
               <div className="flex flex-wrap justify-between items-baseline gap-2">
-                <span className="font-bold text-[8.7pt]">
+                <span className="font-bold text-[12px]">
                   {cv.education.degree} &mdash; {cv.education.university} (
                   {cv.education.semester})
                 </span>
-                <span className="text-[8.3pt] text-[#4b5563] font-semibold">
+                <span className="text-[11.5px] text-[#4b5563] font-semibold">
                   Expected {cv.education.expectedGraduation} &middot; CGPA:{" "}
                   {cv.education.cgpa}
                 </span>
@@ -131,7 +133,7 @@ export default function CvPage() {
             {/* Technical Skills */}
             <section className="mt-2.5">
               <SectionHeading>Technical Skills</SectionHeading>
-              <dl className="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-y-0.5 gap-x-2 text-[8.4pt]">
+              <dl className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-y-0.5 gap-x-2 text-[12px]">
                 {skillCategories.map((cat) => (
                   <div key={cat.title} className="contents">
                     <dt className="font-bold text-[#111827]">{cat.title}</dt>
@@ -148,14 +150,14 @@ export default function CvPage() {
                 {cv.professionalExperience.map((job) => (
                   <div key={`${job.role}-${job.company}`} className="break-inside-avoid">
                     <div className="flex flex-wrap justify-between items-baseline gap-2">
-                      <span className="font-extrabold text-[9pt] text-[#111827]">
+                      <span className="font-extrabold text-[12.5px] text-[#111827]">
                         {job.role}
                       </span>
-                      <span className="text-[8.2pt] text-[#4b5563] italic">
+                      <span className="text-[11.5px] text-[#4b5563] italic">
                         {job.period}
                       </span>
                     </div>
-                    <p className="text-[8.1pt] text-[#4b5563]">
+                    <p className="text-[11px] text-[#4b5563]">
                       {job.company} ({job.tech.join(", ")})
                       {job.demoUrl && (
                         <>
@@ -163,9 +165,9 @@ export default function CvPage() {
                           &middot;{" "}
                           <a
                             href={job.demoUrl}
-                            className="text-[#0f5c6e] font-semibold hover:underline"
+                            className="text-[#0f5c6e] font-bold hover:underline"
                           >
-                            Live Demo
+                            Live Demo: {job.demoUrl}
                           </a>
                         </>
                       )}
@@ -177,12 +179,12 @@ export default function CvPage() {
                             href={job.liveUrl}
                             className="text-[#0f5c6e] font-semibold hover:underline"
                           >
-                            Official Portal
+                            Portal: {job.liveUrl}
                           </a>
                         </>
                       )}
                     </p>
-                    <ul className="list-disc pl-4 mt-1 space-y-0.5 text-[8.35pt] text-[#2b3038]">
+                    <ul className="list-disc pl-4 mt-1 space-y-0.5 text-[12px] text-[#2b3038]">
                       {job.description.map((desc) => (
                         <li key={desc}>{desc}</li>
                       ))}
@@ -197,7 +199,7 @@ export default function CvPage() {
               <SectionHeading>
                 Competitive Programming &amp; Problem Solving
               </SectionHeading>
-              <ul className="list-disc pl-4 space-y-0.5 text-[8.35pt] text-[#2b3038]">
+              <ul className="list-disc pl-4 space-y-0.5 text-[12px] text-[#2b3038]">
                 {cpLines.map((row) => (
                   <li key={row.label}>
                     <strong>{row.label}:</strong> {row.text}
@@ -213,27 +215,33 @@ export default function CvPage() {
                 {projects.map((project) => (
                   <div key={project.id} className="break-inside-avoid">
                     <div className="flex flex-wrap justify-between items-baseline gap-2">
-                      <div className="flex flex-wrap items-baseline gap-1.5">
-                        <a
-                          href={project.github}
-                          className="font-extrabold text-[8.8pt] text-[#0f5c6e] hover:underline"
-                        >
-                          {project.title}
-                        </a>
-                        {project.demo && (
-                          <a
-                            href={project.demo}
-                            className="text-[8pt] font-bold text-[#059669] hover:underline"
-                          >
-                            [Live Demo]
-                          </a>
-                        )}
-                      </div>
-                      <span className="text-[8pt] text-[#4b5563] italic">
+                      <a
+                        href={project.github}
+                        className="font-extrabold text-[12.5px] text-[#0f5c6e] hover:underline"
+                      >
+                        {project.title}
+                      </a>
+                      <span className="text-[11px] text-[#4b5563] italic">
                         {project.tech.join(", ")}
                       </span>
                     </div>
-                    <p className="text-[8.3pt] text-[#2b3038] leading-snug">
+                    <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-[#4b5563]">
+                      {project.demo && (
+                        <>
+                          <a
+                            href={project.demo}
+                            className="font-bold text-[#0f5c6e] hover:underline"
+                          >
+                            Live Demo: {project.demo}
+                          </a>
+                          <span className="text-[#d1d5db]">|</span>
+                        </>
+                      )}
+                      <a href={project.github} className="hover:underline">
+                        Source: {project.github.replace(/^https?:\/\//, "")}
+                      </a>
+                    </div>
+                    <p className="text-[12px] text-[#2b3038] leading-snug">
                       {project.cvSummary}
                     </p>
                   </div>
@@ -251,14 +259,14 @@ export default function CvPage() {
                     className="break-inside-avoid"
                   >
                     <div className="flex flex-wrap justify-between items-baseline gap-2">
-                      <span className="font-bold text-[8.7pt]">
+                      <span className="font-bold text-[12px]">
                         {lead.role} &mdash; {lead.organization}
                       </span>
-                      <span className="text-[8.1pt] text-[#4b5563] italic">
+                      <span className="text-[11px] text-[#4b5563] italic">
                         {lead.period}
                       </span>
                     </div>
-                    <p className="text-[8.3pt] text-[#2b3038]">{lead.description}</p>
+                    <p className="text-[12px] text-[#2b3038]">{lead.description}</p>
                   </div>
                 ))}
               </div>
@@ -267,13 +275,13 @@ export default function CvPage() {
             {/* Certifications & Training */}
             <section className="mt-2.5">
               <SectionHeading>Certifications &amp; Training</SectionHeading>
-              <p className="text-[8.25pt] text-[#2b3038]">
+              <p className="text-[12px] text-[#2b3038]">
                 {cv.certifications.join("  \u2022  ")}
               </p>
             </section>
           </div>
 
-          <footer className="mt-3 pt-1.5 border-t border-[#e5e7eb] flex items-center justify-between text-[7.5pt] text-[#6b7280]">
+          <footer className="mt-2.5 pt-1 border-t border-[#e5e7eb] flex items-center justify-between text-[10px] text-[#6b7280]">
             <span>{cv.name} &mdash; Curriculum Vitae</span>
             <span>Page 1 of 1</span>
           </footer>
