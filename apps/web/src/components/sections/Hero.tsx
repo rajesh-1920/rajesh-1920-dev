@@ -87,7 +87,7 @@ export default function Hero() {
       <div className="container-x">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left / Main text column */}
-          <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div className="lg:col-span-7 text-left space-y-6">
             {/* Availability Badge */}
             <div className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-bg-secondary/85 px-4 py-1.5 text-xs font-medium text-ink-primary backdrop-blur-md shadow-sm">
               <span className="relative flex h-2 w-2 shrink-0">
@@ -120,7 +120,7 @@ export default function Hero() {
             </div>
 
             {/* Bio description */}
-            <p className="text-base sm:text-lg text-ink-secondary max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
               Computer Science &amp; Engineering undergraduate at PSTU, three-time ICPC
               Regionalist, and Codeforces Specialist with{" "}
               <strong className="text-ink-primary font-semibold">
@@ -132,7 +132,7 @@ export default function Hero() {
             </p>
 
             {/* Action buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-start gap-3 pt-2">
               <a href="#projects" className="btn btn-primary">
                 <span>View Featured Projects</span>
                 <ArrowRightIcon className="h-4 w-4" />
@@ -152,7 +152,7 @@ export default function Hero() {
             </div>
 
             {/* Social links */}
-            <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <div className="pt-4 flex flex-wrap items-center justify-start gap-2.5">
               <span className="text-xs uppercase tracking-wider text-ink-tertiary font-semibold mr-1">
                 Verified Handles:
               </span>

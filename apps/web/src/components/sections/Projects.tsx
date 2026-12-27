@@ -266,7 +266,7 @@ export default function Projects() {
     <section id="projects" className="section-padding section-band">
       <div className="container-x">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="text-left max-w-2xl">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
             <span>Selected Engineering Work</span>

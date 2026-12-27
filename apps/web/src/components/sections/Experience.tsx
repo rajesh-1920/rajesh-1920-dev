@@ -14,7 +14,7 @@ export default function Experience() {
   return (
     <section id="experience" className="section-padding">
       <div className="container-x">
-        <div className="text-center">
+        <div className="text-left max-w-2xl">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
             <span>Proven Track Record</span>

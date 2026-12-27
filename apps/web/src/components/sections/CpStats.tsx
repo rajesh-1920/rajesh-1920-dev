@@ -816,7 +816,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
         )}
 
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="text-left max-w-2xl">
           <p className="section-eyebrow">
             <TrophyIcon className="h-3.5 w-3.5 text-accent-amber" />
             <span>Algorithms &amp; Problem Solving</span>
@@ -826,7 +826,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
           ) : (
             <h2 className="section-title mt-2">Competitive Programming &amp; Contests</h2>
           )}
-          <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-ink-tertiary">
+          <div className="mt-3 flex flex-wrap items-center justify-start gap-2 text-xs sm:text-sm text-ink-tertiary">
             <span>Unified judge handle</span>
             <span className="rounded-full border border-border-subtle bg-bg-secondary/85 px-2.5 py-0.5 font-mono text-xs font-semibold text-accent-primary">
               @rajesh_1920

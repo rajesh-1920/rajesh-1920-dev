@@ -81,7 +81,7 @@ export default function Cv() {
   return (
     <section id="cv" className="section-padding">
       <div className="container-x">
-        <div className="text-center">
+        <div className="text-left max-w-2xl">
           <p className="section-eyebrow">
             <SparklesIcon className="h-3.5 w-3.5" />
             <span>Availability &amp; Credentials</span>
