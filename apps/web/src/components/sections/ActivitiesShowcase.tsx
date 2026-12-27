@@ -115,7 +115,7 @@ export default function ActivitiesShowcase() {
           <div className="mt-8 mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div
               className="inline-flex w-fit max-w-full overflow-x-auto items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
-              role="tablist"
+              role="group"
               aria-label="Filter activities by category"
             >
               {(["All", ...CATEGORY_ORDER] as CategoryFilter[]).map((cat) => {
@@ -124,8 +124,7 @@ export default function ActivitiesShowcase() {
                   <button
                     key={cat}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     onClick={() => setCategory(cat)}
                     className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                       active

@@ -616,3 +616,16 @@ export function UsersIcon({ className = "h-4 w-4", ...props }: IconProps) {
     </svg>
   );
 }
+
+/** Shared icon + color metadata for verified social and judge links. */
+export const socialIconMeta: Record<
+  string,
+  { icon: React.ComponentType<IconProps>; color: string }
+> = {
+  GitHub: { icon: GithubIcon, color: "" },
+  LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
+  Facebook: { icon: FacebookIcon, color: "text-blue-600 dark:text-blue-400" },
+  Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
+  LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
+  CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },
+};

@@ -195,9 +195,11 @@ function SummaryStrip({
 function OnlineJudgesGrid({
   stats,
   liveRating,
+  liveMaxRating,
 }: {
   stats: CpStat[];
   liveRating?: number;
+  liveMaxRating?: number;
 }) {
   return (
     <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -245,12 +247,23 @@ function OnlineJudgesGrid({
 
                 <div className="mt-4 flex items-center justify-between gap-2">
                   <div>
-                    <p className="font-display text-2xl font-extrabold text-ink-primary leading-none">
-                      {stat.rating}
-                    </p>
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <p className="font-display text-2xl font-extrabold text-ink-primary leading-none">
+                        {stat.rating}
+                      </p>
+                      {isLive &&
+                        liveMaxRating &&
+                        liveRating &&
+                        liveMaxRating > liveRating && (
+                          <span className="font-mono text-[11px] font-semibold text-ink-tertiary">
+                            Peak {liveMaxRating}
+                          </span>
+                        )}
+                    </div>
                     <div className="mt-2 flex items-center gap-2">
                       <span
                         className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${meta.badge}`}
+                        title={stat.highlight}
                       >
                         {stat.badge}
                       </span>
@@ -618,7 +631,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
           <div className="flex flex-col sm:flex-row sm:flex-wrap lg:items-center lg:justify-between gap-2.5">
             <div
               className="inline-flex w-fit max-w-full overflow-x-auto items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
-              role="tablist"
+              role="group"
               aria-label="Filter contests by category"
             >
               {(["All", ...CATEGORY_ORDER] as CategoryFilter[]).map((cat) => {
@@ -627,8 +640,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                   <button
                     key={cat}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     onClick={() => setCategory(cat)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                       active
@@ -860,12 +872,20 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
                   Online Judge Profiles
                 </h3>
               </div>
-              <OnlineJudgesGrid stats={hydratedStats} liveRating={liveCf?.rating} />
+              <OnlineJudgesGrid
+                stats={hydratedStats}
+                liveRating={liveCf?.rating}
+                liveMaxRating={liveCf?.maxRating}
+              />
             </div>
           </>
         ) : (
           <>
-            <OnlineJudgesGrid stats={hydratedStats} liveRating={liveCf?.rating} />
+            <OnlineJudgesGrid
+              stats={hydratedStats}
+              liveRating={liveCf?.rating}
+              liveMaxRating={liveCf?.maxRating}
+            />
             {onsiteContestsSection}
           </>
         )}

@@ -12,20 +12,15 @@ import {
   ArrowUpRightIcon,
   AwardIcon,
   CheckIcon,
-  CodeChefIcon,
-  CodeforcesIcon,
   CopyIcon,
-  FacebookIcon,
-  GithubIcon,
   GraduationCapIcon,
-  LeetCodeIcon,
-  LinkedinIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
   PrinterIcon,
   SparklesIcon,
   StarIcon,
+  socialIconMeta,
 } from "@/components/ui/Icons";
 
 type Tab = "overview" | "education" | "honors" | "certifications";
@@ -36,18 +31,6 @@ const tabs: { id: Tab; label: string }[] = [
   { id: "honors", label: "Honors" },
   { id: "certifications", label: "Training" },
 ];
-
-const socialIcons: Record<
-  string,
-  { icon: React.ComponentType<{ className?: string }>; color: string }
-> = {
-  GitHub: { icon: GithubIcon, color: "" },
-  LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
-  Facebook: { icon: FacebookIcon, color: "text-blue-600 dark:text-blue-400" },
-  Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
-  LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
-  CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },
-};
 
 export default function Cv() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
@@ -209,7 +192,7 @@ export default function Cv() {
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
                   {site.social.map((item) => {
-                    const meta = socialIcons[item.label];
+                    const meta = socialIconMeta[item.label];
                     const Icon = meta?.icon;
                     return (
                       <a
@@ -278,9 +261,11 @@ export default function Cv() {
                     return (
                       <button
                         key={tab.id}
+                        id={`cv-tab-${tab.id}`}
                         type="button"
                         role="tab"
                         aria-selected={active}
+                        aria-controls="cv-tabpanel"
                         onClick={() => setActiveTab(tab.id)}
                         className={`relative whitespace-nowrap py-3.5 text-xs sm:text-sm font-semibold transition-colors ${
                           active
@@ -302,7 +287,12 @@ export default function Cv() {
               </div>
 
               {/* Tab Content Panel */}
-              <div className="flex-1 p-5 sm:p-8" role="tabpanel">
+              <div
+                id="cv-tabpanel"
+                aria-labelledby={`cv-tab-${activeTab}`}
+                className="flex-1 p-5 sm:p-8"
+                role="tabpanel"
+              >
                 {activeTab === "overview" && (
                   <div className="animate-fade-in space-y-6">
                     <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">

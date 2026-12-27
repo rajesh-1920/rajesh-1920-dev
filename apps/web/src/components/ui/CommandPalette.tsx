@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-import { basePath, site } from "@/data/site";
+import { site } from "@/data/site";
 import { projects } from "@/data/projects";
 import { copyTextToClipboard } from "@/lib/clipboard";
+import { downloadCvPdf } from "@/lib/download";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import {
   ArrowUpRightIcon,
@@ -44,6 +45,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const activeIndexRef = useRef(activeIndex);
 
   useEffect(() => {
@@ -181,11 +183,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         icon: DownloadIcon,
         action: () => {
           onClose();
-          const url = basePath !== "" ? `${basePath}/rajesh-biswas-cv.pdf` : "/api/cv";
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "rajesh-biswas-cv.pdf";
-          a.click();
+          void downloadCvPdf("rajesh-biswas-cv.pdf");
         },
       },
       {
@@ -277,6 +275,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   useEffect(() => {
     if (!open) return;
 
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const id = setTimeout(() => inputRef.current?.focus(), 20);
@@ -284,6 +283,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     return () => {
       document.body.style.overflow = prevOverflow;
       clearTimeout(id);
+      previousFocusRef.current?.focus();
     };
   }, [open]);
 

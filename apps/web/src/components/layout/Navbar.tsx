@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,6 +32,24 @@ const navLinks: NavItem[] = [
 
 const HOME_SECTIONS = ["home", "about", "experience", "cp", "skills", "projects", "cv"];
 
+function isNavItemActive(
+  item: NavItem,
+  isHome: boolean,
+  pathname: string | null,
+  activeSection: string,
+): boolean {
+  if (item.isRoute) return Boolean(pathname?.startsWith(item.href));
+  if (item.href === "#cp") {
+    return (
+      (isHome && activeSection === "cp") || Boolean(pathname?.startsWith("/contests"))
+    );
+  }
+  if (item.href === "#cv") {
+    return (isHome && activeSection === "cv") || Boolean(pathname?.startsWith("/cv"));
+  }
+  return isHome && activeSection === item.href.slice(1);
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -39,6 +57,7 @@ export function Navbar() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const [scrolled, setScrolled] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement | null>(null);
 
   const resolveHref = (href: string, isRoute?: boolean) => {
     if (isRoute) return href;
@@ -60,6 +79,14 @@ export function Navbar() {
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
       if (!isHome) return;
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSection((prev) => (prev === "cv" ? prev : "cv"));
+        return;
+      }
 
       const scrollPosition = window.scrollY + 140;
       for (let i = sectionElements.length - 1; i >= 0; i--) {
@@ -93,6 +120,7 @@ export function Navbar() {
         setPaletteOpen((prev) => !prev);
       } else if (e.key === "Escape" && mobileMenuOpen) {
         setMobileMenuOpen(false);
+        menuToggleRef.current?.focus();
       }
     };
 
@@ -151,14 +179,7 @@ export function Navbar() {
             className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border border-border-subtle bg-bg-secondary/70 px-2 xl:px-3 py-1.5 backdrop-blur-md"
           >
             {navLinks.map((item) => {
-              const isActive = item.isRoute
-                ? pathname?.startsWith(item.href)
-                : item.href === "#cp"
-                  ? (isHome && activeSection === "cp") ||
-                    pathname?.startsWith("/contests")
-                  : item.href === "#cv"
-                    ? (isHome && activeSection === "cv") || pathname?.startsWith("/cv")
-                    : isHome && activeSection === item.href.slice(1);
+              const isActive = isNavItemActive(item, isHome, pathname, activeSection);
               const href = resolveHref(item.href, item.isRoute);
               const className = `whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-semibold transition-all ${
                 isActive
@@ -224,6 +245,7 @@ export function Navbar() {
             </button>
             <ThemeToggle />
             <button
+              ref={menuToggleRef}
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary/80 text-ink-primary hover:border-accent-primary/40 focus:outline-none focus:ring-2 focus:ring-accent-primary/30"
@@ -231,6 +253,7 @@ export function Navbar() {
                 mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
               }
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {mobileMenuOpen ? (
                 <CloseIcon className="h-5 w-5" />
@@ -243,7 +266,10 @@ export function Navbar() {
 
         {/* Mobile Drawer Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-b border-border-subtle bg-bg-primary/95 backdrop-blur-2xl animate-fade-in">
+          <div
+            id="mobile-nav-drawer"
+            className="lg:hidden border-b border-border-subtle bg-bg-primary/95 backdrop-blur-2xl animate-fade-in"
+          >
             <div className="container-x py-6 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
                 <span className="text-xs font-semibold uppercase tracking-wider text-ink-tertiary">
@@ -255,17 +281,9 @@ export function Navbar() {
                 </div>
               </div>
 
-              <nav className="grid grid-cols-2 gap-2">
+              <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2">
                 {navLinks.map((item) => {
-                  const isActive = item.isRoute
-                    ? pathname?.startsWith(item.href)
-                    : item.href === "#cp"
-                      ? (isHome && activeSection === "cp") ||
-                        pathname?.startsWith("/contests")
-                      : item.href === "#cv"
-                        ? (isHome && activeSection === "cv") ||
-                          pathname?.startsWith("/cv")
-                        : isHome && activeSection === item.href.slice(1);
+                  const isActive = isNavItemActive(item, isHome, pathname, activeSection);
                   const href = resolveHref(item.href, item.isRoute);
                   const className = `flex items-center rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
                     isActive

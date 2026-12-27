@@ -1,6 +1,8 @@
 import Image from "next/image";
 
 import { basePath, site } from "@/data/site";
+import { contestRecords } from "@/data/contests";
+import { cpStats } from "@/data/cpStats";
 import { cv } from "@/data/cv";
 import { CountUp } from "@/components/ui/CountUp";
 import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
@@ -8,15 +10,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { RoleRotator } from "@/components/ui/RoleRotator";
 import {
   ArrowRightIcon,
-  CodeChefIcon,
-  CodeforcesIcon,
-  FacebookIcon,
-  GithubIcon,
-  LeetCodeIcon,
-  LinkedinIcon,
   MailIcon,
   SparklesIcon,
   TrophyIcon,
+  socialIconMeta,
 } from "@/components/ui/Icons";
 
 const roles = [
@@ -27,6 +24,19 @@ const roles = [
 ];
 
 const totalSolvedLabel = `${cv.competitiveProgramming.totalProblems.toLocaleString("en-US")}+`;
+const cfStat = cpStats.find((s) => s.platform === "Codeforces");
+const cfRatingNumber = Number(cfStat?.rating) || 1416;
+const icpcEntries = contestRecords.filter((c) => c.category === "ICPC");
+const icpcYears = icpcEntries.map((c) => c.year);
+const icpcRangeLabel =
+  icpcYears.length > 0
+    ? `${Math.min(...icpcYears)}\u2013${Math.max(...icpcYears)}`
+    : "2024\u20132026";
+const bestIcpcEntry = icpcEntries.reduce(
+  (best, cur) =>
+    (cur.rankNumber ?? Infinity) < (best?.rankNumber ?? Infinity) ? cur : best,
+  icpcEntries[0],
+);
 
 const highlightMetrics = [
   {
@@ -37,39 +47,27 @@ const highlightMetrics = [
     detail: "Codeforces, LeetCode, CodeChef, CSES",
   },
   {
-    end: 1416,
+    end: cfRatingNumber,
     suffix: "",
     separator: false,
-    label: "Codeforces Specialist",
-    detail: "100+ Rated Contests",
+    label: `Codeforces ${cfStat?.badge ?? "Specialist"}`,
+    detail: `${cfStat?.contests ?? "100+"} Rated Contests`,
   },
   {
-    end: 3,
+    end: icpcEntries.length || 3,
     suffix: "X",
     separator: false,
     label: "ICPC Regionalist",
-    detail: "Dhaka Regional 2024–2026 (best 114th)",
+    detail: `Dhaka Regional ${icpcRangeLabel} (best ${bestIcpcEntry?.rankLabel.replace(/\s+Place$/, "") ?? "114th"})`,
   },
   {
-    end: 2,
+    end: cv.professionalExperience.length,
     suffix: "",
     separator: false,
     label: "Production Team Projects",
-    detail: "Top Contributor · Web & Mobile",
+    detail: "Top Contributor \u00b7 Web & Mobile",
   },
 ];
-
-const socialIcons: Record<
-  string,
-  { icon: React.ComponentType<{ className?: string }>; color: string }
-> = {
-  GitHub: { icon: GithubIcon, color: "" },
-  LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
-  Facebook: { icon: FacebookIcon, color: "text-blue-600 dark:text-blue-400" },
-  Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
-  LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
-  CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },
-};
 
 export default function Hero() {
   return (
@@ -114,7 +112,7 @@ export default function Hero() {
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-primary leading-[1.08]">
                 {site.name}
               </h1>
-              <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold text-ink-secondary leading-tight min-h-[1.45em]">
+              <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold text-ink-secondary leading-tight min-h-[2.6em] sm:min-h-[1.45em]">
                 <RoleRotator
                   roles={roles}
                   className="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-600 dark:from-accent-primary dark:via-emerald-400 dark:to-accent-secondary bg-clip-text text-transparent"
@@ -160,7 +158,7 @@ export default function Hero() {
                 Verified Handles:
               </span>
               {site.social.map((item) => {
-                const meta = socialIcons[item.label];
+                const meta = socialIconMeta[item.label];
                 const Icon = meta?.icon;
                 return (
                   <a
@@ -214,7 +212,7 @@ export default function Hero() {
                     <p className="text-[10px] uppercase font-bold text-ink-tertiary tracking-wider">
                       ICPC Regionalist
                     </p>
-                    <p className="text-xs font-bold text-ink-primary">2024&ndash;2026</p>
+                    <p className="text-xs font-bold text-ink-primary">{icpcRangeLabel}</p>
                   </div>
                 </div>
 
@@ -226,7 +224,7 @@ export default function Hero() {
                       Codeforces
                     </p>
                     <p className="text-xs font-bold text-accent-primary">
-                      Specialist (1416)
+                      {cfStat?.badge ?? "Specialist"} ({cfStat?.rating ?? "1416"})
                     </p>
                   </div>
                 </div>

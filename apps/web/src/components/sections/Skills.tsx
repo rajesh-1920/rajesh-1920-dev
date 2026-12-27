@@ -143,13 +143,12 @@ export default function Skills() {
         <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             className="flex flex-wrap items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1 w-fit max-w-full"
-            role="tablist"
+            role="group"
             aria-label="Filter skills by domain"
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={selectedCategory === "All"}
+              aria-pressed={selectedCategory === "All"}
               onClick={() => setSelectedCategory("All")}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 selectedCategory === "All"
@@ -165,8 +164,7 @@ export default function Skills() {
                 <button
                   key={cat.title}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setSelectedCategory(cat.title)}
                   className={`rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition-all ${
                     active

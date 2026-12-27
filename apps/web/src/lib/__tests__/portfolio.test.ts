@@ -150,7 +150,13 @@ test("site, cv, skills, and projects stay synchronized", () => {
     ),
   );
   assert.match(cv.summary, /Three-time ICPC Asia Dhaka Regionalist/i);
-  assert.doesNotMatch(cv.summary, /\d+\+\s*commits/i);
+  assert.match(cv.summary, /Next\.js/i);
+  assert.match(cv.summary, /Flutter/i);
+  assert.match(cv.summary, /PostgreSQL/i);
+  assert.match(cv.summary, /Codeforces Specialist/i);
+  assert.match(cv.summary, /2,500\+/i);
+  assert.doesNotMatch(cv.summary, /\bOS\b|kernel|\d+\+\s*commits/i);
+  assert.ok(cv.summary.length <= 520);
   assert.equal(cv.competitiveProgramming.totalProblems, 2500);
   const leetcodeStat = cpStats.find((s) => s.platform === "LeetCode");
   assert.equal(leetcodeStat?.problems, "500+");

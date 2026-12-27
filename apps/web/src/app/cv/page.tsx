@@ -169,7 +169,7 @@ export default function CvPage() {
                         {job.demoUrl && (
                           <a
                             href={job.demoUrl}
-                            className="text-[#0f5c6e] font-bold hover:underline"
+                            className="text-[#0f5c6e] font-bold hover:underline break-all sm:break-normal"
                           >
                             Live Demo: {job.demoUrl}
                           </a>
@@ -180,9 +180,9 @@ export default function CvPage() {
                         {job.liveUrl && (
                           <a
                             href={job.liveUrl}
-                            className="text-[#0f5c6e] font-semibold hover:underline"
+                            className="text-[#0f5c6e] font-semibold hover:underline break-all sm:break-normal"
                           >
-                            Portal: {job.liveUrl}
+                            Official Portal: {job.liveUrl}
                           </a>
                         )}
                       </div>
@@ -233,14 +233,17 @@ export default function CvPage() {
                         <>
                           <a
                             href={project.demo}
-                            className="font-bold text-[#0f5c6e] hover:underline"
+                            className="font-bold text-[#0f5c6e] hover:underline break-all sm:break-normal"
                           >
                             Live Demo: {project.demo}
                           </a>
                           <span className="text-[#d1d5db]">|</span>
                         </>
                       )}
-                      <a href={project.github} className="hover:underline">
+                      <a
+                        href={project.github}
+                        className="hover:underline break-all sm:break-normal"
+                      >
                         Source: {project.github.replace(/^https?:\/\//, "")}
                       </a>
                     </div>

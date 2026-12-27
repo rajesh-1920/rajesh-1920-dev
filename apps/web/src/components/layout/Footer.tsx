@@ -1,36 +1,19 @@
 import Link from "next/link";
 
 import { site } from "@/data/site";
-import {
-  CodeChefIcon,
-  CodeforcesIcon,
-  FacebookIcon,
-  GithubIcon,
-  LeetCodeIcon,
-  LinkedinIcon,
-} from "@/components/ui/Icons";
-
-const socialIcons: Record<
-  string,
-  { icon: React.ComponentType<{ className?: string }>; color: string }
-> = {
-  GitHub: { icon: GithubIcon, color: "" },
-  LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
-  Facebook: { icon: FacebookIcon, color: "text-blue-600 dark:text-blue-400" },
-  Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
-  LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
-  CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },
-};
+import { socialIconMeta } from "@/components/ui/Icons";
 
 const quickLinks = [
   { href: "/#home", label: "Home" },
   { href: "/#about", label: "About" },
   { href: "/#experience", label: "Experience" },
   { href: "/#cp", label: "CP & Contests" },
+  { href: "/contests", label: "Contest Archive" },
   { href: "/#skills", label: "Skills" },
   { href: "/#projects", label: "Projects" },
   { href: "/activities", label: "Activities" },
   { href: "/#cv", label: "Resume & Connect" },
+  { href: "/cv", label: "Printable CV" },
 ];
 
 export function Footer() {
@@ -71,7 +54,7 @@ export function Footer() {
             {/* Social Icons */}
             <div className="flex flex-wrap items-center gap-2 pt-2">
               {site.social.map((item) => {
-                const meta = socialIcons[item.label];
+                const meta = socialIconMeta[item.label];
                 const Icon = meta?.icon;
                 return (
                   <a

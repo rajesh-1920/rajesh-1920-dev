@@ -131,7 +131,7 @@ export const cv: CvProfile = {
       organization: "CSE Club, PSTU",
       period: "Feb 2026 – Present",
       description:
-        "Organize inter- and intra-university programming contests, problem setting, and logistics; mentored 100+ students in DSA and C++.",
+        "Organize inter- and intra-university programming contests, problem setting, and logistics; mentor 100+ students in DSA and C++.",
     },
     {
       role: "Member",

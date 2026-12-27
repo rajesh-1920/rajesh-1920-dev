@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   projectCategoryLabels,
@@ -145,6 +145,8 @@ export default function Projects() {
   const [query, setQuery] = useState<string>("");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [repoStats, setRepoStats] = useState<Record<string, RepoMeta>>({});
+  const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -221,8 +223,10 @@ export default function Projects() {
   useEffect(() => {
     if (!selectedProject) return;
 
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const focusTimer = setTimeout(() => modalCloseBtnRef.current?.focus(), 20);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelectedProject(null);
@@ -230,8 +234,10 @@ export default function Projects() {
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
+      clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      previousFocusRef.current?.focus();
     };
   }, [selectedProject]);
 
@@ -278,7 +284,7 @@ export default function Projects() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div
             className="inline-flex w-fit max-w-full overflow-x-auto items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
-            role="tablist"
+            role="group"
             aria-label="Filter projects by category"
           >
             {filters.map((filter) => {
@@ -287,8 +293,7 @@ export default function Projects() {
                 <button
                   key={filter.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setActive(filter.id)}
                   className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                     isActive
@@ -548,6 +553,7 @@ export default function Projects() {
                   </div>
                 </div>
                 <button
+                  ref={modalCloseBtnRef}
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-ink-secondary hover:text-ink-primary hover:border-accent-primary/40 transition-colors"

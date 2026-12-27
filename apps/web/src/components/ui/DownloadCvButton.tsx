@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { basePath } from "@/data/site";
+import { downloadCvPdf } from "@/lib/download";
 import { DownloadIcon } from "@/components/ui/Icons";
 
 interface DownloadCvButtonProps {
@@ -11,15 +11,6 @@ interface DownloadCvButtonProps {
   iconClassName?: string;
   ariaLabel?: string;
   onAfterClick?: () => void;
-}
-
-function triggerDownload(url: string, filename: string) {
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
 }
 
 export function DownloadCvButton({
@@ -36,28 +27,7 @@ export function DownloadCvButton({
     setBuilding(true);
 
     try {
-      // On GitHub Pages static exports, /api/cv is not hosted; download the freshly built static PDF.
-      if (basePath !== "") {
-        triggerDownload(`${basePath}/rajesh-biswas-cv.pdf`, "rajesh-biswas-cv.pdf");
-        onAfterClick?.();
-        return;
-      }
-
-      // Build the latest CV PDF on demand from src/data/*.ts via /api/cv.
-      const res = await fetch("/api/cv", { cache: "no-store" });
-      if (!res.ok) {
-        triggerDownload("/rajesh-biswas-cv.pdf", "rajesh-biswas-cv.pdf");
-        onAfterClick?.();
-        return;
-      }
-
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      triggerDownload(blobUrl, "rajesh-biswas-cv.pdf");
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 5_000);
-      onAfterClick?.();
-    } catch {
-      triggerDownload(`${basePath}/rajesh-biswas-cv.pdf`, "rajesh-biswas-cv.pdf");
+      await downloadCvPdf("rajesh-biswas-cv.pdf");
       onAfterClick?.();
     } finally {
       setBuilding(false);
