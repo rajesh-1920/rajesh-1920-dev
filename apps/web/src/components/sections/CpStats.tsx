@@ -269,10 +269,18 @@ function OnlineJudgesGrid({
               </div>
 
               <div className="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-xs text-ink-tertiary">
-                <span>
-                  <strong className="font-mono text-ink-primary">{stat.problems}</strong>{" "}
-                  solved
-                </span>
+                {stat.problems ? (
+                  <span>
+                    <strong className="font-mono text-ink-primary">
+                      {stat.problems}
+                    </strong>{" "}
+                    solved
+                  </span>
+                ) : (
+                  <span className="font-medium text-ink-secondary">
+                    {stat.footerLabel ?? "Active Profile"}
+                  </span>
+                )}
                 <span className="font-mono">{stat.contests}</span>
               </div>
             </article>

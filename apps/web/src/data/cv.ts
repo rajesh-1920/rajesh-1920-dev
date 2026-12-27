@@ -67,10 +67,9 @@ export const cv: CvProfile = {
   competitiveProgramming: {
     codeforces:
       "Specialist (peak 1416): 1,500+ problems solved across 100+ rated contests (handle: rajesh_1920)",
-    codechef:
-      "3★ (peak rating 1615): 280+ problems in rated division contests (handle: rajesh_1920)",
+    codechef: "3★ (peak rating 1615) in rated division contests (handle: rajesh_1920)",
     leetcode:
-      "500+ problems solved, including 56 Hard algorithmic challenges (handle: rajesh_1920)",
+      "500+ problems solved across dynamic programming, graphs, and trees (handle: rajesh_1920)",
     onsiteContests: 19,
     totalProblems: 2500,
     awards: [
@@ -160,21 +159,20 @@ export function getCompactCpLines(): Array<{ label: string; text: string }> {
   const cf = cpStats.find((s) => s.platform === "Codeforces");
   const lc = cpStats.find((s) => s.platform === "LeetCode");
   const cc = cpStats.find((s) => s.platform === "CodeChef");
-  const ca = cpStats.find((s) => s.platform === "CSES & AtCoder");
   const totalSolved = `${cv.competitiveProgramming.totalProblems.toLocaleString("en-US")}+`;
 
   return [
     {
       label: "Online Judges (rajesh_1920)",
-      text: `Codeforces ${cf?.badge ?? "Specialist"} (${cf?.rating ?? "1416"}, ${cf?.problems ?? "1,500+"}), LeetCode (${lc?.problems ?? "500+"}, 56 Hard), CodeChef ${cc?.badge ?? "3★"} (${cc?.rating ?? "1615"}, ${cc?.problems ?? "280+"}), CSES & AtCoder (${ca?.problems ?? "418+"}) — ${totalSolved} total solved.`,
+      text: `${totalSolved} total solved — Codeforces ${cf?.badge ?? "Specialist"} (${cf?.rating ?? "1416"}, ${cf?.problems ?? "1,500+"}), LeetCode (${lc?.problems ?? "500+"}), CodeChef ${cc?.badge ?? "3★"} (${cc?.rating ?? "1615"}), CSES & AtCoder.`,
     },
     {
       label: "ICPC & National IUPCs",
-      text: "3× ICPC Asia Dhaka Regionalist (114th Place 2026, 141st 2025, 243rd 2024); IUPCs: KRIUPC (40th), BUET (44th), NDUB (51st), SUST (59th), AUST (60th), NSU (65th), DUET, CUET, KUET.",
+      text: "3× ICPC Asia Dhaka Regionalist (114th in 2026, 141st in 2025, 243rd in 2024); IUPCs: KRIUPC (40th), BUET (44th), NDUB (51st), SUST (59th), AUST (60th), NSU (65th), DUET, CUET, KUET.",
     },
     {
       label: "Individual & Camps",
-      text: "1st Runner-up at PSTU Intra-University Contest (2025); Rising Junior Award (2023); BUBT BAPS National Programming Camp (2025).",
+      text: "1st Runner-up at PSTU Intra-University Contest (2025); Rising Junior Award (2023); BAPS National Camp at BUBT (2025).",
     },
   ];
 }

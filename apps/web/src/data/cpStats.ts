@@ -2,7 +2,8 @@ export interface CpStat {
   platform: string;
   rating: string;
   contests: string;
-  problems: string;
+  problems?: string;
+  footerLabel?: string;
   badge: string;
   handle: string;
   link?: string;
@@ -25,28 +26,28 @@ export const cpStats: CpStat[] = [
     rating: "Top 50%",
     contests: "Regular",
     problems: "500+",
-    badge: "56 Hard Solved",
+    badge: "DSA & Algorithms",
     handle: "rajesh_1920",
     link: "https://leetcode.com/u/rajesh_1920/",
-    highlight: "56 Hard DP, Graphs, and Tree challenges",
+    highlight: "500+ problems across DP, Graphs, and Trees",
   },
   {
     platform: "CodeChef",
     rating: "1615",
     contests: "Rated Divs",
-    problems: "280+",
-    badge: "3★ Star",
+    footerLabel: "Division Rounds",
+    badge: "3★",
     handle: "rajesh_1920",
     link: "https://www.codechef.com/users/rajesh_1920",
     highlight: "Peak rating 1615 in division contests",
   },
   {
     platform: "CSES & AtCoder",
-    rating: "1650 / 98",
+    rating: "1650",
     contests: "28 Contests",
-    problems: "418+",
-    badge: "CSES Core & AtCoder",
+    footerLabel: "Problemset & Rounds",
+    badge: "AtCoder & CSES",
     handle: "rajesh_1920",
-    highlight: "98 CSES problems + 320 AtCoder problems",
+    highlight: "Core algorithmic sets on CSES and rated AtCoder contests",
   },
 ];
