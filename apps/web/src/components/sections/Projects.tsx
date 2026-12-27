@@ -56,7 +56,6 @@ const projectVisualMeta: Record<
     headerBg: string;
     accentLine: string;
     codeTag: string;
-    previewLines: string[];
     icon: React.ComponentType<{ className?: string }>;
     iconColor: string;
   }
@@ -66,7 +65,6 @@ const projectVisualMeta: Record<
       "bg-gradient-to-br from-amber-50 via-orange-50/60 to-white dark:from-amber-950/35 dark:via-slate-900 dark:to-bg-secondary",
     accentLine: "from-amber-500/70 via-orange-400/50 to-transparent",
     codeTag: "flutter · mobile utility",
-    previewLines: ["CF · LC · CC · AC", "alerts -> local push · 100+ peers"],
     icon: TrophyIcon,
     iconColor: "text-amber-600 dark:text-amber-400",
   },
@@ -75,7 +73,6 @@ const projectVisualMeta: Record<
       "bg-gradient-to-br from-cyan-50 via-sky-50/60 to-white dark:from-cyan-950/35 dark:via-slate-900 dark:to-bg-secondary",
     accentLine: "from-cyan-500/70 via-sky-400/50 to-transparent",
     codeTag: "x86-64 · bare-metal kernel",
-    previewLines: ["limine -> long mode (64-bit)", "serial · framebuffer · ps/2 shell"],
     icon: CpuIcon,
     iconColor: "text-cyan-600 dark:text-cyan-400",
   },
@@ -84,7 +81,6 @@ const projectVisualMeta: Record<
       "bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white dark:from-emerald-950/35 dark:via-slate-900 dark:to-bg-secondary",
     accentLine: "from-emerald-500/70 via-teal-400/50 to-transparent",
     codeTag: "node · rbac platform",
-    previewLines: ["roles: user | officer | admin", "docker compose · github actions ci"],
     icon: TerminalIcon,
     iconColor: "text-emerald-600 dark:text-emerald-400",
   },
@@ -93,7 +89,6 @@ const projectVisualMeta: Record<
       "bg-gradient-to-br from-violet-50 via-sky-50/60 to-white dark:from-violet-950/35 dark:via-slate-900 dark:to-bg-secondary",
     accentLine: "from-violet-500/70 via-cyan-400/50 to-transparent",
     codeTag: "c++ · pathfinding engine",
-    previewLines: ["graph solver: BFS / DFS", "2D collision · dynamic traversal"],
     icon: CpuIcon,
     iconColor: "text-violet-600 dark:text-violet-400",
   },
@@ -327,162 +322,111 @@ export default function Projects() {
 
               return (
                 <Reveal key={project.id} delay={idx * 70} className="h-full">
-                  <article className="card-glass group relative h-full overflow-hidden flex flex-col hover:-translate-y-1 hover:border-accent-primary/40">
-                    {/* Top Architectural Preview Banner */}
+                  <article className="card-glass group relative h-full overflow-hidden p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-accent-primary/40">
+                    {/* Subtle Top Accent Line */}
                     <div
-                      className={`relative px-6 pt-5 pb-4 border-b border-border-subtle ${visual.headerBg}`}
-                    >
-                      <div
-                        className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${visual.accentLine}`}
-                      />
+                      className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${visual.accentLine}`}
+                    />
 
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
-                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-bg-secondary/90 shadow-sm">
+                    <div>
+                      {/* Top Header Row: Icon + Category + Metrics */}
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-bg-tertiary/70">
                             <VisualIcon className={`h-4 w-4 ${visual.iconColor}`} />
                           </span>
-                          <span className="font-mono text-[11px] font-medium text-ink-tertiary">
-                            {visual.codeTag}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-ink-muted">
-                            {indexLabel}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Subtle Blueprint Lines */}
-                      <div className="mt-4 rounded-xl border border-border-subtle bg-bg-secondary/75 dark:bg-slate-950/50 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-ink-secondary backdrop-blur-sm">
-                        <div className="flex items-center gap-1.5 text-ink-tertiary">
-                          <span className="text-accent-primary select-none">&gt;</span>
-                          <span className="truncate text-ink-primary font-medium">
-                            {visual.previewLines[0]}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-ink-tertiary mt-0.5">
-                          <span className="opacity-50 select-none">·</span>
-                          <span className="truncate">{visual.previewLines[1]}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Card Body */}
-                    <div className="flex-1 p-6 flex flex-col justify-between">
-                      <div>
-                        {/* Category + Live GitHub Stats */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${categoryBadge[project.category]}`}
                           >
                             {projectCategoryLabels[project.category]}
                           </span>
-
-                          <div className="flex items-center gap-3 text-[11px] font-mono text-ink-tertiary">
-                            {meta && (
-                              <>
-                                <span
-                                  className="inline-flex items-center gap-1"
-                                  title="GitHub Stars"
-                                >
-                                  <StarIcon className="h-3.5 w-3.5 text-accent-amber" />
-                                  {meta.stars}
-                                </span>
-                                <span
-                                  className="inline-flex items-center gap-1"
-                                  title="GitHub Forks"
-                                >
-                                  <GitForkIcon className="h-3.5 w-3.5" />
-                                  {meta.forks}
-                                </span>
-                              </>
-                            )}
-                            {project.featured && (
-                              <span className="inline-flex items-center gap-1 font-sans font-semibold text-amber-600 dark:text-amber-400">
-                                <SparklesIcon className="h-3 w-3" />
-                                Featured
-                              </span>
-                            )}
-                          </div>
                         </div>
 
-                        {/* Title */}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="text-left font-display text-lg sm:text-xl font-bold text-ink-primary leading-snug group-hover:text-accent-primary hover:underline underline-offset-4 decoration-accent-primary/40 transition-colors"
-                        >
-                          {project.title}
-                        </button>
-
-                        {/* Description */}
-                        <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed line-clamp-3">
-                          {project.description}
-                        </p>
-
-                        {/* Compact Key Highlights */}
-                        <ul className="mt-4 space-y-1.5">
-                          {project.highlights.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-2 text-xs text-ink-secondary leading-relaxed"
-                            >
-                              <CheckIcon className="h-3.5 w-3.5 text-accent-primary shrink-0 mt-0.5" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <div className="flex items-center gap-3 text-[11px] font-mono text-ink-tertiary shrink-0">
+                          {meta && (
+                            <>
+                              <span
+                                className="inline-flex items-center gap-1"
+                                title="GitHub Stars"
+                              >
+                                <StarIcon className="h-3.5 w-3.5 text-accent-amber" />
+                                {meta.stars}
+                              </span>
+                              <span
+                                className="inline-flex items-center gap-1"
+                                title="GitHub Forks"
+                              >
+                                <GitForkIcon className="h-3.5 w-3.5" />
+                                {meta.forks}
+                              </span>
+                            </>
+                          )}
+                          <span className="font-bold text-ink-muted">{indexLabel}</span>
+                        </div>
                       </div>
 
-                      {/* Footer: Tech Stack + Actions */}
-                      <div className="mt-6 pt-4 border-t border-border-subtle space-y-4">
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.tech.map((t) => (
-                            <span
-                              key={t}
-                              className="rounded-md border border-border-subtle bg-bg-tertiary/70 px-2 py-0.5 text-[11px] font-mono text-ink-tertiary"
-                            >
-                              {t}
-                            </span>
-                          ))}
+                      {/* Title */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="text-left font-display text-lg sm:text-xl font-bold text-ink-primary leading-snug group-hover:text-accent-primary hover:underline underline-offset-4 decoration-accent-primary/40 transition-colors"
+                      >
+                        {project.title}
+                      </button>
+
+                      {/* Description */}
+                      <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    {/* Footer: Tech Stack + Actions */}
+                    <div className="mt-6 pt-4 border-t border-border-subtle space-y-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-md border border-border-subtle bg-bg-tertiary/70 px-2 py-0.5 text-[11px] font-mono text-ink-tertiary"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-outline !px-3.5 !py-1.5 text-xs"
+                            aria-label={`View ${project.title} repository on GitHub`}
+                          >
+                            <GithubIcon className="h-3.5 w-3.5" />
+                            <span>Source</span>
+                          </a>
+
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProject(project)}
+                            className="btn btn-ghost !px-3 !py-1.5 text-xs"
+                          >
+                            Details &rarr;
+                          </button>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <a
-                              href={project.github}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="btn btn-outline !px-3.5 !py-1.5 text-xs"
-                              aria-label={`View ${project.title} repository on GitHub`}
-                            >
-                              <GithubIcon className="h-3.5 w-3.5" />
-                              <span>Source</span>
-                            </a>
-
-                            <button
-                              type="button"
-                              onClick={() => setSelectedProject(project)}
-                              className="btn btn-ghost !px-3 !py-1.5 text-xs"
-                            >
-                              Case Study &rarr;
-                            </button>
-                          </div>
-
-                          {project.demo && (
-                            <a
-                              href={project.demo}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="btn btn-primary !px-3.5 !py-1.5 text-xs"
-                              aria-label={`Open live demo for ${project.title}`}
-                            >
-                              <span>Live Demo</span>
-                              <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                            </a>
-                          )}
-                        </div>
+                        {project.demo && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-primary !px-3.5 !py-1.5 text-xs"
+                            aria-label={`Open live demo for ${project.title}`}
+                          >
+                            <span>Live Demo</span>
+                            <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </article>
