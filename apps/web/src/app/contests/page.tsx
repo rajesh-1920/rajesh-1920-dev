@@ -7,13 +7,13 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Competitive Programming & Contests",
-  description: `Online judge profiles and onsite programming contest achievements of ${site.name} — Codeforces, LeetCode, CodeChef, ICPC Asia Dhaka Regionals, national IUPCs, and solo honors.`,
-  alternates: { canonical: "/" },
+  description: `Online judge profiles and complete onsite programming contest records of ${site.name} — Codeforces, LeetCode, CodeChef, ICPC Asia Dhaka Regionals, national IUPCs, and solo honors.`,
+  alternates: { canonical: "/contests" },
   openGraph: {
     title: `Competitive Programming & Contests | ${site.name}`,
     description:
-      "Online judge stats (2,000+ problems solved) combined with ICPC Asia Dhaka Regionals, national IUPCs, and solo programming contest achievements.",
-    url: `${site.url}/#cp`,
+      "Complete ICPC Asia Dhaka Regional, national IUPC, and solo programming contest records alongside online judge stats.",
+    url: `${site.url}/contests`,
   },
 };
 

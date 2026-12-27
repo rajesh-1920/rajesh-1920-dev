@@ -102,11 +102,22 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       },
       {
         id: "nav-cp",
-        label: "Competitive Programming & Contests",
+        label: "Competitive Programming Overview",
         group: "Navigation",
         hint: "#cp",
         icon: TrophyIcon,
         action: () => go("#cp"),
+      },
+      {
+        id: "nav-contests",
+        label: "All Onsite Contests & Details",
+        group: "Navigation",
+        hint: "/contests",
+        icon: TrophyIcon,
+        action: () => {
+          onClose();
+          router.push("/contests");
+        },
       },
       {
         id: "nav-skills",

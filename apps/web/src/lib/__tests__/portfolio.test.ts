@@ -3,7 +3,12 @@ import test from "node:test";
 import { PDFDocument } from "pdf-lib";
 
 import { activityRecords, filterAndSortActivities } from "@/data/activities";
-import { contestRecords, filterAndSortContests } from "@/data/contests";
+import {
+  contestRecords,
+  filterAndSortContests,
+  groupContestsByCategory,
+  MAX_PREVIEW_PER_CATEGORY,
+} from "@/data/contests";
 import { cv } from "@/data/cv";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -94,6 +99,25 @@ test("contestRecords maintains unique IDs and requested Solo order", () => {
   });
   assert.equal(teamFiltered.length, 1);
   assert.equal(teamFiltered[0]?.rankNumber, 114);
+
+  const previewGroups = groupContestsByCategory(
+    contestRecords,
+    ["ICPC", "IUPC", "Solo"],
+    MAX_PREVIEW_PER_CATEGORY,
+  );
+  assert.equal(MAX_PREVIEW_PER_CATEGORY, 3);
+  for (const group of previewGroups) {
+    assert.ok(group.items.length <= 3);
+  }
+  const iupcPreview = previewGroups.find((g) => g.key === "IUPC");
+  assert.equal(iupcPreview?.items.length, 3);
+  assert.equal(iupcPreview?.hasMore, true);
+
+  const fullGroups = groupContestsByCategory(contestRecords);
+  assert.equal(
+    fullGroups.reduce((sum, g) => sum + g.items.length, 0),
+    contestRecords.length,
+  );
 });
 
 test("activityRecords includes Cython course and filters accurately", () => {

@@ -242,6 +242,36 @@ export interface ContestFilterOptions {
   sortBy?: ContestSortOption;
 }
 
+export const MAX_PREVIEW_PER_CATEGORY = 3;
+
+export interface ContestCategoryGroup {
+  key: ContestCategory;
+  items: ContestRecord[];
+  hasMore: boolean;
+}
+
+/**
+ * Groups contest records by category in display order, optionally capping
+ * each group for homepage preview lists.
+ */
+export function groupContestsByCategory(
+  records: readonly ContestRecord[],
+  order: readonly ContestCategory[] = ["ICPC", "IUPC", "Solo"],
+  limitPerGroup?: number,
+): ContestCategoryGroup[] {
+  return order
+    .map((cat) => {
+      const all = records.filter((item) => item.category === cat);
+      const items = typeof limitPerGroup === "number" ? all.slice(0, limitPerGroup) : all;
+      return {
+        key: cat,
+        items,
+        hasMore: items.length < all.length,
+      };
+    })
+    .filter((group) => group.items.length > 0);
+}
+
 /**
  * Filters and sorts contest records consistently for the UI and unit tests.
  */
