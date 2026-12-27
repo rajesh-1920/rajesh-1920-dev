@@ -13,13 +13,15 @@ import {
   ArrowUpRightIcon,
   CheckIcon,
   CloseIcon,
+  CodeIcon,
   CpuIcon,
+  FileTextIcon,
   GitForkIcon,
   GithubIcon,
+  GlobeIcon,
   SearchIcon,
   SparklesIcon,
   StarIcon,
-  TerminalIcon,
   TrophyIcon,
 } from "@/components/ui/Icons";
 
@@ -37,9 +39,9 @@ const CACHE_TTL_MS = 10 * 60 * 1000;
 
 const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "systems", label: "Systems" },
   { id: "web", label: "Web" },
   { id: "mobile", label: "Mobile" },
+  { id: "systems", label: "Systems" },
 ];
 
 const categoryBadge: Record<ProjectCategory, string> = {
@@ -60,6 +62,14 @@ const projectVisualMeta: Record<
     iconColor: string;
   }
 > = {
+  paperhub: {
+    headerBg:
+      "bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white dark:from-emerald-950/35 dark:via-slate-900 dark:to-bg-secondary",
+    accentLine: "from-emerald-500/70 via-teal-400/50 to-transparent",
+    codeTag: "node · rbac platform",
+    icon: FileTextIcon,
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+  },
   contestmate: {
     headerBg:
       "bg-gradient-to-br from-amber-50 via-orange-50/60 to-white dark:from-amber-950/35 dark:via-slate-900 dark:to-bg-secondary",
@@ -67,6 +77,14 @@ const projectVisualMeta: Record<
     codeTag: "flutter · mobile utility",
     icon: TrophyIcon,
     iconColor: "text-amber-600 dark:text-amber-400",
+  },
+  "maze-run": {
+    headerBg:
+      "bg-gradient-to-br from-violet-50 via-sky-50/60 to-white dark:from-violet-950/35 dark:via-slate-900 dark:to-bg-secondary",
+    accentLine: "from-violet-500/70 via-cyan-400/50 to-transparent",
+    codeTag: "c++ · pathfinding engine",
+    icon: CodeIcon,
+    iconColor: "text-violet-600 dark:text-violet-400",
   },
   novaos: {
     headerBg:
@@ -76,27 +94,26 @@ const projectVisualMeta: Record<
     icon: CpuIcon,
     iconColor: "text-cyan-600 dark:text-cyan-400",
   },
-  paperhub: {
-    headerBg:
-      "bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white dark:from-emerald-950/35 dark:via-slate-900 dark:to-bg-secondary",
-    accentLine: "from-emerald-500/70 via-teal-400/50 to-transparent",
-    codeTag: "node · rbac platform",
-    icon: TerminalIcon,
-    iconColor: "text-emerald-600 dark:text-emerald-400",
-  },
-  "maze-run": {
-    headerBg:
-      "bg-gradient-to-br from-violet-50 via-sky-50/60 to-white dark:from-violet-950/35 dark:via-slate-900 dark:to-bg-secondary",
-    accentLine: "from-violet-500/70 via-cyan-400/50 to-transparent",
-    codeTag: "c++ · pathfinding engine",
-    icon: CpuIcon,
-    iconColor: "text-violet-600 dark:text-violet-400",
-  },
 };
+
+/** Split `"Name — Subtitle"` into structured pieces without dropping fallback titles. */
+function splitProjectTitle(title: string): { name: string; subtitle: string | null } {
+  const sep = " \u2014 ";
+  const idx = title.indexOf(sep);
+  if (idx === -1) return { name: title, subtitle: null };
+  return {
+    name: title.slice(0, idx),
+    subtitle: title.slice(idx + sep.length),
+  };
+}
 
 function getRepoName(githubUrl: string): string {
   const parts = githubUrl.replace(/\/$/, "").split("/");
   return (parts[parts.length - 1] ?? "").toLowerCase();
+}
+
+function formatHost(url: string): string {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
 function formatUpdated(isoDate: string): string {
@@ -108,6 +125,19 @@ function formatUpdated(isoDate: string): string {
   } catch {
     return "";
   }
+}
+
+/** Compact live deployment indicator badge. */
+function LiveBadge() {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/25">
+      <span
+        className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"
+        aria-hidden="true"
+      />
+      <span>Live</span>
+    </span>
+  );
 }
 
 export default function Projects() {
@@ -214,7 +244,8 @@ export default function Projects() {
         p.title.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
         p.tech.some((t) => t.toLowerCase().includes(q)) ||
-        p.highlights.some((h) => h.toLowerCase().includes(q))
+        p.highlights.some((h) => h.toLowerCase().includes(q)) ||
+        (p.demo ? p.demo.toLowerCase().includes(q) || "live demo".includes(q) : false)
       );
     });
   }, [active, query]);
@@ -228,6 +259,8 @@ export default function Projects() {
   const selectedVisual = selectedProject
     ? projectVisualMeta[selectedProject.id]
     : undefined;
+
+  const selectedTitle = selectedProject ? splitProjectTitle(selectedProject.title) : null;
 
   return (
     <section id="projects" className="section-padding section-band">
@@ -316,9 +349,10 @@ export default function Projects() {
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
             {visible.map((project, idx) => {
               const meta = repoStats[getRepoName(project.github)];
-              const visual = projectVisualMeta[project.id] ?? projectVisualMeta.novaos;
+              const visual = projectVisualMeta[project.id] ?? projectVisualMeta.paperhub;
               const VisualIcon = visual.icon;
               const indexLabel = String(idx + 1).padStart(2, "0");
+              const { name, subtitle } = splitProjectTitle(project.title);
 
               return (
                 <Reveal key={project.id} delay={idx * 70} className="h-full">
@@ -329,9 +363,9 @@ export default function Projects() {
                     />
 
                     <div>
-                      {/* Top Header Row: Icon + Category + Metrics */}
+                      {/* Top Header Row: Icon + Category + Live Status + Metrics */}
                       <div className="flex items-center justify-between gap-3 mb-4">
-                        <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
                           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-bg-tertiary/70">
                             <VisualIcon className={`h-4 w-4 ${visual.iconColor}`} />
                           </span>
@@ -340,6 +374,7 @@ export default function Projects() {
                           >
                             {projectCategoryLabels[project.category]}
                           </span>
+                          {project.demo && <LiveBadge />}
                         </div>
 
                         <div className="flex items-center gap-3 text-[11px] font-mono text-ink-tertiary shrink-0">
@@ -365,17 +400,24 @@ export default function Projects() {
                         </div>
                       </div>
 
-                      {/* Title */}
+                      {/* Title & Subtitle */}
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="text-left font-display text-lg sm:text-xl font-bold text-ink-primary leading-snug group-hover:text-accent-primary hover:underline underline-offset-4 decoration-accent-primary/40 transition-colors"
+                        className="group/title block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/50 rounded-md"
                       >
-                        {project.title}
+                        <h3 className="font-display text-xl font-bold text-ink-primary leading-snug group-hover:text-accent-primary group-hover/title:underline underline-offset-4 decoration-accent-primary/40 transition-colors">
+                          {name}
+                        </h3>
+                        {subtitle && (
+                          <p className="mt-0.5 text-xs font-medium text-ink-tertiary">
+                            {subtitle}
+                          </p>
+                        )}
                       </button>
 
                       {/* Description */}
-                      <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+                      <p className="mt-3 text-sm text-ink-secondary leading-relaxed">
                         {project.description}
                       </p>
                     </div>
@@ -393,40 +435,38 @@ export default function Projects() {
                         ))}
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn-outline !px-3.5 !py-1.5 text-xs"
-                            aria-label={`View ${project.title} repository on GitHub`}
-                          >
-                            <GithubIcon className="h-3.5 w-3.5" />
-                            <span>Source</span>
-                          </a>
-
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProject(project)}
-                            className="btn btn-ghost !px-3 !py-1.5 text-xs"
-                          >
-                            Details &rarr;
-                          </button>
-                        </div>
-
+                      <div className="flex flex-wrap items-center gap-2">
                         {project.demo && (
                           <a
                             href={project.demo}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-primary !px-3.5 !py-1.5 text-xs"
-                            aria-label={`Open live demo for ${project.title}`}
+                            aria-label={`Open live demo for ${name}`}
                           >
                             <span>Live Demo</span>
                             <ArrowUpRightIcon className="h-3.5 w-3.5" />
                           </a>
                         )}
+
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-outline !px-3.5 !py-1.5 text-xs"
+                          aria-label={`View ${name} repository on GitHub`}
+                        >
+                          <GithubIcon className="h-3.5 w-3.5" />
+                          <span>Source</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="btn btn-ghost !px-3 !py-1.5 text-xs ml-auto"
+                        >
+                          Details &rarr;
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -486,18 +526,26 @@ export default function Projects() {
                     >
                       {projectCategoryLabels[selectedProject.category]}
                     </span>
+                    {selectedProject.demo && <LiveBadge />}
                     {selectedVisual && (
                       <span className="font-mono text-[11px] text-ink-tertiary">
                         {selectedVisual.codeTag}
                       </span>
                     )}
                   </div>
-                  <h3
-                    id="project-modal-title"
-                    className="font-display text-xl sm:text-2xl font-bold text-ink-primary leading-snug"
-                  >
-                    {selectedProject.title}
-                  </h3>
+                  <div>
+                    <h3
+                      id="project-modal-title"
+                      className="font-display text-xl sm:text-2xl font-bold text-ink-primary leading-snug"
+                    >
+                      {selectedTitle?.name ?? selectedProject.title}
+                    </h3>
+                    {selectedTitle?.subtitle && (
+                      <p className="mt-0.5 text-sm font-medium text-ink-secondary">
+                        {selectedTitle.subtitle}
+                      </p>
+                    )}
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -512,25 +560,41 @@ export default function Projects() {
 
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
-              {selectedMeta && (
+              {(selectedMeta || selectedProject.demo) && (
                 <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border-subtle bg-bg-tertiary/60 px-4 py-2.5 text-xs font-mono text-ink-secondary">
-                  <span className="inline-flex items-center gap-1.5">
-                    <StarIcon className="h-3.5 w-3.5 text-accent-amber" />
-                    {selectedMeta.stars} stars
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <GitForkIcon className="h-3.5 w-3.5 text-accent-secondary" />
-                    {selectedMeta.forks} forks
-                  </span>
-                  {selectedMeta.language && (
-                    <span className="text-accent-primary font-semibold">
-                      {selectedMeta.language}
-                    </span>
+                  {selectedProject.demo && (
+                    <a
+                      href={selectedProject.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
+                    >
+                      <GlobeIcon className="h-3.5 w-3.5" />
+                      <span>{formatHost(selectedProject.demo)}</span>
+                      <ArrowUpRightIcon className="h-3 w-3" />
+                    </a>
                   )}
-                  {selectedMeta.pushedAt && (
-                    <span className="text-ink-tertiary sm:ml-auto">
-                      Updated {formatUpdated(selectedMeta.pushedAt)}
-                    </span>
+                  {selectedMeta && (
+                    <>
+                      <span className="inline-flex items-center gap-1.5">
+                        <StarIcon className="h-3.5 w-3.5 text-accent-amber" />
+                        {selectedMeta.stars} stars
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <GitForkIcon className="h-3.5 w-3.5 text-accent-secondary" />
+                        {selectedMeta.forks} forks
+                      </span>
+                      {selectedMeta.language && (
+                        <span className="text-accent-primary font-semibold">
+                          {selectedMeta.language}
+                        </span>
+                      )}
+                      {selectedMeta.pushedAt && (
+                        <span className="text-ink-tertiary sm:ml-auto">
+                          Updated {formatUpdated(selectedMeta.pushedAt)}
+                        </span>
+                      )}
+                    </>
                   )}
                 </div>
               )}

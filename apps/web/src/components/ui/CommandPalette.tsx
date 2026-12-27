@@ -203,14 +203,30 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           onClose();
         },
       },
-      ...projects.map((p) => ({
-        id: `project-${p.id}`,
-        label: p.title,
-        group: "Projects",
-        hint: "GitHub",
-        icon: GithubIcon,
-        action: () => openExternal(p.github),
-      })),
+      ...projects.flatMap((p) => {
+        const entries: CommandItem[] = [
+          {
+            id: `project-${p.id}`,
+            label: p.title,
+            group: "Projects",
+            hint: "GitHub",
+            icon: GithubIcon,
+            action: () => openExternal(p.github),
+          },
+        ];
+        if (p.demo) {
+          const demoUrl = p.demo;
+          entries.push({
+            id: `project-demo-${p.id}`,
+            label: `${p.title.split(" — ")[0]} — Live Demo`,
+            group: "Projects",
+            hint: "Live Demo",
+            icon: ArrowUpRightIcon,
+            action: () => openExternal(demoUrl),
+          });
+        }
+        return entries;
+      }),
       ...site.social.map((s) => ({
         id: `social-${s.label}`,
         label: `Open ${s.label}`,

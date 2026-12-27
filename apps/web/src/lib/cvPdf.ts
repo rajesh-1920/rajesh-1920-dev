@@ -359,16 +359,22 @@ export async function generateCvPdf(): Promise<Uint8Array> {
       COLOR_MUTED,
     );
     y -= 11.5;
-    drawTextLine(
-      `${project.github.replace(/^https?:\/\//, "")}  |  MIT licensed`,
-      MARGIN_X,
-      y,
-      fontRegular,
+    drawLinkRow(
+      [
+        { label: project.github.replace(/^https?:\/\//, ""), url: project.github },
+        ...(project.demo
+          ? [
+              {
+                label: `Live Demo: ${project.demo.replace(/^https?:\/\//, "")}`,
+                url: project.demo,
+              },
+            ]
+          : []),
+        { label: "MIT licensed" },
+      ],
       8.1,
-      COLOR_MUTED,
-      project.github,
+      11.5,
     );
-    y -= 11.5;
     drawParagraph(project.description, 8.75, 11.7, COLOR_BODY, 0);
     y -= 5;
   }

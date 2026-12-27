@@ -131,7 +131,11 @@ test("site, cv, skills, and projects stay synchronized", () => {
   assert.ok(cv.certifications.some((c) => c.includes("bongoDev")));
   assert.ok(cv.certifications.some((c) => c.includes("BAPS")));
   assert.ok(skillCategories.length >= 5);
-  assert.ok(projects.length >= 4);
+  assert.deepEqual(
+    projects.map((p) => p.id),
+    ["paperhub", "contestmate", "maze-run", "novaos"],
+  );
+  assert.equal(projects[0]?.demo, "https://paperhub-teal.vercel.app");
 });
 
 test("generateCvPdf produces a valid 2-page A4 PDF", async () => {

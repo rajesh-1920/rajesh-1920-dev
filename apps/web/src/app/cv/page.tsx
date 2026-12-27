@@ -249,12 +249,22 @@ export default function CvPage() {
                   {projects.map((project) => (
                     <div key={project.id} className="break-inside-avoid">
                       <div className="flex flex-wrap justify-between items-baseline gap-2">
-                        <a
-                          href={project.github}
-                          className="font-extrabold text-[9.5pt] text-[#0f5c6e] hover:underline"
-                        >
-                          {project.title}
-                        </a>
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <a
+                            href={project.github}
+                            className="font-extrabold text-[9.5pt] text-[#0f5c6e] hover:underline"
+                          >
+                            {project.title}
+                          </a>
+                          {project.demo && (
+                            <a
+                              href={project.demo}
+                              className="text-[8.3pt] font-semibold text-[#059669] hover:underline"
+                            >
+                              &bull; Live Demo
+                            </a>
+                          )}
+                        </div>
                         <span className="text-[8.3pt] text-[#4b5563] italic">
                           {project.tech.join(", ")}
                         </span>

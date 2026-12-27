@@ -20,6 +20,22 @@ export const projectCategoryLabels: Record<ProjectCategory, string> = {
 
 export const projects: Project[] = [
   {
+    id: "paperhub",
+    title: "PaperHub — Document-Management Platform",
+    description:
+      "Built 3-role RBAC (user, officer, admin) document processing platform with verification workflows and payment tracking on Node/Express and MongoDB. Shipped responsive framework-free Tailwind + vanilla-JS frontend; containerized with Docker Compose and automated GitHub Actions CI.",
+    category: "web",
+    tech: ["Node.js", "Express", "MongoDB", "Tailwind CSS", "Docker"],
+    github: "https://github.com/rajesh-1920/paperhub",
+    demo: "https://paperhub-teal.vercel.app",
+    featured: true,
+    highlights: [
+      "3-role RBAC (user, officer, admin) with audit trail",
+      "Verification workflows & payment tracking pipelines",
+      "Containerized with Docker Compose & GitHub Actions CI",
+    ],
+  },
+  {
     id: "contestmate",
     title: "ContestMate — CP Contest Reminder App",
     description:
@@ -35,6 +51,21 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "maze-run",
+    title: "Maze Run — 2D Algorithmic Maze Game",
+    description:
+      "Developed a 2D interactive maze game in modern C++ driven by a custom game loop and responsive keyboard controls. Implemented BFS and DFS graph pathfinding algorithms alongside 2D collision detection and dynamic obstacle traversal.",
+    category: "systems",
+    tech: ["C++", "Graph Algorithms", "BFS/DFS", "Game Logic"],
+    github: "https://github.com/rajesh-1920/Maze-Run-Game",
+    featured: true,
+    highlights: [
+      "BFS and DFS graph-based algorithmic pathfinding",
+      "Custom 2D collision detection & obstacle traversal",
+      "Engineered in modern C++ with game loop architecture",
+    ],
+  },
+  {
     id: "novaos",
     title: "NovaOS — Hobby x86-64 Operating System Kernel",
     description:
@@ -47,36 +78,6 @@ export const projects: Project[] = [
       "Boots 64-bit long mode via Limine bootloader",
       "Freestanding libc, PS/2 keyboard & serial drivers",
       "Interactive shell & automated hybrid BIOS/UEFI ISO build",
-    ],
-  },
-  {
-    id: "paperhub",
-    title: "PaperHub — Document-Management Platform",
-    description:
-      "Built 3-role RBAC (user, officer, admin) document processing platform with verification workflows and payment tracking on Node/Express and MongoDB. Shipped responsive framework-free Tailwind + vanilla-JS frontend; containerized with Docker Compose and automated GitHub Actions CI.",
-    category: "web",
-    tech: ["Node.js", "Express", "MongoDB", "Tailwind CSS", "Docker"],
-    github: "https://github.com/rajesh-1920/paperhub",
-    featured: true,
-    highlights: [
-      "3-role RBAC (user, officer, admin) with audit trail",
-      "Verification workflows & payment tracking pipelines",
-      "Containerized with Docker Compose & GitHub Actions CI",
-    ],
-  },
-  {
-    id: "maze-run",
-    title: "Maze Run — 2D Algorithmic Maze Game",
-    description:
-      "Developed a 2D maze game in C++ implementing BFS/DFS graph pathfinding, collision detection, and dynamic obstacle traversal algorithms with keyboard controls.",
-    category: "systems",
-    tech: ["C++", "Graph Algorithms", "BFS/DFS", "Game Logic"],
-    github: "https://github.com/rajesh-1920/Maze-Run-Game",
-    featured: false,
-    highlights: [
-      "BFS and DFS graph-based algorithmic pathfinding",
-      "Custom 2D collision detection & obstacle traversal",
-      "Engineered in modern C++ with game loop architecture",
     ],
   },
 ];
