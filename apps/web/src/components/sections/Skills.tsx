@@ -137,14 +137,10 @@ export default function Skills() {
             <span>Technical Stack</span>
           </p>
           <h2 className="section-title mt-2">Skills &amp; Technologies</h2>
-          <p className="mt-4 text-sm sm:text-base text-ink-secondary leading-relaxed">
-            A structured toolkit spanning competitive programming, bare-metal x86-64
-            systems, and production web &amp; mobile engineering.
-          </p>
         </div>
 
         {/* Single-Row Control Bar */}
-        <div className="mt-10 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             className="flex flex-wrap items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1 w-fit max-w-full"
             role="tablist"

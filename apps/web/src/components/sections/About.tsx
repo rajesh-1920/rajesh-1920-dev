@@ -70,13 +70,9 @@ export default function About() {
             <span>Background &amp; Philosophy</span>
           </p>
           <h2 className="section-title mt-2">About Me</h2>
-          <p className="section-subtitle">
-            Bridging theoretical computer science and algorithmic discipline with
-            production-grade software engineering.
-          </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Narrative & Key Facts */}
           <Reveal className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <div className="card-glass p-6 sm:p-8 space-y-5">

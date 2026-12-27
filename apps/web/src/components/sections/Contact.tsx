@@ -145,13 +145,9 @@ export default function Contact() {
             <span>Direct Communication</span>
           </p>
           <h2 className="section-title mt-2">Get in Touch</h2>
-          <p className="section-subtitle">
-            Open to software engineering roles, technical internships, and collaborative
-            projects. Let&apos;s build something great.
-          </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Column: Direct Info & Quick Copy */}
           <div className="lg:col-span-5">
             <div className="card-glass h-full p-6 sm:p-8 flex flex-col justify-between gap-6">

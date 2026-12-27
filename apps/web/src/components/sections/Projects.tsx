@@ -244,14 +244,10 @@ export default function Projects() {
             <span>Selected Engineering Work</span>
           </p>
           <h2 className="section-title mt-2">Featured Projects</h2>
-          <p className="mt-4 text-sm sm:text-base text-ink-secondary leading-relaxed">
-            Systems programming, full-stack web platforms, and cross-platform mobile
-            utilities — each backed by open source code on GitHub.
-          </p>
         </div>
 
         {/* Single-Row Control Bar */}
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div
             className="inline-flex w-fit items-center gap-1 rounded-xl border border-border-subtle bg-bg-tertiary/60 p-1"
             role="tablist"

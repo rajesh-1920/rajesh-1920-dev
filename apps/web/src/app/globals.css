@@ -72,7 +72,7 @@ section[id] {
     @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
   }
   .section-padding {
-    @apply py-20 lg:py-24;
+    @apply py-16 lg:py-20;
   }
   .section-band {
     @apply bg-bg-secondary/50 border-y border-border-subtle;
@@ -85,9 +85,6 @@ section[id] {
   }
   .section-title {
     @apply font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] text-ink-primary;
-  }
-  .section-subtitle {
-    @apply mt-4 text-sm sm:text-base lg:text-lg text-ink-secondary max-w-2xl mx-auto text-center leading-relaxed;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary;
