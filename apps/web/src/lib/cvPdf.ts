@@ -285,19 +285,19 @@ export async function generateCvPdf(): Promise<Uint8Array> {
 
   // ===================== TECHNICAL SKILLS =====================
   drawSectionHeader("Technical Skills");
-  const labelWidth = 112;
+  const labelWidth = 104;
   for (const cat of skillCategories) {
     const skillText = cat.skills.join(", ");
     const lines = wrapText(skillText, fontRegular, 9.0, CONTENT_WIDTH - labelWidth);
     lines.forEach((line, idx) => {
-      ensureSpace(10.5);
+      ensureSpace(10.8);
       if (idx === 0) {
         drawTextLine(cat.title, MARGIN_X, y, fontBold, 9.0, COLOR_INK);
       }
       drawTextLine(line, MARGIN_X + labelWidth, y, fontRegular, 9.0, COLOR_BODY);
-      y -= 10.4;
+      y -= 10.8;
     });
-    y -= 0.5;
+    y -= 1.2;
   }
 
   // ===================== PROFESSIONAL EXPERIENCE =====================

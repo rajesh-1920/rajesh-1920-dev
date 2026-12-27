@@ -116,24 +116,23 @@ export default function CvPage() {
             </section>
 
             {/* Education */}
-            <section className="mt-2.5">
+            <section className="mt-3">
               <SectionHeading>Education</SectionHeading>
-              <div className="flex flex-wrap justify-between items-baseline gap-2">
+              <div className="flex flex-wrap justify-between items-baseline gap-x-3 gap-y-0.5">
                 <span className="font-bold text-[12px]">
-                  {cv.education.degree} &mdash; {cv.education.university} (
-                  {cv.education.semester})
+                  {cv.education.degree} &mdash; {cv.education.university}
                 </span>
-                <span className="text-[11.5px] text-[#4b5563] font-semibold">
-                  Expected {cv.education.expectedGraduation} &middot; CGPA:{" "}
-                  {cv.education.cgpa}
+                <span className="text-[11.5px] text-[#4b5563] font-semibold whitespace-nowrap">
+                  {cv.education.semester} &middot; Expected{" "}
+                  {cv.education.expectedGraduation} &middot; CGPA: {cv.education.cgpa}
                 </span>
               </div>
             </section>
 
             {/* Technical Skills */}
-            <section className="mt-2.5">
+            <section className="mt-3">
               <SectionHeading>Technical Skills</SectionHeading>
-              <dl className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-y-0.5 gap-x-2 text-[12px]">
+              <dl className="grid grid-cols-1 sm:grid-cols-[126px_1fr] gap-y-1 gap-x-2 text-[12px]">
                 {skillCategories.map((cat) => (
                   <div key={cat.title} className="contents">
                     <dt className="font-bold text-[#111827]">{cat.title}</dt>
@@ -144,9 +143,9 @@ export default function CvPage() {
             </section>
 
             {/* Professional Experience */}
-            <section className="mt-2.5">
+            <section className="mt-3">
               <SectionHeading>Professional Experience</SectionHeading>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {cv.professionalExperience.map((job) => (
                   <div key={`${job.role}-${job.company}`} className="break-inside-avoid">
                     <div className="flex flex-wrap justify-between items-baseline gap-2">
@@ -194,7 +193,7 @@ export default function CvPage() {
             </section>
 
             {/* Competitive Programming & Problem Solving */}
-            <section className="mt-2.5">
+            <section className="mt-3">
               <SectionHeading>
                 Competitive Programming &amp; Problem Solving
               </SectionHeading>
@@ -208,9 +207,9 @@ export default function CvPage() {
             </section>
 
             {/* Selected Projects */}
-            <section className="mt-2.5">
+            <section className="mt-3">
               <SectionHeading>Selected Projects</SectionHeading>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {projects.map((project) => (
                   <div key={project.id} className="break-inside-avoid">
                     <div className="flex flex-wrap justify-between items-baseline gap-2">
@@ -249,9 +248,9 @@ export default function CvPage() {
             </section>
 
             {/* Leadership & Community */}
-            <section className="mt-2.5">
+            <section className="mt-3">
               <SectionHeading>Leadership &amp; Community</SectionHeading>
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 {cv.leadership.map((lead) => (
                   <div
                     key={`${lead.role}-${lead.organization}-${lead.period}`}
@@ -272,7 +271,7 @@ export default function CvPage() {
             </section>
 
             {/* Certifications & Training */}
-            <section className="mt-2.5">
+            <section className="mt-3">
               <SectionHeading>Certifications &amp; Training</SectionHeading>
               <p className="text-[12px] text-[#2b3038]">
                 {cv.certifications.join("  \u2022  ")}
