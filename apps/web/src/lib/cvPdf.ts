@@ -310,17 +310,29 @@ export async function generateCvPdf(): Promise<Uint8Array> {
       COLOR_MUTED,
     );
     y -= 11.5;
-    if (job.demoUrl) {
-      drawTextLine(
-        `Live Demo: ${job.demoUrl.replace(/^https?:\/\//, "")}`,
-        MARGIN_X,
-        y,
-        fontRegular,
+    if (job.demoUrl || job.liveUrl) {
+      drawLinkRow(
+        [
+          ...(job.demoUrl
+            ? [
+                {
+                  label: `Live Demo: ${job.demoUrl.replace(/^https?:\/\//, "")}`,
+                  url: job.demoUrl,
+                },
+              ]
+            : []),
+          ...(job.liveUrl
+            ? [
+                {
+                  label: `Official: ${job.liveUrl.replace(/^https?:\/\//, "")}`,
+                  url: job.liveUrl,
+                },
+              ]
+            : []),
+        ],
         8.2,
-        COLOR_ACCENT,
-        job.demoUrl,
+        11.5,
       );
-      y -= 11.5;
     }
     for (const point of job.description) {
       drawBullet(point, "-", 8.85, 11.9);

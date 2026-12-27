@@ -37,6 +37,7 @@ export const skillCategories: SkillCategory[] = [
       "Next.js (15 / 16)",
       "React 19",
       "TypeScript 5",
+      "Tailwind CSS",
       "Node.js",
       "Express",
       "FastAPI",

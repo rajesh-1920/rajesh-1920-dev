@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { activityRecords } from "@/data/activities";
 import { cpStats, type CpStat } from "@/data/cpStats";
+import { cv } from "@/data/cv";
 import {
   categoryMeta,
   contestRecords,
@@ -143,7 +144,7 @@ function SummaryStrip({
               Problems Solved
             </p>
             <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-ink-primary">
-              2,500+
+              {cv.competitiveProgramming.totalProblems.toLocaleString("en-US")}+
             </p>
             <p className="mt-0.5 text-xs text-ink-tertiary">Across major online judges</p>
           </div>

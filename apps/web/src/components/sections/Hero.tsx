@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { basePath, site } from "@/data/site";
+import { cv } from "@/data/cv";
 import { CountUp } from "@/components/ui/CountUp";
 import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { Reveal } from "@/components/ui/Reveal";
@@ -25,9 +26,11 @@ const roles = [
   "Next.js & Flutter Engineer",
 ];
 
+const totalSolvedLabel = `${cv.competitiveProgramming.totalProblems.toLocaleString("en-US")}+`;
+
 const highlightMetrics = [
   {
-    end: 2500,
+    end: cv.competitiveProgramming.totalProblems,
     suffix: "+",
     separator: true,
     label: "Problems Solved",
@@ -42,7 +45,7 @@ const highlightMetrics = [
   },
   {
     end: 3,
-    suffix: "x",
+    suffix: "X",
     separator: false,
     label: "ICPC Regionalist",
     detail: "Dhaka Regional 2024–2026 (best 114th)",
@@ -124,7 +127,7 @@ export default function Hero() {
               Computer Science &amp; Engineering undergraduate at PSTU, three-time ICPC
               Regionalist, and Codeforces Specialist with{" "}
               <strong className="text-ink-primary font-semibold">
-                2,500+ problems solved
+                {totalSolvedLabel} problems solved
               </strong>
               . I engineer robust software across the entire stack — from an x86-64
               operating system kernel in C to production school management systems as a

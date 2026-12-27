@@ -159,6 +159,7 @@ test("site, cv, skills, and projects stay synchronized", () => {
   assert.ok(cv.certifications.some((c) => c.includes("bongoDev")));
   assert.ok(cv.certifications.some((c) => c.includes("BAPS")));
   assert.ok(skillCategories.length >= 5);
+  assert.ok(skillCategories.some((c) => c.skills.includes("Tailwind CSS")));
   assert.deepEqual(
     projects.map((p) => p.id),
     ["paperhub", "contestmate", "maze-run", "novaos"],

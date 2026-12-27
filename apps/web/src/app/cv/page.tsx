@@ -174,6 +174,18 @@ export default function CvPage() {
                           </a>
                         </>
                       )}
+                      {firstJob.liveUrl && (
+                        <>
+                          {" "}
+                          &bull;{" "}
+                          <a
+                            href={firstJob.liveUrl}
+                            className="text-[#0f5c6e] font-semibold hover:underline"
+                          >
+                            Official Portal
+                          </a>
+                        </>
+                      )}
                     </p>
                     <ul className="list-disc pl-4 mt-1.5 space-y-0.5 text-[8.9pt] text-[#2b3038]">
                       {firstJob.description.map((desc) => (

@@ -25,9 +25,11 @@ export function JSONLD() {
     },
     knowsAbout: [
       "Competitive Programming",
-      "Full-Stack Web Development",
-      "Systems Programming",
       "Data Structures & Algorithms",
+      "Full-Stack Web Development",
+      "Mobile App Development",
+      "Systems Programming",
+      "Operating Systems",
     ],
     sameAs: site.social.map((s) => s.href),
   };

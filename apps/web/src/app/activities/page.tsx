@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Workshops, Courses & Activities",
-  description: `Training, courses, workshops, seminars, summits, camps, and scouting activities of ${site.name} — including BAPS Camp, EDGE Flutter Training, PSTU SkillNet Summit 2026, and more.`,
+  description: `Training, courses, workshops, seminars, summits, camps, and scouting activities of ${site.name} — including BAPS National Camp, bongoDev Cython DSA, EDGE Flutter Training, PSTU SkillNet Summit 2026, and more.`,
   alternates: { canonical: "/activities" },
   openGraph: {
     title: `Workshops, Courses & Activities | ${site.name}`,

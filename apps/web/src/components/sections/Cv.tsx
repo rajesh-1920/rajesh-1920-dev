@@ -323,7 +323,7 @@ export default function Cv() {
                           CGPA
                         </dt>
                         <dd className="mt-1 font-display text-lg sm:text-xl font-extrabold text-accent-secondary">
-                          3.41
+                          {education.cgpa.split(" ")[0]}
                         </dd>
                       </div>
                       <div className="px-3 sm:px-5 py-3.5 text-center">
@@ -331,7 +331,7 @@ export default function Cv() {
                           Semester
                         </dt>
                         <dd className="mt-1 font-display text-lg sm:text-xl font-extrabold text-ink-primary">
-                          7th
+                          {education.semester.split(" ")[0]}
                         </dd>
                       </div>
                     </dl>
@@ -408,13 +408,13 @@ export default function Cv() {
                       ))}
                     </ul>
                     <div>
-                      <a
-                        href="#cp"
+                      <Link
+                        href="/contests"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-primary hover:underline"
                       >
                         <span>View full contest record</span>
                         <span aria-hidden="true">&rarr;</span>
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 )}

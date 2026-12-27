@@ -62,7 +62,7 @@ Open <http://localhost:3000>.
 │       │   │   ├── sitemap.ts           # /sitemap.xml (generated)
 │       │   │   ├── not-found.tsx        # Custom 404 page
 │       │   │   ├── activities/          # Workshops, courses, summits & scouting (/activities)
-│       │   │   ├── contests/            # Standalone competitive programming view (/contests)
+│       │   │   ├── contests/            # Full competitive programming archive & onsite contests (/contests)
 │       │   │   ├── cv/                  # Printable 2-page A4 CV view (/cv)
 │       │   │   ├── api/cv/              # Dynamic PDF generator endpoint (/api/cv)
 │       │   │   └── api/contact/         # Contact form API (Vercel Serverless Function)

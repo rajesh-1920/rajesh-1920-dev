@@ -29,12 +29,13 @@ export const site: SiteConfig = {
   name: "Rajesh Biswas",
   title: "Rajesh Biswas — Competitive Programmer & Full-Stack Systems Developer",
   description:
-    "Official portfolio of Rajesh Biswas — CSE undergraduate at PSTU, three-time ICPC Regionalist (2024–2026), Codeforces Specialist (1416), and full-stack systems engineer.",
+    "Official portfolio of Rajesh Biswas — CSE undergraduate at PSTU, three-time ICPC Regionalist (2024–2026, best 114th), Codeforces Specialist (1416) with 2,500+ solved problems, and full-stack systems engineer.",
   keywords: [
     "Rajesh Biswas",
     "portfolio",
     "competitive programming",
     "Codeforces Specialist",
+    "LeetCode",
     "ICPC Regionalist",
     "Full-Stack Developer",
     "Systems Programmer",
