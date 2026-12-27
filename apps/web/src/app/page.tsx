@@ -5,7 +5,6 @@ import CpStats from "@/components/sections/CpStats";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Cv from "@/components/sections/Cv";
-import Contact from "@/components/sections/Contact";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { BackToTop } from "@/components/ui/BackToTop";
 
@@ -20,7 +19,6 @@ export default function Page() {
       <Skills />
       <Projects />
       <Cv />
-      <Contact />
       <BackToTop />
     </>
   );

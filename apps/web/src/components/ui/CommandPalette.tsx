@@ -137,7 +137,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       },
       {
         id: "nav-cv",
-        label: "Interactive CV",
+        label: "CV & Contact",
         group: "Navigation",
         hint: "#cv",
         icon: DownloadIcon,
@@ -156,7 +156,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       },
       {
         id: "nav-contact",
-        label: "Contact / Hire Me",
+        label: "Direct Contact & Socials",
         group: "Navigation",
         hint: "#contact",
         icon: MailIcon,

@@ -27,20 +27,10 @@ const navLinks: NavItem[] = [
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "/activities", label: "Activities", isRoute: true },
-  { href: "#cv", label: "CV" },
-  { href: "#contact", label: "Contact" },
+  { href: "#cv", label: "CV & Contact" },
 ];
 
-const HOME_SECTIONS = [
-  "home",
-  "about",
-  "experience",
-  "cp",
-  "skills",
-  "projects",
-  "cv",
-  "contact",
-];
+const HOME_SECTIONS = ["home", "about", "experience", "cp", "skills", "projects", "cv"];
 
 export function Navbar() {
   const pathname = usePathname();

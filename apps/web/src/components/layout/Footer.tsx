@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 import {
   CodeChefIcon,
   CodeforcesIcon,
+  FacebookIcon,
   GithubIcon,
   LeetCodeIcon,
   LinkedinIcon,
@@ -15,6 +16,7 @@ const socialIcons: Record<
 > = {
   GitHub: { icon: GithubIcon, color: "" },
   LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
+  Facebook: { icon: FacebookIcon, color: "text-blue-600 dark:text-blue-400" },
   Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
   LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
   CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },
@@ -28,8 +30,7 @@ const quickLinks = [
   { href: "/#skills", label: "Skills" },
   { href: "/#projects", label: "Projects" },
   { href: "/activities", label: "Activities" },
-  { href: "/#cv", label: "CV" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#cv", label: "CV & Contact" },
 ];
 
 export function Footer() {
@@ -93,7 +94,7 @@ export function Footer() {
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-ink-primary mb-4">
               Navigation
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-sm">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {quickLinks.map((l) => (
                 <Link
                   key={l.href}

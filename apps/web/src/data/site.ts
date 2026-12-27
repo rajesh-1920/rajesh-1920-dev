@@ -52,6 +52,10 @@ export const site: SiteConfig = {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/rajesh-biswas-8b9780312",
     },
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/rajesh.biswas.152420",
+    },
     { label: "Codeforces", href: "https://codeforces.com/profile/rajesh_1920" },
     { label: "LeetCode", href: "https://leetcode.com/u/rajesh_1920/" },
     { label: "CodeChef", href: "https://www.codechef.com/users/rajesh_1920" },

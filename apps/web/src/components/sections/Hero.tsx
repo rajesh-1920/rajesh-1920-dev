@@ -9,6 +9,7 @@ import {
   ArrowRightIcon,
   CodeChefIcon,
   CodeforcesIcon,
+  FacebookIcon,
   GithubIcon,
   LeetCodeIcon,
   LinkedinIcon,
@@ -61,6 +62,7 @@ const socialIcons: Record<
 > = {
   GitHub: { icon: GithubIcon, color: "" },
   LinkedIn: { icon: LinkedinIcon, color: "text-sky-600 dark:text-sky-400" },
+  Facebook: { icon: FacebookIcon, color: "text-blue-600 dark:text-blue-400" },
   Codeforces: { icon: CodeforcesIcon, color: "text-accent-secondary" },
   LeetCode: { icon: LeetCodeIcon, color: "text-amber-600 dark:text-amber-400" },
   CodeChef: { icon: CodeChefIcon, color: "text-amber-700 dark:text-amber-500" },

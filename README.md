@@ -69,7 +69,7 @@ Open <http://localhost:3000>.
 │       │   ├── components/
 │       │   │   ├── layout/              # Navbar, Footer, ThemeToggle, JSONLD
 │       │   │   ├── providers/           # ThemeProvider (theme context)
-│       │   │   ├── sections/            # Hero, About, Experience, CpStats, Skills, Projects, ActivitiesShowcase, Cv, Contact
+│       │   │   ├── sections/            # Hero, About, Experience, CpStats, Skills, Projects, ActivitiesShowcase, Cv
 │       │   │   └── ui/                  # CommandPalette, CountUp, DownloadCvButton, LocalTime, PrintButton, Reveal, RoleRotator, ProgressBar, BackToTop, Icons
 │       │   ├── data/                    # Single source of truth for all content
 │       │   │   ├── site.ts              # Site metadata, contact, social links

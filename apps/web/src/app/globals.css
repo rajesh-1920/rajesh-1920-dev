@@ -121,20 +121,11 @@ section[id] {
   .filter-btn[aria-selected="true"] {
     @apply border-accent-primary/50 bg-accent-primary/10 text-accent-primary font-semibold shadow-sm;
   }
-  .form-group {
-    @apply mb-5;
-  }
-  .form-label {
-    @apply mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-secondary;
-  }
   .form-input {
     @apply w-full rounded-xl border border-border-subtle bg-bg-tertiary/60 px-4 py-3 text-sm text-ink-primary outline-none transition placeholder:text-ink-muted focus:border-accent-primary/70 focus:ring-2 focus:ring-accent-primary/20;
   }
   .light .form-input {
     @apply bg-slate-50 border-slate-200 focus:bg-white;
-  }
-  .form-textarea {
-    @apply resize-y min-h-[120px];
   }
 }
 

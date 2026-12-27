@@ -117,6 +117,13 @@ test("activityRecords includes Cython course and filters accurately", () => {
 
 test("site, cv, skills, and projects stay synchronized", () => {
   assert.match(site.description, /three-time ICPC Regionalist/i);
+  assert.ok(
+    site.social.some(
+      (s) =>
+        s.label === "Facebook" &&
+        s.href === "https://www.facebook.com/rajesh.biswas.152420",
+    ),
+  );
   assert.match(cv.summary, /Three-time ICPC Asia Dhaka Regionalist/i);
   assert.doesNotMatch(cv.summary, /\d+\+\s*commits/i);
   assert.ok(cv.professionalExperience[0]?.demoUrl?.includes("vercel.app"));
