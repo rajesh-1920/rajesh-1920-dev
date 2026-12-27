@@ -62,7 +62,7 @@ export const cv: CvProfile = {
   codechef: "codechef.com/users/rajesh_1920",
   website: "rajesh-1920-dev.vercel.app",
   summary:
-    "Final-year CSE undergraduate at PSTU and Full-Stack & Systems Developer experienced in Next.js, React, Flutter, Node.js, TypeScript, and C/C++. Top contributor building production web/mobile platforms (RBAC, payment gateways) and Chrome extensions, alongside PaperHub, ContestMate, and NovaOS (x86-64 OS kernel). Three-time ICPC Asia Dhaka Regionalist (best 114th) and Codeforces Specialist (1416) with 2,500+ problems solved.",
+    "Final-year CSE undergraduate at PSTU and Full-Stack Systems Developer skilled in Next.js, React, Flutter, Node.js, TypeScript, and C/C++, shipping production web, mobile, and OS kernel projects. Three-time ICPC Asia Dhaka Regionalist (best 114th) and Codeforces Specialist (1416) with 2,500+ problems solved.",
 
   competitiveProgramming: {
     codeforces: "Specialist (peak 1416) across 100+ rated contests (handle: rajesh_1920)",
