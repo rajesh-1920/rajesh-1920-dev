@@ -158,32 +158,31 @@ export default function CvPage() {
                       </span>
                     </div>
                     <p className="text-[11px] text-[#4b5563]">
-                      {job.company} ({job.tech.join(", ")})
-                      {job.demoUrl && (
-                        <>
-                          {" "}
-                          &middot;{" "}
+                      {job.company} &bull; <i>{job.tech.join(", ")}</i>
+                    </p>
+                    {(job.demoUrl || job.liveUrl) && (
+                      <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-[#4b5563]">
+                        {job.demoUrl && (
                           <a
                             href={job.demoUrl}
                             className="text-[#0f5c6e] font-bold hover:underline"
                           >
                             Live Demo: {job.demoUrl}
                           </a>
-                        </>
-                      )}
-                      {job.liveUrl && (
-                        <>
-                          {" "}
-                          &middot;{" "}
+                        )}
+                        {job.demoUrl && job.liveUrl && (
+                          <span className="text-[#d1d5db]">|</span>
+                        )}
+                        {job.liveUrl && (
                           <a
                             href={job.liveUrl}
                             className="text-[#0f5c6e] font-semibold hover:underline"
                           >
                             Portal: {job.liveUrl}
                           </a>
-                        </>
-                      )}
-                    </p>
+                        )}
+                      </div>
+                    )}
                     <ul className="list-disc pl-4 mt-1 space-y-0.5 text-[12px] text-[#2b3038]">
                       {job.description.map((desc) => (
                         <li key={desc}>{desc}</li>
