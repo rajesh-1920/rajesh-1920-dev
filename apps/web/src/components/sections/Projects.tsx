@@ -122,7 +122,8 @@ export default function Projects() {
   const [repoStats, setRepoStats] = useState<Record<string, RepoMeta>>({});
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6_000);
 
     const loadRepos = async () => {
       try {
@@ -133,7 +134,7 @@ export default function Projects() {
             map: Record<string, RepoMeta>;
           };
           if (Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
-            if (!cancelled) setRepoStats(cached.map);
+            if (!controller.signal.aborted) setRepoStats(cached.map);
             return;
           }
         }
@@ -144,8 +145,11 @@ export default function Projects() {
       try {
         const res = await fetch(
           "https://api.github.com/users/rajesh-1920/repos?per_page=100&sort=updated",
+          { signal: controller.signal },
         );
-        if (!res.ok) return;
+        if (!res.ok || !res.headers.get("content-type")?.includes("application/json")) {
+          return;
+        }
         const list = (await res.json()) as Array<{
           name?: string;
           stargazers_count?: number;
@@ -174,15 +178,18 @@ export default function Projects() {
         } catch {
           // Ignore storage errors
         }
-        if (!cancelled) setRepoStats(map);
+        if (!controller.signal.aborted) setRepoStats(map);
       } catch {
-        // Silently degrade when offline / rate-limited
+        // Silently degrade when offline, aborted, or rate-limited
+      } finally {
+        clearTimeout(timeoutId);
       }
     };
 
     loadRepos();
     return () => {
-      cancelled = true;
+      clearTimeout(timeoutId);
+      controller.abort();
     };
   }, []);
 

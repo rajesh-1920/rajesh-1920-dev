@@ -11,6 +11,7 @@ import { PrintButton } from "@/components/ui/PrintButton";
 export const metadata: Metadata = {
   title: "CV",
   description: `Printable 2-page ATS-friendly CV for ${cv.name}.`,
+  alternates: { canonical: "/cv" },
 };
 
 function SectionHeading({ children }: { children: React.ReactNode }) {

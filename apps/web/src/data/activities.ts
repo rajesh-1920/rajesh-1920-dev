@@ -111,3 +111,46 @@ export const activityRecords: ActivityRecord[] = [
     dateLabel: "2016",
   },
 ];
+
+export type ActivitySortOption = "newest" | "oldest";
+
+export interface ActivityFilterOptions {
+  category?: "All" | ActivityCategory;
+  query?: string;
+  sortBy?: ActivitySortOption;
+}
+
+/**
+ * Filters and sorts workshops, courses, and camp records consistently.
+ */
+export function filterAndSortActivities(
+  records: readonly ActivityRecord[],
+  { category = "All", query = "", sortBy = "newest" }: ActivityFilterOptions = {},
+): ActivityRecord[] {
+  const q = query.trim().toLowerCase();
+
+  const filtered = records.filter((item) => {
+    if (category !== "All" && item.category !== category) return false;
+    if (!q) return true;
+    const haystack = [
+      item.title,
+      item.category,
+      item.organizer ?? "",
+      item.venue ?? "",
+      item.presentedBy ?? "",
+      item.poweredBy ?? "",
+      item.dateLabel ?? "",
+      ...(item.details ?? []),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(q);
+  });
+
+  return [...filtered].sort((a, b) => {
+    const aYear = a.year ?? (sortBy === "newest" ? 0 : 9999);
+    const bYear = b.year ?? (sortBy === "newest" ? 0 : 9999);
+    if (sortBy === "oldest") return aYear - bYear;
+    return bYear - aYear;
+  });
+}

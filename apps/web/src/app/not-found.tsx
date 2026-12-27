@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 import { ArrowRightIcon, SparklesIcon } from "@/components/ui/Icons";
 
 export const metadata = {
-  title: `Page Not Found | ${site.name}`,
+  title: "Page Not Found",
 };
 
 export default function NotFound() {

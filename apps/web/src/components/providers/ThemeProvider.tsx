@@ -13,9 +13,26 @@ export type Theme = "dark" | "light";
 const STORAGE_KEY = "portfolio-theme";
 const listeners = new Set<() => void>();
 
+function safeGetStoredTheme(): Theme | null {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === "dark" || saved === "light" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStoredTheme(theme: Theme) {
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // Ignore storage errors in private browsing / restricted frames
+  }
+}
+
 function readClientTheme(): Theme {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved === "dark" || saved === "light") return saved;
+  const saved = safeGetStoredTheme();
+  if (saved) return saved;
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
@@ -24,10 +41,16 @@ function subscribe(callback: () => void) {
   const onStorage = (e: StorageEvent) => {
     if (e.key === STORAGE_KEY) callback();
   };
+  const mql = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSystemChange = () => {
+    if (!safeGetStoredTheme()) callback();
+  };
   window.addEventListener("storage", onStorage);
+  mql.addEventListener("change", onSystemChange);
   return () => {
     listeners.delete(callback);
     window.removeEventListener("storage", onStorage);
+    mql.removeEventListener("change", onSystemChange);
   };
 }
 
@@ -56,7 +79,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggle = useCallback(() => {
     const next: Theme = readClientTheme() === "dark" ? "light" : "dark";
-    localStorage.setItem(STORAGE_KEY, next);
+    safeSetStoredTheme(next);
     applyTheme(next);
     listeners.forEach((listener) => listener());
   }, []);

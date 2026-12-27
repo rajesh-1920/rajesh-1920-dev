@@ -6,7 +6,9 @@ import Link from "next/link";
 import {
   activityCategoryMeta,
   activityRecords,
+  filterAndSortActivities,
   type ActivityCategory,
+  type ActivitySortOption,
 } from "@/data/activities";
 import { Reveal } from "@/components/ui/Reveal";
 import {
@@ -20,7 +22,7 @@ import {
 } from "@/components/ui/Icons";
 
 type CategoryFilter = "All" | ActivityCategory;
-type SortOption = "newest" | "oldest";
+type SortOption = ActivitySortOption;
 
 const CATEGORY_ORDER: ActivityCategory[] = ["Training", "Workshops", "Camps"];
 
@@ -58,34 +60,15 @@ export default function ActivitiesShowcase() {
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-
-    const list = activityRecords.filter((item) => {
-      if (category !== "All" && item.category !== category) return false;
-      if (!q) return true;
-      const haystack = [
-        item.title,
-        item.category,
-        item.organizer ?? "",
-        item.venue ?? "",
-        item.presentedBy ?? "",
-        item.poweredBy ?? "",
-        item.dateLabel ?? "",
-        ...(item.details ?? []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(q);
-    });
-
-    return [...list].sort((a, b) => {
-      const aYear = a.year ?? (sortBy === "newest" ? 0 : 9999);
-      const bYear = b.year ?? (sortBy === "newest" ? 0 : 9999);
-      if (sortBy === "oldest") return aYear - bYear;
-      return bYear - aYear;
-    });
-  }, [category, query, sortBy]);
+  const filtered = useMemo(
+    () =>
+      filterAndSortActivities(activityRecords, {
+        category,
+        query,
+        sortBy,
+      }),
+    [category, query, sortBy],
+  );
 
   const grouped = useMemo(() => {
     if (category !== "All") {

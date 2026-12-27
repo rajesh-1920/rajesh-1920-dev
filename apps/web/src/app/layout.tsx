@@ -57,8 +57,13 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const themeInitScript = `try{var s=localStorage.getItem("portfolio-theme");var t=s==="dark"||s==="light"?s:window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var r=document.documentElement;r.classList.toggle("dark",t==="dark");r.classList.toggle("light",t==="light");r.setAttribute("data-theme",t);}catch(e){}`;
+
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-screen flex-col print:block print:min-h-0 bg-bg-primary text-ink-primary font-sans antialiased selection:bg-accent-primary/20 selection:text-ink-primary">
         <ThemeProvider>
           <a

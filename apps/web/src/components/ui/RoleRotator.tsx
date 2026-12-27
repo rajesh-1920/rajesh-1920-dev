@@ -52,8 +52,8 @@ export function RoleRotator({
   }, [text, isDeleting, roleIndex, roles, typingSpeed, deletingSpeed, pauseMs]);
 
   return (
-    <span className={className}>
-      {text}
+    <span className={className} aria-label={roles[0] ?? ""} aria-live="off">
+      <span aria-hidden="true">{text}</span>
       <span
         className="ml-0.5 inline-block h-[1em] w-[2px] align-middle bg-accent-primary animate-blink"
         aria-hidden="true"

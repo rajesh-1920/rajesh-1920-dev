@@ -1,13 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import { CommandPalette } from "@/components/ui/CommandPalette";
 import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { BriefcaseIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/Icons";
+
+const CommandPalette = dynamic(
+  () => import("@/components/ui/CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false },
+);
 
 interface NavItem {
   href: string;
@@ -26,6 +31,17 @@ const navLinks: NavItem[] = [
   { href: "#contact", label: "Contact" },
 ];
 
+const HOME_SECTIONS = [
+  "home",
+  "about",
+  "experience",
+  "cp",
+  "skills",
+  "projects",
+  "cv",
+  "contact",
+];
+
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -40,36 +56,43 @@ export function Navbar() {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    let rafId = 0;
+    const sectionElements = isHome
+      ? HOME_SECTIONS.map((id) => ({
+          id,
+          el: document.getElementById(id),
+        }))
+      : [];
+
+    const update = () => {
+      rafId = 0;
+      const nextScrolled = window.scrollY > 20;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
       if (!isHome) return;
 
-      const sections = [
-        "home",
-        "about",
-        "experience",
-        "cp",
-        "skills",
-        "projects",
-        "cv",
-        "contact",
-      ];
-
       const scrollPosition = window.scrollY + 140;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
+      for (let i = sectionElements.length - 1; i >= 0; i--) {
+        const entry = sectionElements[i];
+        if (entry.el && entry.el.offsetTop <= scrollPosition) {
+          setActiveSection((prev) => (prev === entry.id ? prev : entry.id));
           break;
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [isHome]);
 
   useEffect(() => {
@@ -112,7 +135,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href={isHome ? "#home" : "/"}
-              className="group flex items-center gap-2 font-display text-xl font-extrabold tracking-tight"
+              className="group flex items-center gap-2 whitespace-nowrap font-display text-xl font-extrabold tracking-tight"
               aria-label="Rajesh Biswas - home"
               onClick={closeMenu}
             >
@@ -303,7 +326,9 @@ export function Navbar() {
         )}
       </header>
 
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      {paletteOpen && (
+        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      )}
     </>
   );
 }

@@ -1,31 +1,54 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export function ProgressBar() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const el = barRef.current;
+      if (!el) return;
+
+      const winScroll = window.scrollY || document.documentElement.scrollTop;
       const height =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      setProgress(height ? (winScroll / height) * 100 : 0);
+      const ratio = height > 0 ? Math.min(1, Math.max(0, winScroll / height)) : 0;
+
+      el.style.transform = `scaleX(${ratio})`;
+      el.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
     };
 
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
     <div
-      className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-accent-primary via-emerald-400 to-accent-secondary z-[60] transition-[width] duration-150"
-      style={{ width: `${progress}%` }}
+      ref={barRef}
+      className="fixed top-0 left-0 w-full h-[3px] origin-left bg-gradient-to-r from-accent-primary via-emerald-400 to-accent-secondary z-[60] will-change-transform pointer-events-none"
+      style={{ transform: "scaleX(0)" }}
       role="progressbar"
       aria-label="Scroll progress"
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={Math.round(progress)}
+      aria-valuenow={0}
     />
   );
 }

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { basePath, site } from "@/data/site";
 import { projects } from "@/data/projects";
+import { copyTextToClipboard } from "@/lib/clipboard";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import {
   ArrowUpRightIcon,
@@ -41,7 +42,22 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const activeIndexRef = useRef(activeIndex);
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  useEffect(() => {
+    if (!copiedEmail) return;
+    const id = setTimeout(() => {
+      setCopiedEmail(false);
+      onClose();
+    }, 700);
+    return () => clearTimeout(id);
+  }, [copiedEmail, onClose]);
 
   const items = useMemo<CommandItem[]>(() => {
     const go = (hash: string) => {
@@ -59,7 +75,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       window.open(url, "_blank", "noopener,noreferrer");
     };
 
-    const base: CommandItem[] = [
+    return [
       {
         id: "nav-home",
         label: "Home",
@@ -167,13 +183,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         group: "Quick Actions",
         hint: "Copy",
         icon: copiedEmail ? CheckIcon : CopyIcon,
-        action: () => {
-          navigator.clipboard?.writeText(site.email);
-          setCopiedEmail(true);
-          setTimeout(() => {
-            setCopiedEmail(false);
+        action: async () => {
+          const ok = await copyTextToClipboard(site.email);
+          if (!ok) {
             onClose();
-          }, 700);
+            return;
+          }
+          setCopiedEmail(true);
         },
       },
       {
@@ -204,8 +220,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         action: () => openExternal(s.href),
       })),
     ];
-
-    return base;
   }, [copiedEmail, onClose, pathname, router, theme, toggle]);
 
   const filtered = useMemo(() => {
@@ -218,6 +232,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         item.hint?.toLowerCase().includes(q),
     );
   }, [items, query]);
+
+  const { groups, itemIndexMap } = useMemo(() => {
+    const groupList: string[] = [];
+    const indexMap = new Map<string, number>();
+
+    filtered.forEach((item, idx) => {
+      indexMap.set(item.id, idx);
+      if (!groupList.includes(item.group)) {
+        groupList.push(item.group);
+      }
+    });
+
+    return { groups: groupList, itemIndexMap: indexMap };
+  }, [filtered]);
 
   useEffect(() => {
     if (!open) return;
@@ -255,21 +283,21 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         setActiveIndex((prev) =>
           filtered.length ? (prev - 1 + filtered.length) % filtered.length : 0,
         );
-      } else if (e.key === "Enter" && filtered[activeIndex]) {
+      } else if (e.key === "Enter") {
+        const selected = filtered[activeIndexRef.current];
+        if (!selected) return;
         e.preventDefault();
         setQuery("");
         setActiveIndex(0);
-        filtered[activeIndex].action();
+        selected.action();
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, filtered, activeIndex, onClose]);
+  }, [open, filtered, onClose]);
 
   if (!open) return null;
-
-  const groups = Array.from(new Set(filtered.map((item) => item.group)));
 
   return (
     <div
@@ -317,7 +345,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 {filtered
                   .filter((item) => item.group === group)
                   .map((item) => {
-                    const globalIdx = filtered.indexOf(item);
+                    const globalIdx = itemIndexMap.get(item.id) ?? 0;
                     const isSelected = globalIdx === activeIndex;
                     const Icon = item.icon;
                     return (

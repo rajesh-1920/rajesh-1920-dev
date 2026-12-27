@@ -8,8 +8,10 @@ import { cpStats, type CpStat } from "@/data/cpStats";
 import {
   categoryMeta,
   contestRecords,
+  filterAndSortContests,
   type ContestCategory,
   type ContestRecord,
+  type ContestSortOption,
 } from "@/data/contests";
 import { Reveal } from "@/components/ui/Reveal";
 import {
@@ -34,7 +36,7 @@ interface LiveCfData {
 }
 
 type CategoryFilter = "All" | ContestCategory;
-type SortOption = "best-rank" | "newest" | "oldest";
+type SortOption = ContestSortOption;
 
 const CF_CACHE_KEY = "portfolio-cf-live-rajesh_1920";
 const CACHE_TTL_MS = 10 * 60 * 1000;
@@ -136,7 +138,8 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
   const [sortBy, setSortBy] = useState<SortOption>("best-rank");
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6_000);
 
     const load = async () => {
       try {
@@ -144,7 +147,7 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
         if (cachedRaw) {
           const cached = JSON.parse(cachedRaw) as LiveCfData;
           if (Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
-            if (!cancelled) setLiveCf(cached);
+            if (!controller.signal.aborted) setLiveCf(cached);
             return;
           }
         }
@@ -155,8 +158,11 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
       try {
         const res = await fetch(
           "https://codeforces.com/api/user.info?handles=rajesh_1920",
+          { signal: controller.signal },
         );
-        if (!res.ok) return;
+        if (!res.ok || !res.headers.get("content-type")?.includes("application/json")) {
+          return;
+        }
         const json = await res.json();
         if (json?.status !== "OK" || !Array.isArray(json.result) || !json.result[0]) {
           return;
@@ -174,15 +180,18 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
         } catch {
           // Ignore storage errors
         }
-        if (!cancelled) setLiveCf(data);
+        if (!controller.signal.aborted) setLiveCf(data);
       } catch {
-        // Keep verified static stats when offline or blocked
+        // Keep verified static stats when offline, aborted, or blocked
+      } finally {
+        clearTimeout(timeoutId);
       }
     };
 
     load();
     return () => {
-      cancelled = true;
+      clearTimeout(timeoutId);
+      controller.abort();
     };
   }, []);
 
@@ -219,55 +228,17 @@ export default function CpStats({ standalone = false }: CpStatsProps) {
     [],
   );
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-
-    const list = contestRecords.filter((item) => {
-      if (category !== "All" && item.category !== category) return false;
-      if (year !== "All" && String(item.year) !== year) return false;
-      if (teamFilter !== "All" && item.team !== teamFilter) return false;
-
-      if (q) {
-        const haystack = [
-          item.title,
-          item.category,
-          item.rankLabel,
-          item.team ?? "",
-          item.organizer ?? "",
-          item.location ?? "",
-          item.distinction ?? "",
-          item.date ?? "",
-          String(item.year),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-
-      return true;
-    });
-
-    return [...list].sort((a, b) => {
-      if (sortBy === "newest") {
-        if (b.year !== a.year) return b.year - a.year;
-        return (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
-      }
-      if (sortBy === "oldest") {
-        if (a.year !== b.year) return a.year - b.year;
-        return (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
-      }
-      if (
-        a.category === b.category &&
-        a.displayOrder !== undefined &&
-        b.displayOrder !== undefined
-      ) {
-        return a.displayOrder - b.displayOrder;
-      }
-      const rankDiff = (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
-      if (rankDiff !== 0) return rankDiff;
-      return b.year - a.year;
-    });
-  }, [category, year, teamFilter, query, sortBy]);
+  const filtered = useMemo(
+    () =>
+      filterAndSortContests(contestRecords, {
+        category,
+        year,
+        team: teamFilter,
+        query,
+        sortBy,
+      }),
+    [category, year, teamFilter, query, sortBy],
+  );
 
   const groupedCategories = useMemo(() => {
     if (category !== "All") {

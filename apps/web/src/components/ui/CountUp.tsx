@@ -27,10 +27,15 @@ export function CountUp({
     const el = ref.current;
     if (!el || hasAnimated.current) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       hasAnimated.current = true;
       return;
     }
+
+    let rafId = 0;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -41,28 +46,30 @@ export function CountUp({
         const startTime = performance.now();
         const step = (now: number) => {
           const progress = Math.min((now - startTime) / duration, 1);
-          // Ease-out cubic
           const eased = 1 - Math.pow(1 - progress, 3);
           setValue(Math.round(eased * end));
           if (progress < 1) {
-            requestAnimationFrame(step);
+            rafId = requestAnimationFrame(step);
           }
         };
 
         setValue(0);
-        requestAnimationFrame(step);
+        rafId = requestAnimationFrame(step);
       },
       { threshold: 0.25 },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [end, duration]);
 
   const formatted = separator ? value.toLocaleString("en-US") : String(value);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={`tabular-nums ${className}`}>
       {prefix}
       {formatted}
       {suffix}

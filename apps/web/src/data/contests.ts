@@ -231,3 +231,75 @@ export const categoryMeta: Record<
       "Individual programming contests, podium finishes, and rising-junior distinctions.",
   },
 };
+
+export type ContestSortOption = "best-rank" | "newest" | "oldest";
+
+export interface ContestFilterOptions {
+  category?: "All" | ContestCategory;
+  year?: string;
+  team?: string;
+  query?: string;
+  sortBy?: ContestSortOption;
+}
+
+/**
+ * Filters and sorts contest records consistently for the UI and unit tests.
+ */
+export function filterAndSortContests(
+  records: readonly ContestRecord[],
+  {
+    category = "All",
+    year = "All",
+    team = "All",
+    query = "",
+    sortBy = "best-rank",
+  }: ContestFilterOptions = {},
+): ContestRecord[] {
+  const q = query.trim().toLowerCase();
+
+  const filtered = records.filter((item) => {
+    if (category !== "All" && item.category !== category) return false;
+    if (year !== "All" && String(item.year) !== year) return false;
+    if (team !== "All" && item.team !== team) return false;
+
+    if (q) {
+      const haystack = [
+        item.title,
+        item.category,
+        item.rankLabel,
+        item.team ?? "",
+        item.organizer ?? "",
+        item.location ?? "",
+        item.distinction ?? "",
+        item.date ?? "",
+        String(item.year),
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+
+    return true;
+  });
+
+  return [...filtered].sort((a, b) => {
+    if (sortBy === "newest") {
+      if (b.year !== a.year) return b.year - a.year;
+      return (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
+    }
+    if (sortBy === "oldest") {
+      if (a.year !== b.year) return a.year - b.year;
+      return (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
+    }
+    if (
+      a.category === b.category &&
+      a.displayOrder !== undefined &&
+      b.displayOrder !== undefined
+    ) {
+      return a.displayOrder - b.displayOrder;
+    }
+    const rankDiff = (a.rankNumber ?? 9999) - (b.rankNumber ?? 9999);
+    if (rankDiff !== 0) return rankDiff;
+    return b.year - a.year;
+  });
+}

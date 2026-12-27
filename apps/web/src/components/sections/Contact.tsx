@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { basePath, site } from "@/data/site";
+import { copyTextToClipboard } from "@/lib/clipboard";
+import { buildMailtoHref, validateContactForm } from "@/lib/contact";
 import { LocalTime } from "@/components/ui/LocalTime";
 import {
   ArrowRightIcon,
@@ -38,58 +40,44 @@ export default function Contact() {
     type: "success" | "error";
     text: string;
   } | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(site.email);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const copyEmail = async () => {
+    const ok = await copyTextToClipboard(site.email);
+    if (!ok) return;
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
-
-  const buildMailto = (name: string, email: string, subject: string, message: string) => {
-    const body = `From: ${name} <${email}>\nSubject: ${subject}\n\n${message}\n`;
-    return `mailto:${site.email}?subject=${encodeURIComponent(
-      `[Portfolio] ${subject}`,
-    )}&body=${encodeURIComponent(body)}`;
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const form = e.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const subject = String(data.get("subject") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    const rawForm = new FormData(form);
+    const validation = validateContactForm({
+      name: rawForm.get("name"),
+      email: rawForm.get("email"),
+      subject: rawForm.get("subject"),
+      message: rawForm.get("message"),
+    });
 
-    if (!name || !email || !subject || !message) {
-      setStatus({
-        type: "error",
-        text: "Please complete all fields before sending.",
-      });
+    if (!validation.ok) {
+      setStatus({ type: "error", text: validation.error });
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus({
-        type: "error",
-        text: "Please enter a valid email address.",
-      });
-      return;
-    }
-
-    if (message.length < 10) {
-      setStatus({
-        type: "error",
-        text: "Please write a message with at least 10 characters.",
-      });
-      return;
-    }
-
+    const { name, email } = validation.data;
     setSubmitting(true);
     setStatus(null);
 
-    const fallbackMailto = buildMailto(name, email, subject, message);
+    const fallbackMailto = buildMailtoHref(site.email, validation.data);
 
     try {
       // GitHub Pages static exports have no /api/contact route; skip fetch there.
@@ -107,7 +95,7 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify(validation.data),
       });
 
       if (!res.ok) {
@@ -126,8 +114,8 @@ export default function Contact() {
         return;
       }
 
-      const json = await res.json();
-      if (json.mailto) {
+      const json = await res.json().catch(() => null);
+      if (json?.mailto) {
         window.location.href = json.mailto;
       }
 

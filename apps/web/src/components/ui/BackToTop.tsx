@@ -6,11 +6,26 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setVisible(window.scrollY > 400);
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const next = window.scrollY > 400;
+      setVisible((prev) => (prev === next ? prev : next));
     };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -21,6 +36,7 @@ export function BackToTop() {
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
       className="animate-fade-in fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-2xl border border-border-strong bg-bg-secondary/95 text-accent-primary shadow-card-hover backdrop-blur-xl hover:border-accent-primary/60 hover:bg-bg-tertiary hover:scale-105 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-accent-primary/50"
       aria-label="Back to top"
