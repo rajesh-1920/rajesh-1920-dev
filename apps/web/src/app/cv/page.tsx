@@ -301,7 +301,10 @@ export default function CvPage() {
                 <SectionHeading>Leadership &amp; Community</SectionHeading>
                 <div className="space-y-2.5">
                   {cv.leadership.map((lead) => (
-                    <div key={lead.role} className="break-inside-avoid">
+                    <div
+                      key={`${lead.role}-${lead.organization}-${lead.period}`}
+                      className="break-inside-avoid"
+                    >
                       <div className="flex flex-wrap justify-between items-baseline gap-2">
                         <span className="font-bold text-[9.3pt]">
                           {lead.role} &mdash; {lead.organization}
