@@ -18,8 +18,8 @@ importers:
         specifier: ^16.5.3
         version: 16.5.3(@babel/core@7.29.21)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       nodemailer:
-        specifier: ^10.6.7
-        version: 10.6.8
+        specifier: ^11.4.0
+        version: 11.4.0
       pdf-lib:
         specifier: ^1.17.1
         version: 1.17.1
@@ -1751,8 +1751,8 @@ packages:
     resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.8:
-    resolution: {integrity: sha512-Z4WeCSM29G73P3h4ootS2M78AmFIqj5Th4mPT4oiJCZQr+UARQjS41qrqVGvdnt6roD341TXliqT0tuqD1Gg1A==}
+  nodemailer@11.4.0:
+    resolution: {integrity: sha512-QBKGdTjfrPZQaqVYiq8fORsH4/kDb3gSoYtARkD0RPTP51OXm1eZdWW1lBapbTpHWq5vQrrL7vj60O3fYZzUSw==}
     engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
@@ -3978,7 +3978,7 @@ snapshots:
 
   node-releases@2.0.70: {}
 
-  nodemailer@10.6.8: {}
+  nodemailer@11.4.0: {}
 
   normalize-path@3.0.0: {}
 
